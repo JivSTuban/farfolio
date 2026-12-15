@@ -10,7 +10,7 @@ export const person = {
   github: 'https://github.com/JivSTuban',
   linkedin: 'https://www.linkedin.com/in/jiv-tuban/',
   summary:
-    'I build AI automation and multi-tenant RAG systems that run in production: lead routing, ad generation, reporting pipelines and the integrations between them.',
+    'AI engineer who ships agents to production and owns them after launch. At Traciety, cut automation spend 98% and raised booking attribution from 54% to 97%; at Crowdsnare, led 6 AI agent products across 10+ car dealerships. Directs AI coding agents that have merged 860+ pull requests on two live products I own.',
 };
 
 // Newest first. `stops` feeds the route-board lettering (place names, not job duties).
