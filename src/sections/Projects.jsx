@@ -59,7 +59,7 @@ const Projects = () => {
               ))}
             </div>
 
-            {/* private projects (weewoo, GAssure) have no public link */}
+            {/* private projects (GAssure) have no public link */}
             {currentProject.href && (
               <a
                 className="flex items-center gap-2 cursor-pointer text-white-600"
