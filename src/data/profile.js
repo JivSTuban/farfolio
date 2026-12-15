@@ -101,29 +101,25 @@ export const experience = [
 
 export const projects = [
   {
-    name: 'AutoApply',
-    tagline: 'Multi-tenant job application engine',
-    when: 'Jun 2026 to Present',
+    name: 'Leedify',
+    tagline: 'AI sales agent that texts and books leads',
+    when: 'Jul 2026 to Present',
     icon: 'send',
-    screen: { value: '377', label: 'passing tests', lines: ['parse resume', 'score fit with a chain of AI models', 'submit the application'] },
-    stack: ['Node.js', 'Playwright', 'Supabase', 'React', 'TypeScript', 'OpenAI'],
+    href: 'https://leedify.app',
+    stack: ['LangGraph', 'FastAPI', 'Neon Postgres', 'React', 'Expo'],
     bullets: [
-      'Built and operate a job-application SaaS used by 11 people: it parses resumes, scores fit with a chain of AI models, and submits through Playwright and direct Greenhouse, Ashby, Lever, and micro1 integrations (113 commits across backend, frontend, and database repos).',
-      'Designed an ATS collector that sweeps public board APIs (60 boards, 3,186 jobs in one sweep) into a job index, so each run scores about 300 listings instead of only the newest 30.',
-      'Wrote 377 passing tests and root-caused two production failures: a stored resume that was a raw multipart envelope (the PDF began at byte 267), which corrupted every attachment, and an AI-provider outage that dropped applications to zero, fixed with model fallthrough and an outage brake.',
+      'Texts leads over SMS and Messenger in Tagalog or English, qualifies them, and books a viewing or hands off to a person, with human approval before anything sends; 689 pull requests merged.',
     ],
   },
   {
-    name: 'weewoo',
-    tagline: 'End-to-end encrypted location sharing and chat',
-    when: 'Sep 2026',
-    icon: 'lock',
-    screen: { value: '36', label: 'row-level-security policies', lines: ['argon2id key derivation', 'sealed box per circle key', 'new keys every epoch'] },
-    stack: ['Flutter', 'Dart', 'Supabase', 'libsodium', 'Argon2id'],
+    name: 'Stock FOMO',
+    tagline: 'Insider filings in plain language',
+    when: 'Nov 2026 to Present',
+    icon: 'database',
+    href: 'https://www.stockfomo.app',
+    stack: ['Next.js 16', 'TypeScript', 'MongoDB', 'Inngest'],
     bullets: [
-      'Built a self-hostable, Life360-style mobile app where the server stores only ciphertext: Argon2id key derivation from the password, libsodium sealed boxes for per-member circle keys, and per-epoch keys so a removed member\'s key opens nothing sent afterwards.',
-      'Enforced privacy in the database rather than the client: 36 row-level-security policies across 9 tables gate who can read a position, turning sharing off deletes the stored coordinate, and accounts need no email or phone number.',
-      'Shipped 11.7k lines of Dart with 223 passing tests and a design doc covering the threat model, key lifecycle, and what the operator can still observe.',
+      'Parses Form 4 and 13D/G filings from the SEC daily index into insider-buying clusters with per-person pages; 178 pull requests merged, mostly by AI coding agents I direct.',
     ],
   },
   {

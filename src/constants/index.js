@@ -26,44 +26,44 @@ export const navLinks = [
   // Resume projects first (copy comes from src/data/profile.js), then the older student projects.
   export const myProjects = [
     {
-      title: 'AutoApply - Job Application Engine',
-      desc: 'AutoApply is a multi-tenant job-application SaaS used by 11 people. It parses resumes, scores fit with a chain of AI models, and submits through Playwright and direct Greenhouse, Ashby, Lever, and micro1 integrations.',
+      title: 'Leedify - AI Sales Agent',
+      desc: 'Leedify texts leads over SMS and Messenger in Tagalog or English, finds out what they want, and books a viewing or hands them to a person.',
       subdesc:
-        'An ATS collector sweeps 60 public job boards (3,186 jobs in one sweep) into an index, so each run scores about 300 listings instead of only the newest 30. 113 commits across backend, frontend, and database repos, with 377 passing tests.',
-      href: 'https://www.autonomousapply.com',
-      texture: '/textures/project/autoapply.mp4',
-      logo: '/assets/autoapply-logo.png',
-      logoStyle: {
-        backgroundColor: '#1F120A',
-        border: '0.2px solid #3A1E0F',
-        boxShadow: '0px 0px 60px 0px #FF52004D',
-      },
-      spotlight: '/assets/spotlight1.png',
-      tags: [
-        { id: 1, name: 'Node.js', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-        { id: 2, name: 'Playwright', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg' },
-        { id: 3, name: 'Supabase', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
-        { id: 4, name: 'React', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-        { id: 5, name: 'TypeScript', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-      ],
-    },
-    {
-      title: 'weewoo - Encrypted Location Sharing',
-      desc: 'weewoo is a self-hostable, Life360-style app for sharing location and chatting with a private circle, where the server stores only ciphertext.',
-      subdesc:
-        'Argon2id key derivation, libsodium sealed boxes for per-member circle keys, and per-epoch keys so a removed member\'s key opens nothing sent afterwards. 36 row-level-security policies across 9 tables gate who can read a position. 11.7k lines of Dart with 223 passing tests.',
-      texture: '/textures/project/weewoo.mp4',
-      logo: '/assets/weewoo-logo.png',
+        'Every reply waits for human approval until a business switches it live. A LangGraph agent behind a FastAPI server, with a React web app and an Expo mobile app; 689 pull requests merged.',
+      href: 'https://leedify.app',
+      texture: '/textures/project/leedify.mp4',
+      logo: '/assets/leedify-logo.png',
       logoStyle: {
         backgroundColor: '#161616',
         border: '0.2px solid #2B2B2B',
         boxShadow: '0px 0px 60px 0px #FFFFFF1F',
       },
+      spotlight: '/assets/spotlight1.png',
+      tags: [
+        { id: 1, name: 'Python', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
+        { id: 2, name: 'FastAPI', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
+        { id: 3, name: 'PostgreSQL', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+        { id: 4, name: 'React', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+      ],
+    },
+    {
+      title: 'Stock FOMO - Insider Filings',
+      desc: 'Stock FOMO shows who is buying and who is selling: insider purchases and sales from SEC filings, in plain language, with charts.',
+      subdesc:
+        'A pipeline reads the SEC daily index, parses Form 4 and Schedule 13D/G filings, and groups insider buying into clusters with per-person pages. 178 pull requests merged, mostly by AI coding agents I direct.',
+      href: 'https://www.stockfomo.app',
+      texture: '/textures/project/stockfomo.mp4',
+      logo: '/assets/stockfomo-logo.png',
+      logoStyle: {
+        backgroundColor: '#1A1210',
+        border: '0.2px solid #3A2A22',
+        boxShadow: '0px 0px 60px 0px #E8DCC21F',
+      },
       spotlight: '/assets/spotlight2.png',
       tags: [
-        { id: 1, name: 'Flutter', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
-        { id: 2, name: 'Dart', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg' },
-        { id: 3, name: 'Supabase', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
+        { id: 1, name: 'Next.js', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
+        { id: 2, name: 'TypeScript', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+        { id: 3, name: 'MongoDB', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
       ],
     },
     {
