@@ -15,6 +15,7 @@ const NavItems = ({ onClick = () => {} }) => {
           <Link
             activeClass="active"
             to={item.href.substring(1)} // Remove the '#' from href
+            href={item.href}
             spy={true}
             smooth={true}
             duration={200}

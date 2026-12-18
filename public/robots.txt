@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farfolio.vercel.app/sitemap.xml

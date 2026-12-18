@@ -141,5 +141,3 @@ export function Midoriya(props) {
     </group>
   )
 }
-
-useGLTF.preload('/models/midoriya_rigged_hatchxr.glb')
