@@ -1,7 +1,7 @@
 import { useState, memo, Suspense, useEffect, useRef } from 'react';
 import Globe from 'react-globe.gl';
-import Button from '../components/Button.jsx';
 import { Link } from 'react-scroll';
+import useNearViewport from '../hooks/useNearViewport.js';
 import { Canvas } from '@react-three/fiber';
 import { Center } from '@react-three/drei';
 import { Midoriya } from '../components/Midoriya.jsx';
@@ -40,6 +40,7 @@ const About = () => {
   const [hasCopied, setHasCopied] = useState(false);
   const globeRef = useRef();
   const card1Ref = useRef();
+  const showMidoriya = useNearViewport(card1Ref);
   const card2Ref = useRef();
   const card3Ref = useRef();
   const card4Ref = useRef();
@@ -97,7 +98,7 @@ const About = () => {
     <div className="grid xl:grid-cols-3 xl:grid-rows-6 md:grid-cols-2 grid-cols-1 gap-5 h-full">
       <div className="col-span-1 xl:row-span-3" ref={card1Ref}>
         <div className="grid-container">
-          <Canvas style={{ pointerEvents: 'none' }} aria-hidden="true">
+          {showMidoriya ? <Canvas style={{ pointerEvents: 'none' }} aria-hidden="true">
             <ambientLight intensity={2} />
             <directionalLight position={[0, 0, 0]} />
             <Center>
@@ -107,7 +108,7 @@ const About = () => {
                 </group>
               </Suspense>
             </Center>
-          </Canvas>
+          </Canvas> : <div className="w-full h-full" />}
           <div>
             <h2 className="grid-headtext">Hi, I&apos;m Jiv Tuban</h2>
             <p className="grid-subtext">{person.summary}</p>
@@ -152,8 +153,12 @@ const About = () => {
           <div>
             <h2 className="grid-headtext">I work across time zones</h2>
             <p className="grid-subtext">Based in <strong>Cebu, Philippines</strong>. Clients so far in New York, Houston, Los Angeles and Lafayette.</p>
-            <Link to="contact" smooth={true} duration={200}>
-              <Button name="Contact Me" isBeam containerClass="w-full mt-10" />
+            <Link to="contact" href="#contact" smooth={true} duration={200} className="btn w-full mt-10">
+              <span className="relative flex h-3 w-3" aria-hidden="true">
+                <span className="btn-ping"></span>
+                <span className="btn-ping_dot"></span>
+              </span>
+              Contact Me
             </Link>
           </div>
         </div>

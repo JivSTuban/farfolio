@@ -67,16 +67,16 @@ function App() {
   return (
     <main className="max-w-7xl mx-auto relative">
       <Navbar />
-      <Element name="home" className='min-h-screen w-full flex flex-col relative'>
+      <Element name="home" id="home" className='min-h-screen w-full flex flex-col relative'>
         <Hero />
       </Element>
-      <Element name="about" className="c-space my-20 overflow-x-clip">
+      <Element name="about" id="about" className="c-space my-20 overflow-x-clip">
         <About />
       </Element>
-      <Element name="work" className="c-space my-40">
+      <Element name="work" id="work" className="c-space my-40">
         <Projects />
       </Element>
-      <Element name="contact" className="c-space">
+      <Element name="contact" id="contact" className="c-space">
         <ContactFormWrapper>
           <Contact />
         </ContactFormWrapper>

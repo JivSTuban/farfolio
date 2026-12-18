@@ -7,10 +7,13 @@ import { useMediaQuery } from 'react-responsive';
 import { Pikachu } from '../components/Pikachu.jsx';
 import { Canvas } from '@react-three/fiber';
 import { Center } from '@react-three/drei';
+import useNearViewport from '../hooks/useNearViewport.js';
 
 
 const Contact = () => {
   const formRef = useRef();
+  const pikachuRef = useRef();
+  const showPikachu = useNearViewport(pikachuRef);
 
   const { alert, showAlert, hideAlert } = useAlert();
   const [loading, setLoading] = useState(false);
@@ -121,8 +124,8 @@ const Contact = () => {
                 className="field-input"
                 placeholder="Let's create something amazing together!"
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Canvas style={{ pointerEvents: 'none' }}>
+              <div ref={pikachuRef} className="absolute inset-0 flex items-center justify-center">
+                {showPikachu && <Canvas style={{ pointerEvents: 'none' }}>
                   <ambientLight intensity={1.7} />
                   <directionalLight position={[0, 0, 0]} />
                   <Center>
@@ -132,7 +135,7 @@ const Contact = () => {
                       </group>
                     </Suspense>
                   </Center>
-                </Canvas>
+                </Canvas>}
               </div>
             </label>
 
