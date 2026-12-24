@@ -165,10 +165,12 @@ export const education = {
 };
 
 export const certifications = [
+  { group: 'Cloud', issuer: 'Oracle, Dec 2026', items: ['OCI Foundations Associate'] },
+  { group: 'Marketing', issuer: 'Google Skillshop, HubSpot Academy and Stape, Dec 2026', items: ['Google Ads Measurement', 'Digital Marketing (HubSpot)', 'Social Media Marketing (HubSpot)', 'Server-side Tagging (Stape)'] },
   { group: 'Security', issuer: 'Linux Foundation and APIsec University, Dec 2026', items: ['LFD121 Developing Secure Software (OpenSSF)', 'LFEL1012 Secure AI/ML-Driven Software Development', 'OWASP API Security Top 10 and Beyond', 'API Security Fundamentals'] },
   { group: 'AI', issuer: 'Anthropic Academy, 18 certificates, Jun 2026', items: ['Claude Code in Action', 'Building with the Claude API', 'Model Context Protocol (Intro and Advanced)', 'Agent Skills', 'Subagents', 'Claude 101'] },
   { group: 'AI', issuer: 'IBM SkillsBuild and Hugging Face', items: ['Artificial Intelligence Fundamentals (IBM)', 'AI Agents Course (Hugging Face)'] },
-  { group: 'Cloud', issuer: 'AWS Academy and AWS Training', items: ['Cloud Architecting', 'Cloud Foundations', 'AI-Driven Development Lifecycle Foundations', 'Cloud Essentials', 'Compute'] },
+  { group: 'Cloud', issuer: 'AWS Academy and AWS Training', items: ['Cloud Architecting', 'Cloud Foundations', 'AI-Driven Development Lifecycle Foundations', 'Cloud Essentials', 'Compute', 'Serverless'] },
   { group: 'Software', issuer: 'Udemy', items: ['Python & Django Full Stack Bootcamp', 'Web API in .NET 8', 'PHP Full Stack Bootcamp', 'Angular, The Complete Guide'] },
   { group: 'Additional', issuer: '', items: ['Accenture Digital Skills: UX', 'Foundational C# with Microsoft (freeCodeCamp)', 'Java OOP Certification (Codechum)'] },
 ];

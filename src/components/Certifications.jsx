@@ -2,6 +2,32 @@ import { ScrollText } from 'lucide-react';
 
 const certifications = [
     {
+        title: "Oracle Cloud Infrastructure 2026 Certified Foundations Associate",
+        company: "Oracle",
+    },
+    {
+        title: "Google Ads Measurement Certification",
+        company: "Google Skillshop",
+        url: "https://skillshop.credential.net/c7d0d3fe-329e-467c-adab-a15ecf0c8bcb"
+    },
+    {
+        title: "Digital Marketing",
+        company: "HubSpot Academy",
+    },
+    {
+        title: "Social Media Marketing",
+        company: "HubSpot Academy",
+    },
+    {
+        title: "Server-side Tagging",
+        company: "Stape Academy",
+    },
+    {
+        title: "AWS Knowledge: Serverless",
+        company: "AWS Training and Certification",
+        url: "https://www.credly.com/badges/0ddfff3f-15f2-40ff-b837-f19c1d9f9e08"
+    },
+    {
         title: "LFD121: Developing Secure Software",
         company: "The Linux Foundation",
         url: "https://www.credly.com/badges/5767f5be-1911-4536-b9bd-582cc9956689"
