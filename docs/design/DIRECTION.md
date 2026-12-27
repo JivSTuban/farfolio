@@ -129,3 +129,7 @@ References: GOV.UK (error text between label and box, the form works without Jav
   search engine reads "11", never the "0" a count starts from.
 - The 404 page reuses the paper monster. The favicon is a J on the sun yellow.
 - Phone and desktop first screens each download only their own pictures (`Shot` in `Hero.jsx`).
+
+**References rule (Jiv, 2026-12-28):** award winners (Awwwards and similar) and sites proven by years of wide use. Opened next to
+this site that day: Lama Lama (Awwwards Site of the Month), Jesper Landberg, Metalab and Opal (Site of the Day). Taken from
+Lama Lama: the menu shows which part of the page you are in.
