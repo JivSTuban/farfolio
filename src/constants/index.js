@@ -3,6 +3,8 @@
 export const navLinks = [
   { name: 'Work', href: '#work' },
   { name: 'Results', href: '#results' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Certificates', href: '#certificates' },
   { name: 'About', href: '#about' },
 ];
 
@@ -22,11 +24,30 @@ export const work = {
     href: 'https://www.stockfomo.app',
     cta: 'Visit stockfomo.app',
   },
+  autoapply: {
+    name: 'Autonomous Apply',
+    line: 'Scores new job listings against your resume, writes the cover letter and sends the application.',
+    detail: 'My own product, for Filipinos looking for work on OnlineJobs.ph.',
+    href: 'https://www.autonomousapply.com',
+    cta: 'Visit autonomousapply.com',
+  },
   austin: {
     name: 'Austin McClain',
     line: 'A real estate agent’s site in Columbus, Ohio, with area maps, mortgage calculators and consultation booking.',
     href: 'https://austinmcclain.com',
     cta: 'Visit austinmcclain.com',
+  },
+  keilah: {
+    name: 'Keilah’s Cakes',
+    line: 'A commissioned site for a bakery in Cebu, with its menu, cake collections and customer feedback.',
+    detail: 'Built with Aldrin Vitorillo.',
+    href: 'https://keilahs-cakes-and-pastries.vercel.app',
+    cta: 'Visit the bakery',
+  },
+  weewoo: {
+    name: 'weewoo',
+    line: 'Live location and chat for one small circle, encrypted on the phone so the server can’t read it.',
+    detail: 'My own app, built with Flutter and Supabase.',
   },
   sdk: {
     name: 'Knowledge Base SDK',
@@ -36,6 +57,6 @@ export const work = {
   },
   gassure: {
     name: 'GAssure',
-    line: 'Escrow that stops middle-man scams. Top prize among 196 teams at the GCash ImaGnation 2025 hackathon.',
+    line: 'The winning project, built with the CAT5 team: escrow that stops middle-man scams, on Solana.',
   },
 };

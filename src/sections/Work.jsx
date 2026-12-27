@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef } from 'react';
 import { work } from '../constants/index.js';
 
 const Copy = ({ p, className = '', button = 'bg-white text-ink', size = 'text-[clamp(3rem,8vw,7.5rem)]' }) => (
@@ -26,19 +25,6 @@ const stream = await client.streamQuery({
   agentId: 'support-bot',
   query: 'How do I get started?',
 });`;
-
-// Plays only while on screen, and never when the visitor asked for less motion.
-const Recording = ({ src, poster, label }) => {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const video = ref.current;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.25 });
-    io.observe(video);
-    return () => io.disconnect();
-  }, []);
-  return <video ref={ref} src={src} poster={poster} aria-label={label} width="1120" height="1080" muted loop playsInline preload="none" className="screen w-full" />;
-};
 
 const Work = () => (
   <div id="work">
@@ -74,6 +60,21 @@ const Work = () => (
       </div>
     </section>
 
+    <section id="autoapply" className="overflow-hidden bg-autoapply text-[#1D2417]">
+      <div className="wrap pt-20 lg:pt-32">
+        <div className="lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+          <h2 className="display text-[clamp(3rem,8.6vw,8rem)]">{work.autoapply.name}</h2>
+          <div className="mt-5 lg:mb-3">
+            <p className="text-xl font-medium leading-snug sm:text-2xl">{work.autoapply.line}</p>
+            <p className="mt-4 text-lg leading-snug opacity-80">{work.autoapply.detail}</p>
+            <a href={work.autoapply.href} target="_blank" rel="noopener noreferrer" className="btn mt-7 bg-ink text-white">{work.autoapply.cta}</a>
+          </div>
+        </div>
+        <img src="/work/autoapply.webp" srcSet="/work/autoapply-s.webp 960w, /work/autoapply.webp 1920w" sizes="90vw" width="1920" height="1200" loading="lazy" alt="Autonomous Apply home page: Applications keep going while you are away" className="screen lift mt-16 hidden rounded-b-none sm:block" />
+        <img src="/work/autoapply-phone.webp" width="780" height="1688" loading="lazy" alt="Autonomous Apply on a phone" className="phone lift mx-auto -mb-24 mt-12 w-[78%] sm:hidden" />
+      </div>
+    </section>
+
     <section id="austin" className="bg-austin">
       <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.9fr] lg:items-center lg:gap-16 lg:py-32">
         <Copy p={work.austin} button="bg-ink text-white" size="text-[clamp(3rem,5.6vw,5.5rem)]" />
@@ -84,10 +85,23 @@ const Work = () => (
       </div>
     </section>
 
+    <section id="keilah" className="bg-keilah text-[#3D1420]">
+      <div className="wrap grid gap-10 py-20 lg:grid-cols-[1.9fr_1fr] lg:items-center lg:gap-16 lg:py-32">
+        <Copy p={work.keilah} button="bg-ink text-white" size="text-[clamp(3rem,5.6vw,5.5rem)]" className="lg:order-last" />
+        <div className="relative lg:-ml-24">
+          <img src="/work/keilah.webp" srcSet="/work/keilah-s.webp 960w, /work/keilah.webp 1920w" sizes="(min-width: 1024px) 60vw, 92vw" width="1920" height="1200" loading="lazy" alt="Keilah’s Cakes and Pastries home page: Crafting Sweet Moments" className="screen lift" />
+          <img src="/work/keilah-phone.webp" width="780" height="1688" loading="lazy" alt="The same page on a phone" className="phone lift absolute -bottom-10 right-4 w-[24%] rounded-[1rem] border-4 sm:-right-8 sm:w-[19%] sm:rounded-[1.75rem] sm:border-[6px]" />
+        </div>
+      </div>
+    </section>
+
     <div className="grid lg:grid-cols-2">
-      <section id="gassure" className="flex min-w-0 flex-col bg-gassure text-[#06225C]">
-        <Copy p={work.gassure} size="text-[clamp(2.75rem,5vw,4.75rem)]" className="px-5 pt-20 sm:px-10 lg:pt-28" />
-        <div className="mt-auto px-5 pb-10 pt-10 sm:px-10"><Recording src="/work/gassure.mp4" poster="/work/gassure.webp" label="GAssure prototype: a buyer and a seller complete an escrow payment on two phones" /></div>
+      <section id="weewoo" className="flex min-w-0 flex-col overflow-hidden bg-weewoo">
+        <Copy p={work.weewoo} size="text-[clamp(2.75rem,5vw,4.75rem)]" className="px-5 pt-20 sm:px-10 lg:pt-28" />
+        <div className="mt-auto flex items-start justify-center gap-5 px-5 pt-14 sm:gap-8 sm:px-10">
+          <img src="/work/weewoo-map.webp" width="430" height="932" loading="lazy" alt="weewoo map: Sam is 540 m away in Cebu City" className="phone lift -mb-28 w-[46%] max-w-[17rem]" />
+          <img src="/work/weewoo-chat.webp" width="430" height="690" loading="lazy" alt="weewoo chat: leaving work now, ok, I will start cooking" className="phone lift -mb-6 mt-8 sm:-mb-16 sm:mt-12 w-[46%] max-w-[17rem]" />
+        </div>
       </section>
       <section id="sdk" className="flex min-w-0 flex-col bg-sdk text-white">
         <Copy p={work.sdk} size="text-[clamp(2.75rem,5vw,4.75rem)]" className="px-5 pt-20 sm:px-10 lg:pt-28" />

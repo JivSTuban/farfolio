@@ -30,6 +30,15 @@ and removed: Austin McClain "live listings" and "MLS feed" (his listings page sh
 **To refresh a product picture:** capture the live site at 1440x900 (scale 3) and 390x844 (scale 3), then
 `cwebp -q 82 -resize 1920 0`, plus a 960 px `-s` version. `gassure.mp4` is the old recording cropped to the phones.
 
+**Everything is on the page (2026-12-27, Jiv: "some things are not displayed at all").** Order: hero, win, work, results,
+experience, certificates, about, contact. Nothing important may live only in the CV dialog.
+- Win: 196 dots, one lit. Says "1st of 196 teams", as his GitHub readme does; the resume's "top prize" is the same win.
+- 11 vehicle sales: 11 parked cars. No $400K here (it is an estimate) and never the dealership's name.
+- Experience: bars to scale by month from `experience` in `profile.js`; `highlight` is the line shown.
+- Certificates: the issuers' own badge art, each linked to its Credly page. Data: `src/data/certifications.js` (CV uses it too).
+- Projects left out after opening them live: airport booking form (no maps key), TradeLogic (shows people's emails),
+  Night Shift HQ (behind a login). weewoo has no link because its site only handles email confirmations.
+
 ## History
 
 ## Decision (2026-11-04)
@@ -67,7 +76,7 @@ original again, with the resume projects added in front of the student projects.
 ## Content rules
 
 - Project copy in `myProjects` (`src/constants/index.js`) comes from the resume bullets in `src/data/profile.js`.
-  The GCash hackathon is "top prize", as the resume says, never "1st".
+  The GCash hackathon is "top prize" in the CV and "1st of 196 teams" on the page (same win).
 - One line is Jiv's wording, not the resume's: the one-line summary (`person.summary`).
 - `alsoShipped` is public work that is not on the resume; keep it to one line each.
 - No phone number on the page beyond what the CV modal already showed.
