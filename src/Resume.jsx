@@ -48,7 +48,7 @@ export default function Resume() {
           <address className="mt-2 flex shrink-0 flex-wrap gap-x-5 text-base not-italic text-ink/80 sm:mt-0 sm:block sm:text-right print:text-[0.88rem] print:leading-[1.55]">
             <span className="hidden sm:block">{person.location} · Remote</span>
             {contact.map(({ label, text, href, wideOnly }) => (
-              <a key={label} href={href} className={`${wideOnly ? 'hidden' : 'flex'} min-h-12 min-w-12 items-center underline decoration-ink/30 underline-offset-4 hover:decoration-ink sm:block sm:min-h-0 sm:py-0.5 touch:sm:flex touch:sm:min-h-12 touch:sm:justify-end print:py-0 print:no-underline`}>
+              <a key={label} href={href} className={`${wideOnly ? 'hidden' : 'flex'} -mx-1.5 min-h-12 items-center px-1.5 sm:mx-0 sm:px-0 underline decoration-ink/30 underline-offset-4 hover:decoration-ink sm:block sm:min-h-0 sm:py-0.5 touch:sm:flex touch:sm:min-h-12 touch:sm:justify-end print:py-0 print:no-underline`}>
                 <span className="sm:hidden">{label}</span><span className="hidden sm:inline">{text}</span>
               </a>
             ))}
