@@ -20,6 +20,22 @@ html {
   background: #FFC21A;
 }
 
+html:has(.resume) {
+  background: #fff;
+}
+
+/* The resume PDF. The page sets its own margins. */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html:has(.resume) {
+    font-size: 10pt;
+  }
+}
+
 body {
   font-family: 'General Sans', sans-serif;
   color: #16130C;

@@ -10,7 +10,7 @@ const Shot = ({ only, ...img }) => (
   </picture>
 );
 
-const Hero = ({ onOpenCV }) => (
+const Hero = () => (
   <section id="home" className="relative overflow-hidden bg-sun lg:h-[max(100svh,48rem)] lg:max-h-[64rem]">
     <div className="wrap relative lg:h-full">
       <div className="relative z-20 pt-24 sm:pt-32">
@@ -47,7 +47,7 @@ const Hero = ({ onOpenCV }) => (
         </div>
         <div className="w-[12rem] sm:w-[19rem] lg:absolute lg:right-10 lg:top-0 lg:z-20">
           <div className="h-2 rounded-full bg-ink lg:hidden" />
-          <div className="slot -mt-1 px-2 lg:m-0 lg:p-0"><Receipt onOpenCV={onOpenCV} /></div>
+          <div className="slot -mt-1 px-2 lg:m-0 lg:p-0"><Receipt /></div>
         </div>
       </div>
     </div>

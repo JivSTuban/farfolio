@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import Navbar from './sections/Navbar';
 import Hero from './sections/Hero';
 import Win from './sections/Win';
@@ -10,17 +9,17 @@ import About from './sections/About';
 import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
-const App = ({ onOpenCV }) => (
+const App = () => (
   <>
     <Navbar />
     <main className="overflow-x-clip">
-      <Hero onOpenCV={onOpenCV} />
+      <Hero />
       <Win />
       <Work />
       <Results />
       <Experience />
       <Certificates />
-      <About onOpenCV={onOpenCV} />
+      <About />
       <Contact />
     </main>
     <Footer />

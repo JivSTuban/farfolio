@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { resumeHash } from '../scripts/resume-hash.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -14,10 +15,18 @@ test('the home page is complete before any JavaScript', () => {
   assert.match(html, /<form[^>]*action="\/api\/contact"[^>]*method="post"/);
 });
 
-test('the resume page is the open CV', () => {
+test('the resume is a page that opens on four results', () => {
   const html = read('dist/resume.html');
-  assert.match(html, /role="dialog"/);
-  assert.match(text(html), /BS Information Technology/);
+  assert.doesNotMatch(html, /role="dialog"/);
+  const words = text(html);
+  for (const n of ['$2M+', '4,100+', '98%', '1st of 196']) assert.ok(words.indexOf(n) > 0 && words.indexOf(n) < words.indexOf('Experience'), n);
+});
+
+test('the PDF is one page and was printed from the current copy', () => {
+  const pdf = fs.readFileSync(new URL('../public/resume/Jiv_Tuban_Resume.pdf', import.meta.url), 'latin1');
+  assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
+  // scripts/resume-pdf.mjs leaves a hash of the page's words beside the PDF.
+  assert.equal(read('scripts/resume-pdf.hash').trim(), resumeHash(read('dist/resume.html')), 'run: npm run build && npm run resume:pdf');
 });
 
 test('every page: no inline code, no separate stylesheet, valid structured data', () => {
