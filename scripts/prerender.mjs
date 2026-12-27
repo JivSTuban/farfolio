@@ -39,7 +39,9 @@ const inlineCss = (html) => {
 
 for (const [file, path, chunk] of [['index.html', '/', 'src/App.jsx'], ['resume.html', '/resume', 'src/components/CVModal.jsx']]) {
   let html = inlineCss(read(file));
-  html = swap(html, '</head>', `<link rel="modulepreload" crossorigin href="/${manifest[chunk].file}">${jsonLd(path)}</head>`);
+  const files = [manifest[chunk], ...manifest[chunk].imports.map((i) => manifest[i]).filter((m) => !m.isEntry)].map((m) => m.file);
+  const preload = files.filter((f) => !html.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('');
+  html = swap(html, '</head>', `${preload}${jsonLd(path)}</head>`);
   html = swap(html, '<div id="root"></div>', `<div id="root">${await render(path)}</div>`);
   fs.writeFileSync(`dist/${file}`, html);
 }

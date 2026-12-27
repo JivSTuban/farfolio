@@ -29,6 +29,11 @@ test('every page: no inline code, no separate stylesheet, valid structured data'
   }
 });
 
+test('the inlined stylesheet is not fetched again by a script', () => {
+  const dir = new URL('../dist/build/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.js'))) assert.doesNotMatch(fs.readFileSync(new URL(f, dir), 'utf8'), /build\/[\w-]+\.css/, f);
+});
+
 test('every local file a page names exists', () => {
   for (const f of ['index', 'resume', '404']) {
     for (const [, url] of read(`dist/${f}.html`).matchAll(/(?:(?:src|href|poster)="|srcset="|, )(\/[\w./-]+\.\w+)/gi)) assert.ok(fs.existsSync(new URL(`../dist${url}`, import.meta.url)), `${f}: ${url}`);
