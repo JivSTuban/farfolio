@@ -37,7 +37,7 @@ const Work = () => (
             <div><dt className="text-base opacity-80">Typical reply time of the model</dt><dd className="display mt-2 text-5xl sm:text-6xl">0.4s</dd></div>
           </dl>
         </div>
-        <img src="/work/leedify-chat.webp" width="1080" height="1423" loading="lazy" alt="Sample Leedify conversation in Tagalog that ends with a viewing booked for Saturday, 10:00 AM" className="lift mx-auto w-full max-w-[34rem] rounded-[6.7%/5.1%] shadow-[18px_28px_56px_-12px_rgb(0_0_0/0.5)]" />
+        <img src="/work/leedify-chat.webp" srcSet="/work/leedify-chat-s.webp 720w, /work/leedify-chat.webp 1080w" sizes="(min-width: 620px) 34rem, 92vw" width="1080" height="1423" loading="lazy" alt="Sample Leedify conversation in Tagalog that ends with a viewing booked for Saturday, 10:00 AM" className="lift mx-auto w-full max-w-[34rem] rounded-[6.7%/5.1%] shadow-[18px_28px_56px_-12px_rgb(0_0_0/0.5)]" />
       </div>
     </section>
 
@@ -55,7 +55,7 @@ const Work = () => (
         </div>
         <div className="relative mt-12 lg:mt-16">
           <img src="/work/stockfomo.webp" srcSet="/work/stockfomo-s.webp 960w, /work/stockfomo.webp 1800w" sizes="(min-width: 1024px) 80vw, 160vw" width="1800" height="1125" loading="lazy" alt="Stock FOMO Insiders page: companies whose own officers bought shares, with amounts and filing dates" className="screen lift hidden w-[86%] rounded-b-none sm:block" />
-          <img src="/work/stockfomo-phone.webp" width="640" height="1385" loading="lazy" alt="Stock FOMO on a phone" className="phone lift mx-auto -mb-24 w-[78%] sm:absolute sm:-bottom-24 sm:right-0 sm:mb-0 sm:w-[24%]" />
+          <img src="/work/stockfomo-phone.webp" srcSet="/work/stockfomo-phone-s.webp 400w, /work/stockfomo-phone.webp 640w" sizes="(min-width: 640px) 22vw, 72vw" width="640" height="1385" loading="lazy" alt="Stock FOMO on a phone" className="phone lift mx-auto -mb-24 w-[78%] sm:absolute sm:-bottom-24 sm:right-0 sm:mb-0 sm:w-[24%]" />
         </div>
       </div>
     </section>
@@ -71,7 +71,7 @@ const Work = () => (
           </div>
         </div>
         <img src="/work/autoapply.webp" srcSet="/work/autoapply-s.webp 960w, /work/autoapply.webp 1920w" sizes="90vw" width="1920" height="1200" loading="lazy" alt="Autonomous Apply home page: Applications keep going while you are away" className="screen lift mt-16 hidden rounded-b-none sm:block" />
-        <img src="/work/autoapply-phone.webp" width="780" height="1688" loading="lazy" alt="Autonomous Apply on a phone" className="phone lift mx-auto -mb-24 mt-12 w-[78%] sm:hidden" />
+        <img src="/work/autoapply-phone.webp" srcSet="/work/autoapply-phone-s.webp 400w, /work/autoapply-phone.webp 780w" sizes="72vw" width="780" height="1688" loading="lazy" alt="Autonomous Apply on a phone" className="phone lift mx-auto -mb-24 mt-12 w-[78%] sm:hidden" />
       </div>
     </section>
 
@@ -80,7 +80,7 @@ const Work = () => (
         <Copy p={work.austin} button="bg-ink text-white" size="text-[clamp(3rem,5.6vw,5.5rem)]" />
         <div className="relative lg:-mr-24">
           <img src="/work/austin.webp" srcSet="/work/austin-s.webp 960w, /work/austin.webp 1920w" sizes="(min-width: 1024px) 60vw, 92vw" width="1920" height="1200" loading="lazy" alt="Austin McClain home page over the Columbus skyline" className="screen lift" />
-          <img src="/work/austin-phone.webp" width="780" height="1688" loading="lazy" alt="The same page on a phone" className="phone lift absolute -bottom-10 left-4 w-[24%] rounded-[1rem] border-4 sm:-left-8 sm:w-[19%] sm:rounded-[1.75rem] sm:border-[6px]" />
+          <img src="/work/austin-phone.webp" srcSet="/work/austin-phone-s.webp 400w, /work/austin-phone.webp 780w" sizes="(min-width: 640px) 13vw, 23vw" width="780" height="1688" loading="lazy" alt="The same page on a phone" className="phone lift absolute -bottom-10 left-4 w-[24%] rounded-[1rem] border-4 sm:-left-8 sm:w-[19%] sm:rounded-[1.75rem] sm:border-[6px]" />
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@ const Work = () => (
         <Copy p={work.keilah} button="bg-ink text-white" size="text-[clamp(3rem,5.6vw,5.5rem)]" className="lg:order-last" />
         <div className="relative lg:-ml-24">
           <img src="/work/keilah.webp" srcSet="/work/keilah-s.webp 960w, /work/keilah.webp 1920w" sizes="(min-width: 1024px) 60vw, 92vw" width="1920" height="1200" loading="lazy" alt="Keilah’s Cakes and Pastries home page: Crafting Sweet Moments" className="screen lift" />
-          <img src="/work/keilah-phone.webp" width="780" height="1688" loading="lazy" alt="The same page on a phone" className="phone lift absolute -bottom-10 right-4 w-[24%] rounded-[1rem] border-4 sm:-right-8 sm:w-[19%] sm:rounded-[1.75rem] sm:border-[6px]" />
+          <img src="/work/keilah-phone.webp" srcSet="/work/keilah-phone-s.webp 400w, /work/keilah-phone.webp 780w" sizes="(min-width: 640px) 13vw, 23vw" width="780" height="1688" loading="lazy" alt="The same page on a phone" className="phone lift absolute -bottom-10 right-4 w-[24%] rounded-[1rem] border-4 sm:-right-8 sm:w-[19%] sm:rounded-[1.75rem] sm:border-[6px]" />
         </div>
       </div>
     </section>

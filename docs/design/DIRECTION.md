@@ -119,3 +119,13 @@ Jiv handed the site over ("this code base is yours to manage"). The look above s
 - Each project needs `<name>.mp4` and a still `<name>.jpg`; the still shows when a phone refuses autoplay.
 - 3D scenes live in `src/components/scenes/` and load when near the screen, so text and buttons come first.
 - Fonts, icons and textures are served from `public/`, not from other sites. Model credits: `public/credits.txt`.
+
+## Front and back pass (2026-12-28)
+
+References: GOV.UK (error text between label and box, the form works without JavaScript), Stripe and Vercel
+(the whole page is in the HTML, structured data), Cloudflare and GitHub (security headers).
+
+- Scenes start in their finished state in the HTML and are wound back once JavaScript runs (`useSeen`), so a
+  search engine reads "11", never the "0" a count starts from.
+- The 404 page reuses the paper monster. The favicon is a J on the sun yellow.
+- Phone and desktop first screens each download only their own pictures (`Shot` in `Hero.jsx`).
