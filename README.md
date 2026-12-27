@@ -14,21 +14,13 @@ Welcome to my portfolio! This project showcases my skills, projects, and experie
 
 ## Features
 
-- **Responsive Design:** The portfolio is fully responsive and works on all devices.
-- **Interactive Elements:** Includes interactive 3D models and animations.
-- **Project Showcase:** Displays a selection of my projects with detailed descriptions and links.
-- **Contact Form:** Allows visitors to send me messages directly from the site.
-- **Download CV:** Visitors can download my CV directly from the site.
+- **Work first:** real product screens and results on the first screen.
+- **CV:** opens at `/resume`, with a PDF download.
+- **Contact form:** sends an email through EmailJS.
 
 ## Technologies Used
 
-- **React:** JavaScript library for building user interfaces.
-- **Three.js:** JavaScript library for creating 3D graphics.
-- **GSAP:** JavaScript library for animations.
-- **Tailwind CSS:** Utility-first CSS framework for styling.
-- **EmailJS:** Service for sending emails directly from the client-side.
-- **React-Scroll:** Library for smooth scrolling navigation.
-- **React-Responsive:** Library for media query hooks in React.
+React, Vite, Tailwind CSS and EmailJS. Design notes: `docs/design/DIRECTION.md`.
 
 ## Installation
 
@@ -72,36 +64,17 @@ Use the contact form to send me a message.
 Click the "Download CV" button to download my CV.
 
 ## Project Structure
-```bash
-src/
-├── assets/                 # Images and other assets
-├── components/             # Reusable components
-│   ├── Alert.jsx
-│   ├── Button.jsx
-│   ├── CanvasLoader.jsx
-│   ├── Computer.jsx
-│   ├── DemoComputer.jsx
-│   ├── Lazer.jsx
-│   ├── Midoriya.jsx
-│   ├── Pikachu.jsx
-│   ├── ReactLogo.jsx
-│   ├── Target.jsx
-│   └── Labubu.jsx
-├── constants/              # Constants and configuration
-│   └── index.js
-├── hooks/                  # Custom hooks
-│   └── useAlert.js
-├── sections/               # Main sections of the portfolio
-│   ├── About.jsx
-│   ├── Contact.jsx
-│   ├── Footer.jsx
-│   ├── Hero.jsx
-│   ├── Navbar.jsx
-│   └── Projects.jsx
-├── App.jsx                 # Main app component
-├── index.css               # Global styles
-└── main.jsx                # Entry point
 ```
+src/
+├── Root.jsx        # "/" is the site, "/resume" is the CV dialog
+├── App.jsx         # Section order
+├── sections/       # Navbar, Hero, Work, Results, About, Contact, Footer
+├── components/     # Receipt, CV and its dialog
+├── constants/      # Navigation and work scenes
+└── data/profile.js # Everything that comes from the resume
+public/work/        # Captures of the live products
+```
+
 ## Contributing
 Contributions are welcome! If you have any suggestions or improvements, feel free to create an issue or submit a pull request.
 

@@ -1,5 +1,36 @@
 # farfolio design direction
 
+## Current direction (2026-12-27): the work is the first screen
+
+Jiv's note: not bland, start from a real reference. A client must see what he builds, and the results, before scrolling.
+This replaces the dark 3D look described under "History".
+
+**References (behaviour only, no code copied)**
+- Surya Aditya (surya-aditya.com): one flat ground per scene, two type sizes far apart.
+- The Content Architecture (contentarchitecture.dev): results printed as a receipt.
+- Lama Lama (lamalama.com): a floating dark pill for navigation that reads over any scene.
+- Oui Will (ouiwill.com): product media at full size, and the `cubic-bezier(0.33, 0, 0.017, 1)` rise.
+
+**Signature:** the receipt. His strongest results are about money counted and money saved, so they print as an
+itemised receipt on load. It hangs from the top edge on desktop and feeds out of a slot on a phone.
+
+**Rules**
+- Grounds are named tokens in `tailwind.config.js`: `sun` is Jiv (hero, contact); each product has its own, taken
+  from the product. General Sans for everything, Departure Mono only for the receipt and code.
+- Product pictures are captures of the live product, never mock-ups, never upscaled. They live in `public/work/`.
+- Result bars are drawn to scale ($12 is 2% of $600).
+- No 3D, no scroll library. Motion is CSS; `animation-timeline: view()` where supported, otherwise things are in place.
+- No stock icon set on the page. Words do the work.
+
+**Claims.** Every number comes from the resume (`src/data/profile.js`). Checked against the live thing on 2026-12-27
+and removed: Austin McClain "live listings" and "MLS feed" (his listings page shows 0 listings), and "published as
+@ayahay/knowledge-base-sdk" (not on npm; the public GitHub repo is what we link).
+
+**To refresh a product picture:** capture the live site at 1440x900 (scale 3) and 390x844 (scale 3), then
+`cwebp -q 82 -resize 1920 0`, plus a 960 px `-s` version. `gassure.mp4` is the old recording cropped to the phones.
+
+## History
+
 ## Decision (2026-11-04)
 
 Keep the existing design system and make it better. Three alternative directions were built as live
