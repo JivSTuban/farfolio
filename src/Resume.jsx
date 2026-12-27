@@ -21,7 +21,7 @@ const Entry = ({ title, where, href, when, bullets }) => (
   <article className="mt-7 print:mt-2">
     <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
       <h3 className="text-xl font-semibold leading-snug text-black print:text-[1.05rem]">
-        {title} <span className="block font-normal text-ink sm:inline"><span className="hidden sm:inline">· </span>{href ? <a href={href} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink print:no-underline">{where}</a> : where}</span>
+        {title} <span className="block font-normal text-ink sm:inline"><span className="hidden sm:inline">· </span>{href ? <a href={href} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink touch:-my-3 touch:inline-block touch:py-3 print:no-underline">{where}</a> : where}</span>
       </h3>
       <p className="mt-1 text-base text-ink/70 sm:mt-0 sm:shrink-0 print:text-[0.88rem]">{when}</p>
     </div>
@@ -35,8 +35,8 @@ export default function Resume() {
   return (
     <main className="resume min-h-dvh bg-white pb-20 text-ink print:min-h-0 print:pb-0 print:pt-[0.5in]">
       <nav aria-label="Resume" className={`${page} flex items-center justify-between py-3 sm:py-6 print:hidden`}>
-        <a href="/" className="flex min-h-11 items-center font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See my work</a>
-        <a href="/resume/Jiv_Tuban_Resume.pdf" download className="btn min-h-11 bg-ink text-white">Download PDF</a>
+        <a href="/" className="flex min-h-12 items-center font-medium underline decoration-ink/30 underline-offset-4 hover:decoration-ink">See my work</a>
+        <a href="/resume/Jiv_Tuban_Resume.pdf" download className="btn min-h-12 bg-ink text-white">Download PDF</a>
       </nav>
 
       <div className={page}>
@@ -48,7 +48,7 @@ export default function Resume() {
           <address className="mt-2 flex shrink-0 flex-wrap gap-x-5 text-base not-italic text-ink/80 sm:mt-0 sm:block sm:text-right print:text-[0.88rem] print:leading-[1.55]">
             <span className="hidden sm:block">{person.location} · Remote</span>
             {contact.map(({ label, text, href, wideOnly }) => (
-              <a key={label} href={href} className={`${wideOnly ? 'hidden' : 'flex'} min-h-11 items-center underline decoration-ink/30 underline-offset-4 hover:decoration-ink sm:block sm:min-h-0 sm:py-0.5 print:py-0 print:no-underline`}>
+              <a key={label} href={href} className={`${wideOnly ? 'hidden' : 'flex'} -mx-1.5 min-h-12 items-center px-1.5 sm:mx-0 sm:px-0 underline decoration-ink/30 underline-offset-4 hover:decoration-ink sm:block sm:min-h-0 sm:py-0.5 touch:sm:flex touch:sm:min-h-12 touch:sm:justify-end print:py-0 print:no-underline`}>
                 <span className="sm:hidden">{label}</span><span className="hidden sm:inline">{text}</span>
               </a>
             ))}
@@ -85,9 +85,9 @@ export default function Resume() {
 
         <Section title="Education and certifications">
           <p className="mt-4 text-lg leading-snug print:mt-2 print:text-base print:leading-[1.42]"><Text>{`**${education.degree}**, ${education.school}, ${education.graduated.replace(' ', '\u00a0')}`}</Text></p>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg leading-snug marker:text-resume print:mt-0.5 print:grid print:grid-cols-2 print:space-y-0 print:text-base print:leading-[1.42]">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg leading-snug touch:mt-1 touch:space-y-0 touch:leading-[3rem] marker:text-resume print:mt-0.5 print:grid print:grid-cols-2 print:space-y-0 print:text-base print:leading-[1.42]">
             {certificates.map(({ title, href }) => (
-              <li key={title}>{href ? <a href={href} className="underline decoration-ink/30 underline-offset-4 hover:decoration-ink print:no-underline">{title}</a> : title}</li>
+              <li key={title}>{href ? <a href={href} className="inline-block underline decoration-ink/30 underline-offset-4 hover:decoration-ink print:no-underline">{title}</a> : title}</li>
             ))}
           </ul>
         </Section>
