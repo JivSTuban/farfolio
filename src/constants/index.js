@@ -1,5 +1,5 @@
 // Page copy (experience, projects, skills) lives in src/data/profile.js.
-// This file keeps only navigation and the 3D hero layout numbers.
+// This file keeps navigation and the projects on the monitor.
 export const navLinks = [
     {
       id: 1,
@@ -23,13 +23,13 @@ export const navLinks = [
     },
   ];
 
-  // Resume projects first (copy comes from src/data/profile.js), then the older student projects.
+  // Only work a client should judge him by: his own products, open source, the hackathon win, client sites.
   export const myProjects = [
     {
-      title: 'Leedify - AI Sales Agent',
+      title: 'Leedify, AI Sales Agent',
       desc: 'Leedify texts leads over SMS and Messenger in Tagalog or English, finds out what they want, and books a viewing or hands them to a person.',
       subdesc:
-        'Every reply waits for human approval until a business switches it live. A LangGraph agent behind a FastAPI server, with a React web app and an Expo mobile app; 799 pull requests merged.',
+        'Every reply waits for human approval until a business switches it live. A LangGraph agent behind a FastAPI server, with a React web app and an Expo mobile app.',
       href: 'https://leedify.app',
       texture: '/textures/project/leedify.mp4',
       logo: '/assets/leedify-logo.png',
@@ -38,19 +38,19 @@ export const navLinks = [
         border: '0.2px solid #2B2B2B',
         boxShadow: '0px 0px 60px 0px #FFFFFF1F',
       },
-      spotlight: '/assets/spotlight1.png',
+      spotlight: '/assets/spotlight1.webp',
       tags: [
-        { id: 1, name: 'Python', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-        { id: 2, name: 'FastAPI', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
-        { id: 3, name: 'PostgreSQL', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-        { id: 4, name: 'React', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+        { id: 1, name: 'Python', path: '/assets/stack/python.svg' },
+        { id: 2, name: 'FastAPI', path: '/assets/stack/fastapi.svg' },
+        { id: 3, name: 'PostgreSQL', path: '/assets/stack/postgresql.svg' },
+        { id: 4, name: 'React', path: '/assets/stack/react.svg' },
       ],
     },
     {
-      title: 'Stock FOMO - Insider Filings',
+      title: 'Stock FOMO, Insider Filings',
       desc: 'Stock FOMO shows who is buying and who is selling: insider purchases and sales from SEC filings, in plain language, with charts.',
       subdesc:
-        'A pipeline reads the SEC daily index, parses Form 4 and Schedule 13D/G filings, and groups insider buying into clusters with per-person pages. 204 pull requests merged, mostly by AI coding agents I direct.',
+        'A pipeline reads the SEC daily index, parses Form 4 and Schedule 13D/G filings, and groups insider buying into clusters with per-person pages.',
       href: 'https://www.stockfomo.app',
       texture: '/textures/project/stockfomo.mp4',
       logo: '/assets/stockfomo-logo.png',
@@ -59,11 +59,11 @@ export const navLinks = [
         border: '0.2px solid #3A2A22',
         boxShadow: '0px 0px 60px 0px #E8DCC21F',
       },
-      spotlight: '/assets/spotlight2.png',
+      spotlight: '/assets/spotlight2.webp',
       tags: [
-        { id: 1, name: 'Next.js', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-        { id: 2, name: 'TypeScript', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-        { id: 3, name: 'MongoDB', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
+        { id: 1, name: 'Next.js', path: '/assets/stack/nextjs.svg' },
+        { id: 2, name: 'TypeScript', path: '/assets/stack/typescript.svg' },
+        { id: 3, name: 'MongoDB', path: '/assets/stack/mongodb.svg' },
       ],
     },
     {
@@ -79,16 +79,16 @@ export const navLinks = [
         border: '0.2px solid #17304A',
         boxShadow: '0px 0px 60px 0px #2F8AB54D',
       },
-      spotlight: '/assets/spotlight3.png',
+      spotlight: '/assets/spotlight3.webp',
       tags: [
-        { id: 1, name: 'TypeScript', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-        { id: 2, name: 'React', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-        { id: 3, name: 'PostgreSQL', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-        { id: 4, name: 'Vercel', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
+        { id: 1, name: 'TypeScript', path: '/assets/stack/typescript.svg' },
+        { id: 2, name: 'React', path: '/assets/stack/react.svg' },
+        { id: 3, name: 'PostgreSQL', path: '/assets/stack/postgresql.svg' },
+        { id: 4, name: 'Vercel', path: '/assets/stack/vercel.svg' },
       ],
     },
     {
-      title: 'GAssure - Trustless Escrow',
+      title: 'GAssure, Trustless Escrow',
       desc: 'GAssure is a blockchain-backed escrow solution for peer-to-peer and business transactions, built to stop middle-man scams. It won top prize among 196 teams and 980 students at the GCash ImaGnation 2025 hackathon.',
       subdesc:
         'A trustless escrow flow with immutable audit trails, real-time balance tracking, and multi-party transaction handling, built by the CAT5 team with React, Supabase, and Solana.',
@@ -99,231 +99,26 @@ export const navLinks = [
         border: '0.2px solid #10295C',
         boxShadow: '0px 0px 60px 0px #0066FF4D',
       },
-      spotlight: '/assets/spotlight4.png',
+      spotlight: '/assets/spotlight4.webp',
       tags: [
-        { id: 1, name: 'React', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-        { id: 2, name: 'Supabase', path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
-        { id: 3, name: 'Solana', path: 'https://cdn.simpleicons.org/solana' },
+        { id: 1, name: 'React', path: '/assets/stack/react.svg' },
+        { id: 2, name: 'Supabase', path: '/assets/stack/supabase.svg' },
+        { id: 3, name: 'Solana', path: '/assets/stack/solana.svg' },
       ],
     },
     {
-      title: "TJ's - Human Resource System",
-      desc: "TJ's Human Resource System is a comprehensive application designed to streamline HR processes and enhance employee management. Our system aims to provide an efficient and user-friendly interface for both managers and employees.",
-      subdesc: 'A comprehensive system built with Django and SQLite, featuring employee management, goal setting, time and attendance tracking, user profile management, leave management, and more. Utilizes HTML, CSS, Bootstrap, JavaScript, and Django-Templates for the frontend, with additional tools like Crispy, Django-Filter, Pillow, and Ruff.',
-      href: 'https://jiv.aetherrflare.studio/',
-      texture: '/textures/project/project1.mp4',
-      logo: '/assets/TJ_logo.png',
-      logoStyle: {
-        backgroundColor: '#1C1A43',
-        border: '0.2px solid #252262',
-        boxShadow: '0px 0px 60px 0px #635BFF4D',
-      },
-      spotlight: '/assets/spotlight5.png',
+      title: 'Austin McClain Real Estate',
+      desc: 'A site for a real estate agent in Columbus, Ohio, where buyers browse live listings and maps, run mortgage calculators, and book a consultation.',
+      subdesc: 'Built with React and Supabase. Listings come in from the MLS feed on their own, so the agent never updates them by hand.',
+      href: 'https://austinmcclain.com',
+      texture: '/textures/project/austin.mp4',
+      monogram: 'AM',
+      logoStyle: { backgroundColor: '#1B1F4B', border: '0.2px solid #2B3170', boxShadow: '0px 0px 60px 0px #4F5BFF4D' },
+      spotlight: '/assets/spotlight5.webp',
       tags: [
-        {
-          id: 1,
-          name: 'HTML',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg',
-        },
-        {
-          id: 2,
-          name: 'BootStrap',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
-        },
-        {
-          id: 3,
-          name: 'JavaScript',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg',
-        },
-        {
-          id: 4,
-          name: 'Django',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg',
-        },
-        {
-          id: 5,
-          name: 'SQLite',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',
-        },
-        
-      ],
-    },
-    {
-      title: 'JivGPT - Chat GPT Clone',
-      desc: 'The JivGPT is a web application that leverages the power of OpenAI\'s GPT-3.5 architecture to provide users with an interactive and conversational experience. This project offers a seamless platform for users to engage in natural language conversations with an AI chatbot, JivGPT, which is capable of understanding and generating human-like text based on user input.',
-      subdesc:
-        'JivGPT offers a versatile AI assistant with a user-friendly interface and real-time chat. It is built with React, CSS, HTML, Vite, and Axios, and is hosted on Netlify.',
-      href: 'https://jivgpt.netlify.app/?fbclid=IwAR0MKRaeyEArAbbIqWSBl44RmShOZ3ckfwi5KNgE7Lipnc_RYzMtTe5g9Ms',
-      texture: '/textures/project/project2.mp4',
-      logo: 'https://raw.githubusercontent.com/JivSTuban/JivGPT/8ac808273986830c263f512237f60ee22b54298b/src/assets/chatgpt.svg',
-      logoStyle: {
-        backgroundColor: '#13202F',
-        border: '0.2px solid #17293E',
-        boxShadow: '0px 0px 60px 0px #2F6DB54D',
-      },
-      spotlight: '/assets/spotlight2.png',
-      tags: [
-        {
-          id: 1,
-          name: 'React.js',
-          path: '/assets/react.svg',
-        },
-        {
-          id: 2,
-          name: 'CSS',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg',
-        },
-        {
-          id: 3,
-          name: 'HTML',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg',
-        },
-        {
-          id: 4,
-          name: 'Vite',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg',
-        },
-        {
-          id: 5,
-          name: 'Axios',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/axios/axios-plain.svg',
-        },
-      ],
-    },
-    {
-      title: 'Fesbok - Social Media',
-      desc: 'This application utilizes a backend built with PHP Laravel Framework, leveraging the efficiency and simplicity of SQLite as its database solution. Laravel brings a suite of features tailored to modern web development, including Eloquent ORM, Routing, Middleware, and Blade Templating.',
-      subdesc: 'On the frontend, the application employs Livewire in conjunction with Alpine.js to deliver a dynamic and interactive user experience. The application type is akin to a Facebook-like platform, encompassing key features such as User Authentication, Profiles, and Posts.',
-      href: 'https://github.com/JivSTuban/Fesbok',
-      texture: '/textures/project/project3.mp4',
-      logo: '/assets/fesbok.png',
-      logoStyle: {
-        backgroundColor: '#2A1816',
-        border: '0.2px solid #36201D',
-        boxShadow: '0px 0px 60px 0px #AA3C304D',
-      },
-      spotlight: '/assets/spotlight1.png',
-      tags: [
-        {
-          id: 1,
-          name: 'Laravel',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg',
-        },
-        {
-          id: 2,
-          name: 'Livewire',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/livewire/livewire-original.svg',
-        },
-        {
-          id: 3,
-          name: 'Alpine.js',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/alpinejs/alpinejs-original.svg',
-        },
-        {
-          id: 4,
-          name: 'Composer',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/composer/composer-original.svg',
-        },
-        {
-          id: 5,
-          name: 'SQLite',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',
-        },
-      ],
-    },
-    {
-      title: 'GameStore - Game Detail Management', 
-      desc: 'GameStore is composed to two microservices: a frontend Blazor app and a backend API built with ASP.NET Core. The project is designed to provide a platform for managing game details, including user authentication, and game creation.',
-      subdesc: 'The project practices clean architecture and microservices, ensuring a modular and maintainable codebase. The frontend Blazor app interacts seamlessly with the backend API, providing a smooth user experience for managing game details. The GameStore API includes endpoints for managing games, users, and authentication, leveraging Entity Framework and Identity Framework for secure and efficient data handling.',
-      href: 'https://github.com/JivSTuban/GameStore-Frontend',
-      texture: '/textures/project/project4.mp4',
-      logo: '/assets/game-controller.svg',
-      logoStyle: {
-        backgroundColor: '#0E1F38',
-        border: '0.2px solid #0E2D58',
-        boxShadow: '0px 0px 60px 0px #2F67B64D',
-      },
-      spotlight: '/assets/spotlight4.png',
-      tags: [
-        {
-          id: 1,
-          name: 'Blazor',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blazor/blazor-original.svg',
-        },
-        {
-          id: 2,
-          name: 'ASP.NET',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-original.svg',
-        },
-        {
-          id: 3,
-          name: 'C#',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg',
-        },
-        {
-          id: 4,
-          name: 'JavaScript',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg',
-        },
-        {
-          id: 5,
-          name: 'SQLite',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg',
-        },
-      ],
-    },
-    {
-      title: 'Mitsu Realm - 2D RPG',
-      desc: 'Mitsu Realm is a 2D java game that we created as our final project for our Object Oriented Programming class.',
-      subdesc: 'Mitsu Realm was a crude and hard-coded project, but it was through this experience that I learned a lot about Object-Oriented Programming (OOP). The project involved creating game mechanics, character interactions, and a basic game loop, all while applying OOP principles such as encapsulation, inheritance, and polymorphism. Despite its simplicity, Mitsu Realm was a valuable learning experience that laid the foundation for my understanding of OOP.',
-      href: 'https://github.com/JivSTuban/Mitsu-Realm',
-      texture: '/textures/project/project5.mp4',
-      logo: '/assets/robot-face-svgrepo-com.svg',
-      logoStyle: {
-        backgroundColor: '#60f5a1',
-        background:
-          'linear-gradient(0deg, #60F5A150, #60F5A150), linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(208, 213, 221, 0.8) 100%)',
-        border: '0.2px solid rgba(208, 213, 221, 1)',
-        boxShadow: '0px 0px 60px 0px rgba(35, 131, 96, 0.3)',
-      },
-      spotlight: '/assets/spotlight3.png',
-      
-      
-      tags: [
-        {
-          id: 1,
-          name: 'Java',
-          path: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
-        },
-        {
-          id: 2,
-          name: 'Piskel',
-          path: 'https://avatars.githubusercontent.com/u/28667131?v=4',
-        },
+        { id: 1, name: 'React', path: '/assets/stack/react.svg' },
+        { id: 2, name: 'Supabase', path: '/assets/stack/supabase.svg' },
+        { id: 3, name: 'Tailwind CSS', path: '/assets/stack/tailwindcss.svg' },
       ],
     },
   ];
-
-  export const calculateSizes = (isSmall, isMobile, isTablet) => {
-    return {
-      deskScale: isSmall ? 0.05 : isMobile ? 0.6 : isTablet ? 0.7 : 0.9,
-      deskPosition: isSmall ? [0, -1, 19] : isMobile ? [0, 1, 21] : isTablet ? [0, 0, 22] : [0, 0, 23],
-      ringPosition:
-      isSmall
-      ? [-7, 4.2, 0]
-      : isMobile
-      ? [-11, 7.2, 0]
-      : isTablet
-      ? [-10, 8.2, 0]
-      : [-13, 7.2, 0],
-      reactPosition: isSmall
-        ? [7, 4, 0]
-        : isMobile
-        ? [11, 7, 0]
-        : isTablet
-        ? [10, 8, 0]
-        : [13, 7, 0],
-      targetPosition: isSmall ? [-8, -9.5, -10] : isMobile ? [-9, -7, -10] : isTablet ? [-11, -9, -10] : [-13, -11, -10],
-      lazerPosition: isSmall ? [6, -6, 0] : isMobile ? [6.5, -4.5, 0] : isTablet ? [9, -5.5, 0] : [10, -7, 0],
-    };
-  };

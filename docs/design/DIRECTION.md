@@ -60,3 +60,15 @@ browser at the final viewport size first, or the recorder crops it), then
 
 `before/` is the site on 2026-11-04 before any change. `after/` holds states from the first pass (some of
 them show the removed Experience section and number-card screens).
+
+## Client-ready pass (2026-12-27)
+
+Jiv handed the site over ("this code base is yours to manage"). The look above stays. What changed:
+
+- CV: full screen on a phone, with its bar outside a scroller that does not bounce (iOS used to pull the
+  CV away from its close button). Phone order is contact, work, skills. "Products I Own" is back because
+  the CV is now opened on its own at `/resume`.
+- Projects: only work a client should judge him by. The five class projects are in git before this commit.
+- Each project needs `<name>.mp4` and a still `<name>.jpg`; the still shows when a phone refuses autoplay.
+- 3D scenes live in `src/components/scenes/` and load when near the screen, so text and buttons come first.
+- Fonts, icons and textures are served from `public/`, not from other sites. Model credits: `public/credits.txt`.

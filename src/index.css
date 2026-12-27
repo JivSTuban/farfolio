@@ -1,8 +1,13 @@
-@import url('https://fonts.cdnfonts.com/css/general-sans');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
 
 * {
   scroll-behavior: smooth;
@@ -19,13 +24,14 @@ body {
   font-family: 'General Sans', sans-serif;
 }
 
-@layer utilities {
+/* components, so a Tailwind class on the element can override them */
+@layer components {
   .c-space {
     @apply sm:px-10 px-5;
   }
 
   .head-text {
-    @apply sm:text-xl md:text-2xl text-3xl font-semibold text-gray_gradient;
+    @apply text-3xl md:text-4xl font-semibold text-gray_gradient;
   }
 
   .nav-ul {
@@ -50,7 +56,7 @@ body {
 
   /* button component */
   .btn {
-    @apply flex gap-4 items-center justify-center cursor-pointer p-3 rounded-md bg-black-300 transition-transform duration-150 ease-out active:scale-95 text-white mx-auto;
+    @apply flex gap-4 items-center justify-center cursor-pointer px-5 min-h-12 rounded-md bg-black-300 transition-transform duration-150 ease-out active:scale-95 text-white mx-auto;
   }
 
   .btn-ping {
@@ -61,7 +67,6 @@ body {
     @apply relative inline-flex rounded-full h-3 w-3 bg-green-500;
   }
 
-  /* hero section */
   /* about section */
   .grid-container {
     @apply w-full h-full border border-black-300 bg-black-200 rounded-lg sm:p-7 p-4 flex flex-col gap-5;
@@ -81,54 +86,16 @@ body {
 
   /* projects section  */
   .arrow-btn {
-    @apply w-10 h-10 p-3 cursor-pointer active:scale-95 transition-transform duration-150 ease-out rounded-full arrow-gradient;
+    @apply w-11 h-11 flex items-center justify-center rounded-full border border-black-300 bg-black-200 hover:bg-black-300 active:scale-95 transition-[background-color,transform] duration-150 ease-out;
   }
 
   .tech-logo {
     @apply w-10 h-10 rounded-md p-2 bg-neutral-100 bg-opacity-10 backdrop-filter backdrop-blur-lg flex justify-center items-center;
   }
 
-  /* clients section */
-  .client-container {
-    @apply grid md:grid-cols-2 grid-cols-1 gap-5 mt-12;
-  }
-
-  .client-review {
-    @apply rounded-lg md:p-10 p-5 col-span-1 bg-black-300 bg-opacity-50;
-  }
-
-  .client-content {
-    @apply flex lg:flex-row flex-col justify-between lg:items-center items-start gap-5 mt-7;
-  }
-
-  /*  work experience section */
-  .work-container {
-    @apply grid lg:grid-cols-3 grid-cols-1 gap-5 mt-12;
-  }
-
-  .work-canvas {
-    @apply col-span-1 rounded-lg bg-black-200 border border-black-300;
-  }
-
-  .work-content {
-    @apply col-span-2 rounded-lg bg-black-200 border border-black-300;
-  }
-
-  .work-content_container {
-    @apply grid grid-cols-[auto_1fr] items-start gap-5 transition-colors ease-out duration-200 hover:bg-black-300 rounded-lg sm:px-5 px-2.5;
-  }
-
-  .work-content_logo {
-    @apply rounded-3xl w-16 h-16 p-2 bg-black-600;
-  }
-
-  .work-content_bar {
-    @apply flex-1 w-0.5 mt-4 h-full bg-black-300 group-hover:bg-black-500 group-last:hidden;
-  }
-
   /* contact section */
   .contact-container {
-    @apply max-w-xl relative z-10 sm:px-10 px-5;
+    @apply max-w-xl w-full mx-auto sm:px-6 px-2 py-6 sm:py-10;
   }
 
   .field-label {
@@ -136,15 +103,11 @@ body {
   }
 
   .field-input {
-    @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 shadow-black-200 shadow-2xl focus:outline-none;
+    @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 border border-transparent focus:outline-none focus:border-white-500 transition-colors;
   }
 
   .field-btn {
-    @apply bg-black-500 px-5 py-2 min-h-12 rounded-lg shadow-black-200 shadow-2xl flex justify-center items-center text-lg text-white gap-3;
-  }
-
-  .field-btn_arrow {
-    @apply w-2.5 h-2.5 object-contain invert brightness-0;
+    @apply bg-white px-5 py-2 min-h-12 rounded-lg flex justify-center items-center text-lg font-medium text-black gap-3 active:scale-[0.98] transition-transform duration-150 disabled:opacity-60;
   }
 
   /*  footer */
@@ -153,7 +116,7 @@ body {
   }
 
   .globe-container {
-    @apply rounded-full overflow-hidden w-[326px] h-[326px] mx-auto flex justify-center items-center;
+    @apply w-[300px] h-[300px] mx-auto flex justify-center items-center;
   }
 }
 
@@ -166,197 +129,12 @@ body {
   scrollbar-width: none;
 }
 
-/* n8n chat customization */
-:root {
-  /* Colors */
-  --chat--color-primary: #010103;
-  --chat--color-primary-shade-50: rgba(255, 255, 255, 0.1);
-  --chat--color-primary-shade-100: rgba(255, 255, 255, 0.15);
-  --chat--color-secondary: #ffffff;
-  --chat--color-secondary-shade-50: rgba(255, 255, 255, 0.8);
-  --chat--color-white: #ffffff;
-  --chat--color-light: rgba(255, 255, 255, 0.9);
-  --chat--color-light-shade-50: rgba(255, 255, 255, 0.7);
-  --chat--color-light-shade-100: rgba(255, 255, 255, 0.5);
-  --chat--color-medium: rgba(255, 255, 255, 0.6);
-  --chat--color-dark: #010103;
-  --chat--color-disabled: rgba(255, 255, 255, 0.4);
-  --chat--color-typing: rgba(255, 255, 255, 0.7);
-
-  /* Layout */
-  --chat--spacing: 1.25rem;
-  --chat--border-radius: 1rem;
-  --chat--transition-duration: 0.3s;
-  
-  /* Window */
-  --chat--window--width: 340px;
-  --chat--window--height: 500px;
-  --chat--window--border-radius: 1rem;
-  --chat--window--box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --chat--window--backdrop-filter: blur(12px);
-
-  /* Header */
-  --chat--header--background: rgba(1, 1, 3, 0.95);
-  --chat--header--color: var(--chat--color-light);
-  --chat--header--border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  --chat--header--backdrop-filter: blur(8px);
-  --chat--header--padding: 1rem;
-  --chat--header-height: 100px;
-  
-  /* Messages */
-  --chat--message--font-size: 0.9rem;
-  --chat--message--line-height: 1.5;
-  --chat--message--padding: 0.75rem 1rem;
-  --chat--message--border-radius: 0.75rem;
-  --chat--message--bot--background: rgba(255, 255, 255, 0.08);
-  --chat--message--bot--color: var(--chat--color-white);
-  --chat--message--user--background: rgba(255, 255, 255, 0.05);
-  --chat--message--user--color: var(--chat--color-white);
-  --chat--message--pre--background: rgba(0, 0, 0, 0.2);
-  
-  /* Toggle Button */
-  --chat--toggle--background: #010103;
-  --chat--toggle--hover--background: rgba(255, 255, 255, 0.1);
-  --chat--toggle--active--background: rgba(255, 255, 255, 0.15);
-  --chat--toggle--color: var(--chat--color-white);
-  --chat--toggle--size: 56px;
-  --chat--toggle--border: 1px solid rgba(255, 255, 255, 0.1);
-  --chat--toggle--box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  --chat--toggle--backdrop-filter: blur(8px);
-}
-
-/* Custom chat toggle button */
-#n8n-chat .toggle-button {
-  width: 56px !important;
-  height: 56px !important;
-  background: rgba(1, 1, 3, 0.9) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 50% !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-  backdrop-filter: blur(8px) !important;
-  transition: all 0.3s ease !important;
-  padding: 0 !important;
-  margin: 1rem !important;
-}
-
-#n8n-chat .toggle-button:hover {
-  transform: scale(1.05) !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-}
-
-#n8n-chat .toggle-button:active {
-  transform: scale(0.95) !important;
-}
-
-#n8n-chat .toggle-button svg {
-  width: 24px !important;
-  height: 24px !important;
-  fill: white !important;
-}
-
-/* Chat window customization */
-.n8n-chat-window {
-  border-radius: var(--chat--window--border-radius) !important;
-  box-shadow: var(--chat--window--box-shadow) !important;
-  backdrop-filter: var(--chat--window--backdrop-filter) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-#n8n-chat .header {
-  min-height: var(--chat--header-height) !important;
-  padding: var(--chat--header--padding) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-}
-
-#n8n-chat .header h3 {
-  font-size: 1rem !important;
-  font-weight: 500 !important;
-  margin-bottom: 2px !important;
-  line-height: 1.4 !important;
-}
-
-#n8n-chat .header p {
-  font-size: 0.8rem !important;
-  opacity: 0.7 !important;
-  line-height: 1.4 !important;
-}
-
-#n8n-chat .messages {
-  padding: 0.75rem !important;
-}
-
-#n8n-chat .message-wrapper {
-  margin: 0.5rem 0 !important;
-}
-
-#n8n-chat .input-wrapper {
-  padding: 0.75rem !important;
-  background: rgba(1, 1, 3, 0.95) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Input field customization */
-.n8n-chat-input {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px 16px;
-  color: var(--chat--color-white);
-  transition: all var(--chat--transition-duration) ease;
-}
-
-.n8n-chat-input:focus {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.hero_container {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-}
-
-.hero_content {
-  position: relative;
-  z-index: 10;
-  padding-top: min(10vh, 80px);
-}
-
-@media (min-width: 768px) {
-  .hero_content {
-    padding-top: min(15vh, 120px);
-  }
-}
-
-.hero_tag {
-  font-size: clamp(1rem, 4vw, 1.5rem);
-  line-height: 1.4;
-  text-align: center;
-  max-width: 90%;
-  margin: 0 auto 1.5rem;
-  opacity: 0.8;
-  position: relative;
-  z-index: 1;
-}
-
 .waving-hand {
   animation-name: wave-animation;
   animation-duration: 2.5s;
   animation-iteration-count: infinite;
   transform-origin: 70% 70%;
   display: inline-block;
-}
-
-.arrow-gradient {
-  background-image: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.1) 10%,
-    rgba(255, 255, 255, 0.000025) 50%,
-    rgba(255, 255, 255, 0.000025) 50%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
 }
 
 @keyframes wave-animation {

@@ -20,7 +20,7 @@ const CanvasLoader = () => {
           fontWeight: 800,
           marginTop: 40,
         }}>
-        {progress !== 0 ? `${progress.toFixed(2)}%` : 'Loading...'}
+        {progress !== 0 ? `${Math.round(progress)}%` : 'Loading...'}
       </p>
     </Html>
   );
