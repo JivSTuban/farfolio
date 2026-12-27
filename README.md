@@ -23,6 +23,6 @@ Merging to `main` deploys.
 
 ## Contact form settings
 
-Set on Vercel as sensitive variables: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_FROM`, `CONTACT_TO`. The limit of 5 messages in 10 minutes for one address is a rule in the project's Vercel Firewall.
+Set on Vercel as sensitive variables: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_FROM`, `CONTACT_TO`. One address can send 5 messages in 10 minutes (`server/contact.js`).
 
 Design notes: `docs/design/DIRECTION.md`. Font and picture credits: `public/credits.txt`.

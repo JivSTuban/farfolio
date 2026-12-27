@@ -2,6 +2,8 @@
 
 export const LIMITS = { name: 100, email: 254, message: 5000 };
 const MAX_BODY = 32_000;
+const PER_ADDRESS = 5;
+const WINDOW = 10 * 60_000;
 const EMAIL = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]{2,}$/;
 const clean = (v, multiline) =>
   // eslint-disable-next-line no-control-regex
@@ -23,6 +25,17 @@ const page = (title, text) => `<!doctype html><html lang="en"><meta charset="utf
 
 export const createHandler = ({ send, contact, log = console.error }) => {
   const recent = new Map(); // id of a draft -> its send, so a retry or double click does not mail twice
+
+  // Counted per running copy of this function, which a small site rarely has more than one of.
+  const hits = new Map(); // address -> times of its recent messages
+  const tooMany = (ip) => {
+    const now = Date.now();
+    for (const [k, times] of hits) if (now - times.at(-1) > WINDOW) hits.delete(k);
+    const times = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
+    if (times.length >= PER_ADDRESS) return true;
+    hits.set(ip, [...times, now]);
+    return false;
+  };
 
   const sendOnce = (id, data) => {
     if (!id) return send(data);
@@ -67,6 +80,8 @@ export const createHandler = ({ send, contact, log = console.error }) => {
     if (Object.keys(errors).length) return reply(422, { errors });
 
     const id = typeof body.id === 'string' && /^[\w-]{8,64}$/.test(body.id) ? body.id : null;
+    const ip = request.headers.get('x-real-ip');
+    if (ip && !recent.has(id) && tooMany(ip)) return reply(429);
     try {
       await sendOnce(id, data);
       return reply(200);
