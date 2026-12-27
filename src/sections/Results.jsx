@@ -88,17 +88,7 @@ const Spend = () => {
 };
 
 // One parked car per sale. Seen from above, they pull in one after another.
-const paint = ['#FBFBF9', '#FFC21A', '#8FE3C4', '#BCD6F0'];
-const Car = ({ color }) => (
-  <svg viewBox="0 0 60 120" className="block w-full" aria-hidden="true">
-    <path d="M9 34h42M9 90h42" stroke="#0B0A07" strokeWidth="13" strokeLinecap="round" />
-    <path d="M17 5C24 2 36 2 43 5c8 4 10 13 10 25v62c0 13-4 21-11 23-8 2-16 2-24 0C11 113 7 105 7 92V30C7 18 9 9 17 5Z" fill={color} />
-    <path d="M13 42c10-6 24-6 34 0l-4 14c-8-3-18-3-26 0Z" fill="#16130C" />
-    <path d="M17 93c8 3 18 3 26 0l3 10c-10 4-22 4-32 0Z" fill="#16130C" />
-    <path d="M12 50l3 9v28l-3 8ZM48 50l-3 9v28l3 8Z" fill="#16130C" />
-    <path d="M12 12l7-4M48 12l-7-4" stroke="#FFF6D6" strokeWidth="4" strokeLinecap="round" />
-  </svg>
-);
+const cars = ['white', 'yellow', 'mint', 'blue'];
 const Sales = () => {
   const [ref, seen] = useSeen(0.35);
   return (
@@ -110,7 +100,7 @@ const Sales = () => {
       <div className="flex flex-wrap justify-center bg-[#24221D] px-2 pb-10 sm:flex-nowrap sm:px-6 lg:pb-16" aria-hidden="true">
         {Array.from({ length: 11 }, (_, i) => (
           <div key={i} className="-ml-[3px] w-[16.4%] border-x-[3px] border-t-[3px] border-white/80 px-[2.2%] py-6 sm:w-auto sm:flex-1 sm:px-[1.1%] lg:py-10">
-            <div className={`transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${seen ? '' : 'translate-y-[160%]'}`} style={{ transitionDelay: `${i * 110}ms` }}><Car color={paint[(i * 3) % 4]} /></div>
+            <div className={`transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${seen ? '' : 'translate-y-[160%]'}`} style={{ transitionDelay: `${i * 110}ms` }}><img src={`/art/car-${cars[(i * 3) % 4]}.webp`} alt="" width="270" height="592" loading="lazy" className="w-full drop-shadow-[5px_7px_5px_rgb(0_0_0/0.55)]" /></div>
           </div>
         ))}
       </div>

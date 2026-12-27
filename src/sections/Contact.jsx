@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import useSeen from '../hooks/useSeen.js';
 import { person } from '../data/profile.js';
 
 const empty = { name: '', email: '', message: '' };
 
 const Contact = () => {
   const [form, setForm] = useState(empty);
+  const [monster, near] = useSeen(0.5);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
   const handleChange = ({ target: { name, value } }) => {
@@ -34,13 +36,24 @@ const Contact = () => {
 
   return (
     <section id="contact" className="bg-sun">
-      <div className="wrap grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-32">
-        <div>
-          <h2 className="display text-[clamp(3rem,7vw,6.75rem)]">What’s eating your team’s day?</h2>
-          <p className="mt-6 max-w-[30rem] text-xl font-medium leading-snug sm:text-2xl">Tell me what you want built or automated, and I’ll reply by email.</p>
+      <div className="wrap grid pt-20 lg:grid-cols-2 lg:gap-x-20 lg:pt-32">
+        <h2 className="display text-[clamp(3.25rem,9.6vw,9.5rem)] lg:col-span-2">What’s eating your team’s day?</h2>
+        <div className="flex min-w-0 flex-col lg:mt-12">
+          <p className="mt-6 max-w-[30rem] text-xl font-medium leading-snug sm:text-2xl lg:mt-0">Tell me what you want built or automated, and I’ll reply by email.</p>
+          <img
+            ref={monster}
+            src="/art/paper-monster.webp"
+            srcSet="/art/paper-monster-s.webp 640w, /art/paper-monster.webp 1120w"
+            sizes="(min-width: 1024px) 42vw, 88vw"
+            width="1120"
+            height="1120"
+            loading="lazy"
+            alt="Illustration: a shaggy monster made of receipts and folders, eating a desk calendar"
+            className={`mx-auto -mb-6 mt-8 w-full max-w-[24rem] sm:max-w-[30rem] lg:mb-0 lg:mt-auto lg:max-w-[38rem] lg:pt-8 ${near ? 'munch' : ''}`}
+          />
         </div>
 
-        <div className="overflow-hidden rounded-xl bg-[#1D1B17] text-white shadow-[18px_28px_56px_-12px_rgb(60_38_0/0.55)]">
+        <div className="relative mb-20 self-start overflow-hidden rounded-xl bg-[#1D1B17] lg:mb-32 lg:mt-12 text-white shadow-[18px_28px_56px_-12px_rgb(60_38_0/0.55)]">
           <div className="flex gap-2 bg-[#35322C] p-3.5" aria-hidden="true">
             <div className="h-3 w-3 rounded-full bg-[#FF5F57]" />
             <div className="h-3 w-3 rounded-full bg-[#FEBC2E]" />

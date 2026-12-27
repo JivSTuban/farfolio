@@ -39,6 +39,12 @@ experience, certificates, about, contact. Nothing important may live only in the
 - Projects left out after opening them live: airport booking form (no maps key), TradeLogic (shows people's emails),
   Night Shift HQ (behind a login). weewoo has no link because its site only handles email confirmations.
 
+**Generated art (2026-12-27, Jiv: use any tool that makes it better, never fake proof).** Art sits only where there is no real screen:
+the parked cars and the paper monster in Contact, in `public/art/`. Prompts are in `docs/design/art/`; made with Codex image
+generation on a green ground and keyed out. Never generate a screenshot, badge, award, client photo or quote.
+References opened for this pass (behaviour only): Gumroad (a character that breaks out of its shape on yellow, one giant
+number alone), PostHog (a character leaning on a card), Oui Will (one physical object at full size), Brittany Chiang (work history).
+
 ## History
 
 ## Decision (2026-11-04)
