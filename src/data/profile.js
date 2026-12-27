@@ -13,7 +13,7 @@ export const person = {
     'AI engineer who builds the systems companies use to win customers, count their ad money correctly and cut manual work. Ships to production and runs it after launch.',
 };
 
-// Newest first. `stops` feeds the route-board lettering (place names, not job duties).
+// Newest first, by end date.
 export const experience = [
   {
     code: 'TRC',
@@ -35,6 +35,38 @@ export const experience = [
     ],
   },
   {
+    code: 'AYH',
+    role: 'Software Engineer Intern',
+    type: 'Internship',
+    company: 'Ayahay',
+    place: 'Cebu, Philippines',
+    mode: 'Hybrid',
+    start: 'Nov 2025',
+    end: 'Mar 2026',
+    logo: '/assets/ayahay_logo.jpeg',
+    bullets: [
+      'Cut RAG chatbot response time about 40% and raised retrieval recall 57% with NestJS microservices and retrieval tuning.',
+      'Built the knowledge-base SDK and React chat widget behind Ayahay’s multi-tenant chatbots, published as open source.',
+      'Brought route and schedule lookups in the maritime booking system under one second.',
+    ],
+  },
+  {
+    code: 'CFA',
+    role: 'AI Automation Developer',
+    type: 'Part-time',
+    company: 'Cinematography for Actors Institute',
+    place: 'Los Angeles, CA',
+    mode: 'Remote',
+    start: 'Jul 2025',
+    end: 'Jan 2026',
+    logo: '/assets/cinematographyforactors_logo.jpeg',
+    bullets: [
+      'Cut email response time 70% with AI replies on Google Cloud Run, grounded in 50+ SOPs and FAQs.',
+      'Automated grant information requests, with replies that attach the right documents from Google Drive.',
+      'Took the site’s mobile Lighthouse score from 45 to 85+, and its main content from 15.4s to under 3.5s.',
+    ],
+  },
+  {
     code: 'CRW',
     role: 'Technical Lead',
     type: 'Full-time contract',
@@ -48,22 +80,6 @@ export const experience = [
       'Rebuilt a speed-to-lead AI agent in one week; at its first dealership it led to 11 vehicle sales, an estimated $400K.',
       'Led 6 AI products across 10+ car dealerships as technical contact, and cut lead processing from hours to seconds with n8n and GoHighLevel.',
       'Restored critical production workflows by fixing routing logic, standardizing payloads and adding retries.',
-    ],
-  },
-  {
-    code: 'AYH',
-    role: 'Software Engineer Intern',
-    type: 'Internship',
-    company: 'Ayahay',
-    place: 'Cebu, Philippines',
-    mode: 'Hybrid',
-    start: 'Nov 2025',
-    end: 'Mar 2026',
-    logo: '/assets/ayahay_logo.jpeg',
-    bullets: [
-      'Architected and deployed multi-tenant RAG chatbot infrastructure for Ayahay v2, shipping a backend knowledge-base SDK and React chat UI library for reusable tenant integrations.',
-      'Refactored chatbot services into NestJS microservices, reducing response latency by about 40% and improving retrieval recall by about 57% through similarity-threshold tuning and prompt optimization.',
-      'Centralized business logic for Next.js and NestJS maritime booking systems in an API gateway and optimized PostgreSQL route and schedule lookups to sub-second latency.',
     ],
   },
   {
@@ -82,22 +98,28 @@ export const experience = [
       'Built Python/Flask and Supabase order tooling for 5 print locations and a RAG-powered CRM assistant.',
     ],
   },
+];
+
+export const products = [
   {
-    code: 'CFA',
-    role: 'AI Automation Developer',
-    type: 'Part-time',
-    company: 'Cinematography for Actors Institute',
-    place: 'Los Angeles, CA',
-    mode: 'Remote',
-    start: 'Jul 2025',
-    end: 'Jan 2026',
-    logo: '/assets/cinematographyforactors_logo.jpeg',
-    bullets: [
-      'Architected and deployed AI-powered email automation on Google Cloud Run, reducing response time by 70% with contextual replies grounded in 50+ SOPs, FAQs, and internal company documents.',
-      'Built grant information request automation using Cloud Run, Node.js, and Google Drive integrations, eliminating manual notification workflows and enabling document-aware responses with attachments.',
-      'Managed Google Cloud infrastructure across Cloud Run, Pub/Sub, Secret Manager, and Cloud Storage while optimizing Ghost CMS mobile Lighthouse from 45 to 85+ (LCP from 15.4s to under 3.5s).',
-    ],
+    name: 'Leedify, AI sales agent',
+    href: 'https://leedify.app',
+    when: 'Jul 2026 to Present',
+    text: 'Texts leads in Tagalog or English, qualifies them, and books a property viewing or hands off to a person. I chose its model by testing 3 LLMs on 30 scripted conversations: 98% F1 on lead details, 0.4s median reply.',
   },
+  {
+    name: 'Stock FOMO, insider filings in plain language',
+    href: 'https://www.stockfomo.app',
+    when: 'Nov 2026 to Present',
+    text: 'Turns SEC Form 4 and 13D/G filings into insider-buying clusters with charts and a page per person.',
+  },
+];
+
+// Shown on the home page; same numbers as the bullets above.
+export const results = [
+  { value: '$2M+', label: 'a year in ad spend tracked for 45 clinics' },
+  { value: '4,100+', label: 'sales calls scored by AI' },
+  { value: '98%', label: 'cut from an automation bill' },
 ];
 
 export const award = {

@@ -1,154 +1,79 @@
+import { lazy, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Suspense, useRef, useState } from 'react';
+import LazyScene from '../components/LazyScene.jsx';
+import { person } from '../data/profile.js';
 
-import useAlert from '../hooks/useAlert.js';
-import Alert from '../components/Alert.jsx';
-import { useMediaQuery } from 'react-responsive';
-import { Pikachu } from '../components/Pikachu.jsx';
-import { Canvas } from '@react-three/fiber';
-import { Center } from '@react-three/drei';
-import useNearViewport from '../hooks/useNearViewport.js';
-
+const PikachuScene = lazy(() => import('../components/scenes/PikachuScene.jsx'));
+const empty = { name: '', email: '', message: '' };
 
 const Contact = () => {
-  const formRef = useRef();
-  const pikachuRef = useRef();
-  const showPikachu = useNearViewport(pikachuRef);
-
-  const { alert, showAlert, hideAlert } = useAlert();
-  const [loading, setLoading] = useState(false);
-
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
   const handleChange = ({ target: { name, value } }) => {
-    setForm({ ...form, [name]: value });
+    setForm((f) => ({ ...f, [name]: value }));
+    setStatus('idle');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-
-    emailjs
-      .send(
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      await emailjs.send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: 'Jiv Tuban',
-          from_email: form.email,
-          to_email: 'jivtuban14@gmail.com',
-          message: form.message,
-        },
+        { from_name: form.name, to_name: person.name, from_email: form.email, to_email: person.email, message: form.message },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
-      )
-      .then(
-        () => {
-          setLoading(false);
-          showAlert({
-            show: true,
-            text: 'Thank you for your message 😃',
-            type: 'success',
-          });
-
-          setTimeout(() => {
-            hideAlert(false);
-            setForm({
-              name: '',
-              email: '',
-              message: '',
-            });
-          }, [3000]);
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          showAlert({
-            show: true,
-            text: "I didn't receive your message 😢",
-            type: 'danger',
-          });
-        },
       );
+      setForm(empty);
+      setStatus('sent');
+    } catch (error) {
+      console.error(error);
+      setStatus('failed'); // the text they typed stays in the form
+    }
   };
-  const isWideScreen = useMediaQuery({ minWidth: 1024 });
 
   return (
-    <>
-      {alert.show && <Alert {...alert} />}
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex items-center gap-1.5 rounded-t-lg bg-zinc-800 p-3" aria-hidden="true">
+        <div className="h-3 w-3 rounded-full bg-red-500" />
+        <div className="h-3 w-3 rounded-full bg-yellow-500" />
+        <div className="h-3 w-3 rounded-full bg-green-500" />
+      </div>
+      <div className="rounded-b-lg border border-t-0 border-zinc-700 bg-black-200 p-3">
+        <div className="contact-container">
+          <h2 className="head-text text-center">Let&apos;s talk</h2>
+          <p className="mt-3 text-center text-lg text-white-600">Tell me what you want built or automated, and I&apos;ll reply by email.</p>
 
-      <div className="relative flex items-center justify-center flex-col p-4">
-        <div className="contact-container relative z-10 black bg-opacity-90 rounded-lg shadow-lg max-w-lg w-full sm:max-w-md">
-          <h3 className="head-text pt-5 text-center">Let's talk</h3>
-          <p className="text-lg text-gray-600 mt-4 text-center">
-            Whether you’re looking to build a new website, improve your existing platform, or bring a unique project to
-            life, I’m here to help.
-          </p>
-
-      
-          <form ref={formRef} onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
-            <label className="space-y-3">
-              <span className="field-label">Full Name</span>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                required
-                className="field-input"
-                placeholder="John Doe"
-              />
+          <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+            <label className="flex flex-col gap-2">
+              <span className="field-label">Your name</span>
+              <input type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} required className="field-input" />
             </label>
-
-            <label className="space-y-3">
+            <label className="flex flex-col gap-2">
               <span className="field-label">Email address</span>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-                className="field-input"
-                placeholder="johndoe@gmail.com"
-              />
+              <input type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} required className="field-input" />
             </label>
-
-            <label className="space-y-3 relative">
+            <label className="flex flex-col gap-2">
               <span className="field-label">Your message</span>
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                rows={5}
-                className="field-input"
-                placeholder="Let's create something amazing together!"
-              />
-              <div ref={pikachuRef} className="absolute inset-0 flex items-center justify-center">
-                {showPikachu && <Canvas style={{ pointerEvents: 'none' }}>
-                  <ambientLight intensity={1.7} />
-                  <directionalLight position={[0, 0, 0]} />
-                  <Center>
-                    <Suspense fallback={null}>
-                      <group>
-                        <Pikachu scale={1} position={[0,-2.5,1]} />
-                      </group>
-                    </Suspense>
-                  </Center>
-                </Canvas>}
-              </div>
+              <span className="relative block">
+                <textarea name="message" value={form.message} onChange={handleChange} required rows={5} className="field-input block resize-none" />
+                {/* Pikachu steps aside once there is text to read. */}
+                <LazyScene scene={PikachuScene} className={`pointer-events-none absolute inset-0 transition-opacity ${form.message ? 'opacity-0' : ''}`} />
+              </span>
             </label>
-
-            <button className="field-btn" type="submit" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Message'}
-
-              <img src="/assets/arrow-up.png" alt="arrow-up" className="field-btn_arrow" />
+            <button className="field-btn" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending...' : 'Send message'}
             </button>
+            <p role="status" className="text-center text-base text-white empty:hidden">
+              {status === 'sent' && 'Sent. Thanks, I’ll reply to your email.'}
+              {status === 'failed' && <>That didn’t send. Email me at <a className="underline" href={`mailto:${person.email}`}>{person.email}</a>.</>}
+            </p>
           </form>
-        
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
