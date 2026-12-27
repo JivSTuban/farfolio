@@ -11,7 +11,8 @@ import {ReactLogo} from '../components/ReactLogo.jsx'
 import { Labubu } from '../components/Labubu.jsx'
 import Button from '../components/Button.jsx'
 
-const Hero = () => {
+// eslint-disable-next-line react/prop-types
+const Hero = ({ onOpenCV }) => {
     const isMobile = useMediaQuery({minWidth: 440, maxWidth: 768})
     const isTablet = useMediaQuery({minWidth:768, maxWidth: 1024})
     const isSmall = useMediaQuery({minWidth: 0, maxWidth: 440})
@@ -62,7 +63,7 @@ const Hero = () => {
          </Canvas>
        </div>
        <div className="absolute bottom-8 sm:bottom-10 left-0 right-0 w-full z-10 c-space">
-         <Button name="View My Resume" isBeam containerClass="sm:w-fit w-full sm:min-w-96" href="/resume" />
+         <Button name="View My CV" isBeam containerClass="sm:w-fit w-full sm:min-w-96" onClick={onOpenCV} />
        </div>
       </div>
     </>
