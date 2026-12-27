@@ -29,7 +29,7 @@ export const navLinks = [
       title: 'Leedify - AI Sales Agent',
       desc: 'Leedify texts leads over SMS and Messenger in Tagalog or English, finds out what they want, and books a viewing or hands them to a person.',
       subdesc:
-        'Every reply waits for human approval until a business switches it live. A LangGraph agent behind a FastAPI server, with a React web app and an Expo mobile app; 689 pull requests merged.',
+        'Every reply waits for human approval until a business switches it live. A LangGraph agent behind a FastAPI server, with a React web app and an Expo mobile app; 799 pull requests merged.',
       href: 'https://leedify.app',
       texture: '/textures/project/leedify.mp4',
       logo: '/assets/leedify-logo.png',
@@ -50,7 +50,7 @@ export const navLinks = [
       title: 'Stock FOMO - Insider Filings',
       desc: 'Stock FOMO shows who is buying and who is selling: insider purchases and sales from SEC filings, in plain language, with charts.',
       subdesc:
-        'A pipeline reads the SEC daily index, parses Form 4 and Schedule 13D/G filings, and groups insider buying into clusters with per-person pages. 178 pull requests merged, mostly by AI coding agents I direct.',
+        'A pipeline reads the SEC daily index, parses Form 4 and Schedule 13D/G filings, and groups insider buying into clusters with per-person pages. 204 pull requests merged, mostly by AI coding agents I direct.',
       href: 'https://www.stockfomo.app',
       texture: '/textures/project/stockfomo.mp4',
       logo: '/assets/stockfomo-logo.png',

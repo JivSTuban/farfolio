@@ -1,5 +1,5 @@
 // Single source of truth for the portfolio copy.
-// Canonical source: Jiv_Tuban_Resume_active_supabase_2026-10-05.pdf (Desktop).
+// Canonical source: ~/agent-work/jobi/resumes/build.mjs, Jiv_Tuban_Resume (2026-12-27).
 // Every number below is copied from that resume; change the resume first, then this file.
 
 export const person = {
@@ -10,7 +10,7 @@ export const person = {
   github: 'https://github.com/JivSTuban',
   linkedin: 'https://www.linkedin.com/in/jiv-tuban/',
   summary:
-    'AI engineer who ships agents to production and owns them after launch. At Traciety, cut automation spend 98% and raised booking attribution from 54% to 97%; at Crowdsnare, led 6 AI agent products across 10+ car dealerships. Directs AI coding agents that have merged 860+ pull requests on two live products I own.',
+    'AI engineer who builds the systems companies use to win customers, count their ad money correctly and cut manual work. Ships to production and runs it after launch.',
 };
 
 // Newest first. `stops` feeds the route-board lettering (place names, not job duties).
@@ -18,7 +18,7 @@ export const experience = [
   {
     code: 'TRC',
     role: 'AI Engineer',
-    type: 'Contract, flexible hours',
+    type: 'Full-time',
     company: 'Traciety',
     place: 'New York, NY',
     mode: 'Remote',
@@ -26,11 +26,11 @@ export const experience = [
     end: 'Present',
     logo: '/assets/traciety_logo.jpeg',
     bullets: [
-      'Traced why 46% of Slack booking messages were not linked to a clinic to n8n workflows using an anonymous database key that a security hardening had silently blocked (200 OK, zero rows); fixed them, lifting attribution from 54.3% to 97.0% and reviving a location sync that had failed 171 runs in a row.',
-      "Built a direct Meta Ads reporting pipeline that reads performance straight from Meta (34 of 48 ad accounts at launch) and measures it against GoHighLevel's numbers, so the dashboard can move off GoHighLevel as its ad-data source.",
-      'Corrected billing due dates that had drifted for 42 of 57 matched clients (now 0) by syncing from Notion; closed an anonymous-key read and write hole on client location tables and cleared 18 Supabase Security Advisor errors.',
-      'Built and extended the image-ad and HeyGen video-ad generation surfaces in the production dashboard, drawing on a 300+ ad creative library, so the team generates medspa ads from structured service and offer inputs instead of producing each asset by hand.',
-      'Shipped 166 merged pull requests (62% of the dashboard repo, Apr to Oct 2026); owned technical operations for 40+ client sub-accounts, 18 n8n workflows, and 6+ data systems.',
+      'One of three engineers (about 60% of commits) on the platform that tracks $2M+ a year in ad spend for a medspa agency with 45 live clinics.',
+      'Fixed a reporting bug that hid about half of one week’s ad spend, and raised booking attribution from 54% to 97%.',
+      'Cut the automation bill 98%, from $600 to $12 a month (about $7,000 a year), by moving Make.com workflows to self-hosted n8n.',
+      'Automated executive stat sheets for 45 clinics, freeing about 2,300 executive hours a year, worth an estimated $110K. New client sign-ups then rose about 60%.',
+      'Built AI call review that has scored 4,100+ sales calls and sends managers the 3 worst each day, plus a flow that turns a sales call into a personalized pitch deck.',
     ],
   },
   {
@@ -44,9 +44,9 @@ export const experience = [
     end: 'Oct 2025',
     logo: '/assets/crowdsnare_logo.jpeg',
     bullets: [
-      'Managed end-to-end development for 6 AI agent products while serving as the technical point of contact for clients, leadership, and junior teammates.',
-      'Architected production lead automation using n8n and GoHighLevel, reducing lead processing from manual hours to seconds with OpenAI, Supabase, MCP-enabled tooling, and webhook routing.',
-      'Restored critical production workflows by debugging logic-path routing issues, standardizing payload handling, and adding retry patterns to keep lead ingestion reliable.',
+      'Rebuilt a speed-to-lead AI agent in one week; at its first dealership it led to 11 vehicle sales, an estimated $400K.',
+      'Led 6 AI products across 10+ car dealerships and cut lead processing from hours to seconds.',
+      'Restored critical production workflows by fixing routing logic, standardizing payloads and adding retries.',
     ],
   },
   {
@@ -76,9 +76,9 @@ export const experience = [
     end: 'Mar 2025',
     logo: '/assets/frecklesgraphics_logo.jpeg',
     bullets: [
-      'Architected an automated production workflow for Polaris DTG printers processing 500+ daily orders, integrating ShopWorks API, WaveSpeed AI, QR generation, and intelligent artwork sizing to reduce manual processing time by 85% for a $12M+ annual revenue operation.',
-      'Built a Next.js and TypeScript AI image generation studio enabling designers to create 1K-4K artwork with text-to-image generation, 10-image reference composition, style presets, sub-30-second generation, and 95%+ success rates.',
-      'Built Python/Flask and Supabase order tooling for 5 print locations with auto-crop, transparent-border removal, white-pixel detection, and a RAG-powered eFORCE CRM assistant.',
+      'Cut manual processing time 85% on 500+ orders a day for a print operation doing $12M+ a year.',
+      'Built an AI image studio that makes print-ready artwork in under 30 seconds with a 95%+ success rate.',
+      'Built Python/Flask and Supabase order tooling for 5 print locations and a RAG-powered CRM assistant.',
     ],
   },
   {
@@ -108,7 +108,7 @@ export const projects = [
     href: 'https://leedify.app',
     stack: ['LangGraph', 'FastAPI', 'Neon Postgres', 'React', 'Expo'],
     bullets: [
-      'Texts leads over SMS and Messenger in Tagalog or English, qualifies them, and books a viewing or hands off to a person, with human approval before anything sends; 689 pull requests merged.',
+      'Texts leads over SMS and Messenger in Tagalog or English, qualifies them, and books a viewing or hands off to a person, with human approval before anything sends; 799 pull requests merged.',
     ],
   },
   {
@@ -119,7 +119,7 @@ export const projects = [
     href: 'https://www.stockfomo.app',
     stack: ['Next.js 16', 'TypeScript', 'MongoDB', 'Inngest'],
     bullets: [
-      'Parses Form 4 and 13D/G filings from the SEC daily index into insider-buying clusters with per-person pages; 178 pull requests merged, mostly by AI coding agents I direct.',
+      'Parses Form 4 and 13D/G filings from the SEC daily index into insider-buying clusters with per-person pages; 204 pull requests merged, mostly by AI coding agents I direct.',
     ],
   },
   {
