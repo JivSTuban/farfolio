@@ -133,3 +133,21 @@ References: GOV.UK (error text between label and box, the form works without Jav
 **References rule (Jiv, 2026-12-28):** award winners (Awwwards and similar) and sites proven by years of wide use. Opened next to
 this site that day: Lama Lama (Awwwards Site of the Month), Jesper Landberg, Metalab and Opal (Site of the Day). Taken from
 Lama Lama: the menu shows which part of the page you are in.
+
+**The rule covers whole sites and single components (Jiv, 2026-12-28).** A new or changed part gets a row here first.
+Award dates are from each site's Awwwards page.
+
+| Part | Reference | Why it counts |
+| --- | --- | --- |
+| Scenes, one flat colour each | Surya Aditya | Site of the Day, 23 Apr 2023 |
+| Receipt | The Content Architecture | Site of the Day, 15 Dec 2026 |
+| Product screens at full size, entrance motion | Oui Will | Site of the Day, 24 Jun 2017 |
+| Menu pill, lit section | Lama Lama | Site of the Day, 20 Jul 2026, then Site of the Month |
+| Contact form errors | GOV.UK Design System, error message | Government standard, in wide use for years |
+| CV dialog: focus stays in, Escape closes, focus goes back | Radix Dialog | Widely used component library |
+| Paper monster, giant single numbers | Gumroad, PostHog | Widely used products |
+| Work history | Brittany Chiang | Widely copied developer portfolio; no award found |
+| Certificate wall, footer | none yet | Pick one before the next change to them |
+
+Where to look: sites at `awwwards.com/websites/sites_of_the_month/`, single parts at `awwwards.com/awwwards/collections/`,
+and how the big design systems build one part at `component.gallery/components/`.
