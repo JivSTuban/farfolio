@@ -21,11 +21,9 @@ function App() {
 
     const handleKeyDown = (event) => {
       if (isScrolling) return;
-      // Arrow keys must keep working inside the contact form, and while the CV dialog
-      // is open (it locks body scroll); otherwise they scroll the page behind it.
+      // Arrow keys must keep working inside the contact form.
       const el = event.target;
       if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-      if (document.body.style.overflow === 'hidden') return;
 
       if (event.key === 'ArrowDown') {
         // Scroll down
