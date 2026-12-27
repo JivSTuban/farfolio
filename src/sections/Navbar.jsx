@@ -24,7 +24,7 @@ const Navbar = () => {
     <header ref={ref} className="fixed left-3 top-3 z-40 rounded-[1.75rem] bg-ink p-1.5 text-white shadow-[0_8px_24px_-6px_rgb(0_0_0/0.45)] sm:left-8 sm:top-5">
       <div className="flex items-center">
         <a href="#home" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-2.5 rounded-full pl-1 pr-3 font-semibold">
-          <img src="/assets/jiv.webp" alt="" width="36" height="36" className="h-9 w-9 rounded-full" />
+          <img src="/assets/jiv-s.webp" alt="" width="36" height="36" className="h-9 w-9 rounded-full" />
           Jiv Tuban
         </a>
         <nav className="hidden md:flex" aria-label="Primary">

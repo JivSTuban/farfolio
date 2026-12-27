@@ -2,10 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   build: {
+    // Hashed files get their own folder, so vercel.json can cache them for good.
+    assetsDir: 'build',
+    copyPublicDir: !isSsrBuild,
+    manifest: !isSsrBuild,
     // resume.html is the same app; it only gives the /resume link its own title and share card.
-    rollupOptions: { input: ['index.html', 'resume.html'] },
+    ...(!isSsrBuild && { rollupOptions: { input: ['index.html', 'resume.html', '404.html'] } }),
   },
-});
+}));

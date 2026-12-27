@@ -19,8 +19,8 @@ const run = (ms, step) => {
 };
 
 const Count = ({ from, to, go, prefix = '', suffix = '', ms = 1600 }) => {
-  const [n, setN] = useState(from);
-  useEffect(() => (go ? run(ms, (t) => setN(Math.round(from + (to - from) * t))) : undefined), [go, from, to, ms]);
+  const [n, setN] = useState(to); // the HTML carries the real number
+  useEffect(() => (go ? run(ms, (t) => setN(Math.round(from + (to - from) * t))) : setN(from)), [go, from, to, ms]);
   const show = (v) => `${prefix}${v.toLocaleString('en-US')}${suffix}`;
   return <><span aria-hidden="true" className="tabular-nums">{show(n)}</span><span className="sr-only">{show(to)}</span></>;
 };
@@ -151,6 +151,7 @@ const Calls = () => {
       grid = { cols, step, w, h, dpr };
       draw();
     };
+    if (!seen) progress.current = 0;
     fit();
     const ro = new ResizeObserver(() => el.clientWidth !== grid.w && fit());
     ro.observe(el);
