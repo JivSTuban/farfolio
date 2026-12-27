@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import useSeen, { calm } from '../hooks/useSeen.js';
 
 // Every picture here is drawn from the number it shows: the bar is to scale, there are 100 squares,
-// 45 tiles and 4,100 dots. Numbers come from the resume (src/data/profile.js).
+// 45 tiles, 11 cars and 4,100 dots. Numbers come from the resume (src/data/profile.js).
 
 const run = (ms, step) => {
   if (calm()) return step(1);
@@ -87,6 +87,37 @@ const Spend = () => {
   );
 };
 
+// One parked car per sale. Seen from above, they pull in one after another.
+const paint = ['#FBFBF9', '#FFC21A', '#8FE3C4', '#BCD6F0'];
+const Car = ({ color }) => (
+  <svg viewBox="0 0 60 120" className="block w-full" aria-hidden="true">
+    <path d="M9 34h42M9 90h42" stroke="#0B0A07" strokeWidth="13" strokeLinecap="round" />
+    <path d="M17 5C24 2 36 2 43 5c8 4 10 13 10 25v62c0 13-4 21-11 23-8 2-16 2-24 0C11 113 7 105 7 92V30C7 18 9 9 17 5Z" fill={color} />
+    <path d="M13 42c10-6 24-6 34 0l-4 14c-8-3-18-3-26 0Z" fill="#16130C" />
+    <path d="M17 93c8 3 18 3 26 0l3 10c-10 4-22 4-32 0Z" fill="#16130C" />
+    <path d="M12 50l3 9v28l-3 8ZM48 50l-3 9v28l3 8Z" fill="#16130C" />
+    <path d="M12 12l7-4M48 12l-7-4" stroke="#FFF6D6" strokeWidth="4" strokeLinecap="round" />
+  </svg>
+);
+const Sales = () => {
+  const [ref, seen] = useSeen(0.35);
+  return (
+    <section ref={ref} id="sales" className="overflow-hidden bg-lot">
+      <div className="wrap pb-14 pt-20 lg:flex lg:items-end lg:gap-16 lg:pb-20 lg:pt-28">
+        <p className={giant}><Count from={0} to={11} go={seen} /></p>
+        <h2 className="mt-8 max-w-[24ch] text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">vehicle sales at the first dealership to run the lead <span className="whitespace-nowrap">follow-up</span> AI I rebuilt in one week at Crowdsnare&nbsp;AI.</h2>
+      </div>
+      <div className="flex flex-wrap justify-center bg-[#24221D] px-2 pb-10 sm:flex-nowrap sm:px-6 lg:pb-16" aria-hidden="true">
+        {Array.from({ length: 11 }, (_, i) => (
+          <div key={i} className="-ml-[3px] w-[16.4%] border-x-[3px] border-t-[3px] border-white/80 px-[2.2%] py-6 sm:w-auto sm:flex-1 sm:px-[1.1%] lg:py-10">
+            <div className={`transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${seen ? '' : 'translate-y-[160%]'}`} style={{ transitionDelay: `${i * 110}ms` }}><Car color={paint[(i * 3) % 4]} /></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 // One dot per scored call; the three red ones are the day's worst.
 const TOTAL = 4100;
 const FLAGGED = [1187, 2304, 3391];
@@ -152,6 +183,7 @@ const Results = () => (
   <div id="results">
     <Bill />
     <div className="grid lg:grid-cols-2"><Bookings /><Spend /></div>
+    <Sales />
     <Calls />
   </div>
 );

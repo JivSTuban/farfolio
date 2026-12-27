@@ -2,3 +2,6 @@ Fonts on farfolio.vercel.app
 
 General Sans by Indian Type Foundry (Fontshare free licence)
 Departure Mono by Helena Zhang (SIL Open Font License 1.1, https://departuremono.com)
+
+Map in the weewoo screenshot: (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Certification badges: art by each issuer, from credly.com/users/jiv-tuban/badges

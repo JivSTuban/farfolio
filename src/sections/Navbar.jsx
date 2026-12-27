@@ -27,21 +27,21 @@ const Navbar = () => {
           <img src="/assets/jiv.webp" alt="" width="36" height="36" className="h-9 w-9 rounded-full" />
           Jiv Tuban
         </a>
-        <nav className="hidden sm:flex" aria-label="Primary">
+        <nav className="hidden md:flex" aria-label="Primary">
           {navLinks.map((l) => <a key={l.href} href={l.href} className={link}>{l.name}</a>)}
         </nav>
-        <a href="#contact" onClick={() => setIsOpen(false)} className="ml-1 hidden min-h-11 items-center rounded-full bg-sun px-5 font-medium text-ink sm:flex">Contact</a>
+        <a href="#contact" onClick={() => setIsOpen(false)} className="ml-1 hidden min-h-11 items-center rounded-full bg-sun px-5 font-medium text-ink md:flex">Contact</a>
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="min-h-11 rounded-full bg-white/15 px-4 font-medium sm:hidden"
+          className="min-h-11 rounded-full bg-white/15 px-4 font-medium md:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-nav">
           {isOpen ? 'Close' : 'Menu'}
         </button>
       </div>
       {isOpen && (
-        <nav id="mobile-nav" className="flex flex-col pb-1 pt-2 text-xl sm:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="flex flex-col pb-1 pt-2 text-xl md:hidden" aria-label="Mobile">
           {[...navLinks, { name: 'Contact', href: '#contact' }].map((l) => (
             <a key={l.href} href={l.href} onClick={() => setIsOpen(false)} className={link}>{l.name}</a>
           ))}

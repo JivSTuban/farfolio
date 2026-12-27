@@ -13,13 +13,14 @@ export const person = {
     'AI engineer who builds the systems companies use to win customers, count their ad money correctly and cut manual work. Ships to production and runs it after launch.',
 };
 
-// Newest first, by end date.
+// Newest first, by end date. `highlight` is the one line shown on the timeline.
 export const experience = [
   {
     code: 'TRC',
     role: 'AI Engineer',
     type: 'Full-time',
     company: 'Traciety',
+    highlight: 'Booking attribution up from 54% to 97%, and the automation bill down 98%.',
     place: 'New York, NY',
     mode: 'Remote',
     start: 'Apr 2026',
@@ -39,6 +40,7 @@ export const experience = [
     role: 'Software Engineer Intern',
     type: 'Internship',
     company: 'Ayahay',
+    highlight: 'Chatbot answers about 40% faster, with 57% better recall.',
     place: 'Cebu, Philippines',
     mode: 'Hybrid',
     start: 'Nov 2025',
@@ -55,6 +57,7 @@ export const experience = [
     role: 'AI Automation Developer',
     type: 'Part-time',
     company: 'Cinematography for Actors Institute',
+    highlight: 'Email replies 70% faster, grounded in 50+ SOPs and FAQs.',
     place: 'Los Angeles, CA',
     mode: 'Remote',
     start: 'Jul 2025',
@@ -71,6 +74,7 @@ export const experience = [
     role: 'Technical Lead',
     type: 'Full-time contract',
     company: 'Crowdsnare AI',
+    highlight: 'Led 6 AI products across 10+ car dealerships.',
     place: 'Houston, TX',
     mode: 'Remote',
     start: 'Apr 2025',
@@ -87,6 +91,7 @@ export const experience = [
     role: 'Full-Stack Developer',
     type: 'Full-time',
     company: 'Freckles Graphics, Inc.',
+    highlight: '85% less manual processing time on 500+ orders a day.',
     place: 'Lafayette, IN',
     mode: 'Remote',
     start: 'Jul 2024',
