@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   // Tailwind's hover: variants only apply where the device can really hover, so a tap on a phone does not leave a hover style stuck.
@@ -30,5 +32,6 @@ export default {
       },
     },
   },
-  plugins: [],
+  // touch: makes a link at least 48px tall under a finger, without loosening the layout for a mouse.
+  plugins: [plugin(({ addVariant }) => addVariant('touch', '@media screen and (pointer: coarse)'))],
 };

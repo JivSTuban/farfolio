@@ -29,6 +29,10 @@ test('the PDF is one page and was printed from the current copy', () => {
   assert.equal(read('scripts/resume-pdf.hash').trim(), resumeHash(read('dist/resume.html')), 'run: npm run build && npm run resume:pdf');
 });
 
+test('scripts wait behind the first picture', () => {
+  for (const f of ['index', 'resume']) for (const [tag] of read(`dist/${f}.html`).matchAll(/<(?:script type="module"|link rel="modulepreload")[^>]*>/g)) assert.match(tag, /fetchpriority="low"/, tag);
+});
+
 test('every page: no inline code, no separate stylesheet, valid structured data', () => {
   for (const f of ['index', 'resume', '404']) {
     const html = read(`dist/${f}.html`);

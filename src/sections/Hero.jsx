@@ -39,10 +39,10 @@ const Hero = () => (
       <div className="mt-8 flex items-start justify-between gap-4 pb-12 sm:justify-start sm:gap-16 lg:m-0 lg:block lg:p-0">
         <div className="relative w-[42%] max-w-[17rem] lg:hidden">
           <a href="#leedify" aria-label="Leedify, see the project" className="rise block" style={{ '--d': '0.3s' }}>
-            <Shot only="phone" src="/work/leedify-phone.webp" srcSet="/work/leedify-phone-s.webp 400w, /work/leedify-phone.webp 780w" sizes="min(40vw, 17rem)" fetchpriority="high" width="780" height="1688" alt="Leedify on a phone" className="phone border-4" />
+            <Shot only="phone" src="/work/leedify-phone.webp" srcSet="/work/leedify-phone-s.webp 400w, /work/leedify-phone-m.webp 540w, /work/leedify-phone.webp 780w" sizes="min(40vw, 17rem)" fetchpriority="high" width="780" height="1688" alt="Leedify on a phone" className="phone border-4" />
           </a>
           <a href="#stockfomo" aria-label="Stock FOMO, see the project" className="rise absolute left-0 top-[calc(100%+1rem)] block" style={{ '--d': '0.4s' }}>
-            <Shot only="phone" src="/work/stockfomo-phone.webp" srcSet="/work/stockfomo-phone-s.webp 400w, /work/stockfomo-phone.webp 640w" sizes="min(40vw, 17rem)" width="640" height="1385" alt="Stock FOMO on a phone" className="phone border-4" />
+            <Shot only="phone" src="/work/stockfomo-phone.webp" srcSet="/work/stockfomo-phone-s.webp 400w, /work/stockfomo-phone-m.webp 540w, /work/stockfomo-phone.webp 640w" sizes="min(40vw, 17rem)" fetchpriority="low" width="640" height="1385" alt="Stock FOMO on a phone" className="phone border-4" />
           </a>
         </div>
         <div className="w-[12rem] sm:w-[19rem] lg:absolute lg:right-10 lg:top-0 lg:z-20">

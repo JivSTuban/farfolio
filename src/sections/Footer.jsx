@@ -1,6 +1,6 @@
 import { person } from '../data/profile.js';
 
-const link = 'flex min-h-11 items-center underline-offset-4 hover:underline';
+const link = 'flex min-h-12 items-center underline-offset-4 hover:underline';
 
 const Footer = () => (
   <footer className="bg-ink text-white">

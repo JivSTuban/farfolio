@@ -21,7 +21,7 @@ const Certificates = () => (
       <dl className="mt-16 grid gap-8 border-t border-white/25 pt-8 text-lg leading-snug sm:grid-cols-3 sm:gap-10 lg:mt-24">
         <div><dt className="text-2xl font-semibold">Anthropic Academy</dt><dd className="mt-2 text-white/80">Claude Code in Action, Building with the Claude API, Model Context Protocol, Agent Skills and Subagents</dd></div>
         <div><dt className="text-2xl font-semibold">Oracle</dt><dd className="mt-2 text-white/80">Cloud Infrastructure 2026 Certified Foundations Associate</dd></div>
-        <div><dt className="text-2xl font-semibold">Google</dt><dd className="mt-2 text-white/80"><a href="https://skillshop.credential.net/c7d0d3fe-329e-467c-adab-a15ecf0c8bcb" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-start ${more}`}>Ads Measurement Certification</a></dd></div>
+        <div><dt className="text-2xl font-semibold">Google</dt><dd className="mt-2 text-white/80"><a href="https://skillshop.credential.net/c7d0d3fe-329e-467c-adab-a15ecf0c8bcb" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-12 items-start ${more}`}>Ads Measurement Certification</a></dd></div>
       </dl>
     </div>
   </section>

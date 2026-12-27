@@ -43,6 +43,8 @@ for (const [file, path, chunk] of [['index.html', '/', 'src/App.jsx'], ['resume.
   const preload = files.filter((f) => !html.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('');
   html = swap(html, '</head>', `${preload}${jsonLd(path)}</head>`);
   html = swap(html, '<div id="root"></div>', `<div id="root">${await render(path)}</div>`);
+  // The page is readable without its scripts, so they must not take bandwidth from the first picture and the fonts.
+  html = html.replace(/<(script type="module"|link rel="modulepreload")(?= )/g, '<$1 fetchpriority="low"');
   fs.writeFileSync(`dist/${file}`, html);
 }
 fs.writeFileSync('dist/404.html', inlineCss(read('404.html')));
