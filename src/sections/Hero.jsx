@@ -1,25 +1,47 @@
 /* eslint-disable react/prop-types */
-import { lazy } from 'react'
-import LazyScene from '../components/LazyScene.jsx'
-
-const HeroScene = lazy(() => import('../components/scenes/HeroScene.jsx'))
+import Receipt from '../components/Receipt.jsx';
 
 const Hero = ({ onOpenCV }) => (
-  <div className="c-space flex min-h-svh flex-col pb-6 pt-28 sm:pb-10 md:pt-32">
-    <div className="text-center">
-      <h1 className="text-4xl font-semibold text-white md:text-5xl">
-        Hi, I am Jiv <span className="waving-hand" aria-hidden="true">👋</span>
-      </h1>
-      <p className="mx-auto mt-3 max-w-[22rem] text-lg text-white-600 md:max-w-none md:text-2xl">
-        I build AI agents and automation that companies run in production.
-      </p>
-    </div>
-    <LazyScene scene={HeroScene} className="-mx-5 min-h-[300px] flex-1 basis-0 sm:-mx-10" />
-    <div className="mx-auto flex w-full gap-3 sm:w-auto">
-      <a href="#contact" className="btn m-0 flex-1 bg-white font-medium text-black sm:min-w-48">Start a project</a>
-      <button type="button" onClick={onOpenCV} className="btn m-0 flex-1 sm:min-w-48">View My CV</button>
-    </div>
-  </div>
-)
+  <section id="home" className="relative overflow-hidden bg-sun lg:h-[max(100svh,48rem)] lg:max-h-[64rem]">
+    <div className="wrap relative lg:h-full">
+      <div className="relative z-20 pt-24 sm:pt-32">
+        <h1 className="display text-[clamp(2.9rem,6.6vw,6.5rem)] sm:max-lg:text-7xl">
+          <span className="rise block">I build the AI.</span>
+          <span className="rise block" style={{ '--d': '0.08s' }}>Then I keep<br className="sm:hidden" /> it running.</span>
+        </h1>
+        <p className="rise mt-4 max-w-[34rem] text-lg font-medium leading-snug sm:mt-6 sm:text-xl" style={{ '--d': '0.16s' }}>
+          Agents, automation and full products for clinics, car dealers and real estate.
+        </p>
+        <div className="rise mt-5 flex gap-3 sm:mt-7" style={{ '--d': '0.22s' }}>
+          <a href="#contact" className="btn bg-ink text-white">Start a project</a>
+          <a href="#work" className="btn border-2 border-ink">See the work</a>
+        </div>
+      </div>
 
-export default Hero
+      {/* The work itself, on the first screen. */}
+      <a href="#leedify" aria-label="Leedify, see the project" className="rise absolute -bottom-36 left-10 z-10 hidden w-[min(50vw,46rem)] lg:block" style={{ '--d': '0.3s' }}>
+        <img src="/work/leedify.webp" srcSet="/work/leedify-s.webp 960w, /work/leedify.webp 1920w" sizes="50vw" width="1920" height="1200" alt="Leedify home page: Speed to lead and database reactivation" className="screen" />
+      </a>
+      <a href="#stockfomo" aria-label="Stock FOMO, see the project" className="rise absolute -bottom-16 left-[46%] hidden w-[min(46vw,42rem)] lg:block" style={{ '--d': '0.4s' }}>
+        <img src="/work/stockfomo.webp" srcSet="/work/stockfomo-s.webp 960w, /work/stockfomo.webp 1800w" sizes="46vw" width="1800" height="1125" alt="Stock FOMO app: insider buys grouped by company" className="screen" />
+      </a>
+
+      <div className="mt-8 flex items-start justify-between gap-4 pb-12 sm:justify-start sm:gap-16 lg:m-0 lg:block lg:p-0">
+        <div className="relative w-[42%] max-w-[17rem] lg:hidden">
+          <a href="#leedify" aria-label="Leedify, see the project" className="rise block" style={{ '--d': '0.3s' }}>
+            <img src="/work/leedify-phone.webp" width="780" height="1688" alt="Leedify on a phone" className="phone border-4" />
+          </a>
+          <a href="#stockfomo" aria-label="Stock FOMO, see the project" className="rise absolute left-0 top-[calc(100%+1rem)] block" style={{ '--d': '0.4s' }}>
+            <img src="/work/stockfomo-phone.webp" width="640" height="1385" alt="Stock FOMO on a phone" className="phone border-4" />
+          </a>
+        </div>
+        <div className="w-[12rem] sm:w-[19rem] lg:absolute lg:right-10 lg:top-0 lg:z-20">
+          <div className="h-2 rounded-full bg-ink lg:hidden" />
+          <div className="slot -mt-1 px-2 lg:m-0 lg:p-0"><Receipt onOpenCV={onOpenCV} /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+export default Hero;

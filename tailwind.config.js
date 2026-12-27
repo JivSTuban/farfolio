@@ -5,31 +5,22 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      screens: {
-        'cv': '1000px',
-      },
+      screens: { cv: '1000px' },
       fontFamily: {
-        generalsans: ['General Sans', 'sans-serif'],
+        sans: ['General Sans', 'sans-serif'],
+        receipt: ['Departure Mono', 'ui-monospace', 'monospace'],
       },
+      // One flat ground per scene. Product grounds are sampled from the product itself.
       colors: {
-        black: {
-          DEFAULT: '#000',
-          100: '#010103',
-          200: '#0E0E10',
-          300: '#1C1C21',
-          500: '#3A3A49',
-          600: '#1A1A1A',
-        },
-        white: {
-          DEFAULT: '#FFFFFF',
-          800: '#E4E4E6',
-          700: '#D6D9E9',
-          600: '#AFB0B6',
-          500: '#62646C',
-        },
-      },
-      backgroundImage: {
-        terminal: "url('/assets/terminal.png')",
+        sun: '#FFC21A',
+        ink: '#16130C',
+        paper: '#FBFBF9',
+        leedify: '#0C3B35',
+        stockfomo: '#180F0C',
+        austin: '#BCD6F0',
+        sdk: '#102A43',
+        gassure: '#E3EDFF',
+        black: { DEFAULT: '#000', 500: '#3A3A49' },
       },
     },
   },

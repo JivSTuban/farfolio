@@ -115,11 +115,12 @@ export const products = [
   },
 ];
 
-// Shown on the home page; same numbers as the bullets above.
-export const results = [
-  { value: '$2M+', label: 'a year in ad spend tracked for 45 clinics' },
-  { value: '4,100+', label: 'sales calls scored by AI' },
-  { value: '98%', label: 'cut from an automation bill' },
+// The hero receipt; same numbers as the Traciety bullets above.
+export const receipt = [
+  { label: 'Yearly ad spend tracked', value: '$2M+' },
+  { label: 'Sales calls scored by AI', value: '4,100+' },
+  { label: 'Bookings traced to their source', was: '54%', value: '97%' },
+  { label: 'Monthly automation bill', was: '$600', value: '$12' },
 ];
 
 export const award = {

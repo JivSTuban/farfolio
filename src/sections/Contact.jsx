@@ -1,9 +1,7 @@
-import { lazy, useState } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import LazyScene from '../components/LazyScene.jsx';
 import { person } from '../data/profile.js';
 
-const PikachuScene = lazy(() => import('../components/scenes/PikachuScene.jsx'));
 const empty = { name: '', email: '', message: '' };
 
 const Contact = () => {
@@ -35,45 +33,43 @@ const Contact = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <div className="flex items-center gap-1.5 rounded-t-lg bg-zinc-800 p-3" aria-hidden="true">
-        <div className="h-3 w-3 rounded-full bg-red-500" />
-        <div className="h-3 w-3 rounded-full bg-yellow-500" />
-        <div className="h-3 w-3 rounded-full bg-green-500" />
-      </div>
-      <div className="rounded-b-lg border border-t-0 border-zinc-700 bg-black-200 p-3">
-        <div className="contact-container">
-          <h2 className="head-text text-center">Let&apos;s talk</h2>
-          <p className="mt-3 text-center text-lg text-white-600">Tell me what you want built or automated, and I&apos;ll reply by email.</p>
+    <section id="contact" className="bg-sun">
+      <div className="wrap grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-32">
+        <div>
+          <h2 className="display text-[clamp(3rem,7vw,6.75rem)]">What’s eating your team’s day?</h2>
+          <p className="mt-6 max-w-[30rem] text-xl font-medium leading-snug sm:text-2xl">Tell me what you want built or automated, and I’ll reply by email.</p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
-            <label className="flex flex-col gap-2">
-              <span className="field-label">Your name</span>
+        <div className="overflow-hidden rounded-xl bg-[#1D1B17] text-white shadow-[18px_28px_56px_-12px_rgb(60_38_0/0.55)]">
+          <div className="flex gap-2 bg-[#35322C] p-3.5" aria-hidden="true">
+            <div className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+            <div className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+            <div className="h-3 w-3 rounded-full bg-[#28C840]" />
+          </div>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-5 sm:p-8">
+            <label className="flex flex-col gap-2 text-lg">
+              Your name
               <input type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} required className="field-input" />
             </label>
-            <label className="flex flex-col gap-2">
-              <span className="field-label">Email address</span>
+            <label className="flex flex-col gap-2 text-lg">
+              Email address
               <input type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} required className="field-input" />
             </label>
-            <label className="flex flex-col gap-2">
-              <span className="field-label">Your message</span>
-              <span className="relative block">
-                <textarea name="message" value={form.message} onChange={handleChange} required rows={5} className="field-input block resize-none" />
-                {/* Pikachu steps aside once there is text to read. */}
-                <LazyScene scene={PikachuScene} className={`pointer-events-none absolute inset-0 transition-opacity ${form.message ? 'opacity-0' : ''}`} />
-              </span>
+            <label className="flex flex-col gap-2 text-lg">
+              Your message
+              <textarea name="message" value={form.message} onChange={handleChange} required rows={5} className="field-input resize-none" />
             </label>
-            <button className="field-btn" type="submit" disabled={status === 'sending'}>
+            <button className="btn bg-sun text-lg text-ink disabled:opacity-60" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending...' : 'Send message'}
             </button>
-            <p role="status" className="text-center text-base text-white empty:hidden">
+            <p role="status" className="text-center text-base empty:hidden">
               {status === 'sent' && 'Sent. Thanks, I’ll reply to your email.'}
               {status === 'failed' && <>That didn’t send. Email me at <a className="underline" href={`mailto:${person.email}`}>{person.email}</a>.</>}
             </p>
           </form>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
