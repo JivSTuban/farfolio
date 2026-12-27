@@ -1,6 +1,6 @@
 import { Canvas } from '@react-three/fiber'
 import { PerspectiveCamera } from '@react-three/drei'
-import React, { Suspense, useCallback, useEffect, useState } from 'react'
+import React, { Suspense, useEffect, useState } from 'react'
 import { Computer } from '../components/Computer.jsx'
 import CanvasLoader from '../components/CanvasLoader.jsx'
 import { useMediaQuery } from 'react-responsive'
@@ -10,7 +10,6 @@ import { Lazer } from '../components/Lazer.jsx'
 import {ReactLogo} from '../components/ReactLogo.jsx'
 import { Labubu } from '../components/Labubu.jsx'
 import Button from '../components/Button.jsx'
-import CVModal from '../components/CVModal.jsx'
 
 const Hero = () => {
     const isMobile = useMediaQuery({minWidth: 440, maxWidth: 768})
@@ -18,8 +17,6 @@ const Hero = () => {
     const isSmall = useMediaQuery({minWidth: 0, maxWidth: 440})
 
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-    const [showCV, setShowCV] = useState(false);
-    const closeCV = useCallback(() => setShowCV(false), []);
 
     useEffect(() => {
       const handleResize = () => {
@@ -36,7 +33,6 @@ const Hero = () => {
     const sizes = calculateSizes(isSmall, isMobile, isTablet)
   return (
     <>
-      {showCV && <CVModal onClose={closeCV} />}
       <div className="hero_container">
        <div className="hero_content">
          <h1 className="lg:text-3xl md:text-xl sm:text-lg text-3xl font-medium text-white text-center font-generalsans mb-4">
@@ -66,7 +62,7 @@ const Hero = () => {
          </Canvas>
        </div>
        <div className="absolute bottom-8 sm:bottom-10 left-0 right-0 w-full z-10 c-space">
-         <Button name="View My CV" isBeam containerClass="sm:w-fit w-full sm:min-w-96" onClick={() => setShowCV(true)} />
+         <Button name="View My Resume" isBeam containerClass="sm:w-fit w-full sm:min-w-96" href="/resume" />
        </div>
       </div>
     </>
