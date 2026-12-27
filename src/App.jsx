@@ -11,7 +11,8 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 import ContactFormWrapper from './components/ContactFormWrapper';
 
-function App() {
+// eslint-disable-next-line react/prop-types
+function App({ onOpenCV }) {
   useEffect(() => {
     // Section navigation setup
     const sections = navLinks.map((item) => item.href.substring(1));
@@ -21,9 +22,11 @@ function App() {
 
     const handleKeyDown = (event) => {
       if (isScrolling) return;
-      // Arrow keys must keep working inside the contact form.
+      // Arrow keys must keep working inside the contact form, and while the CV dialog
+      // is open (it locks body scroll); otherwise they scroll the page behind it.
       const el = event.target;
       if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (document.body.style.overflow === 'hidden') return;
 
       if (event.key === 'ArrowDown') {
         // Scroll down
@@ -66,7 +69,7 @@ function App() {
     <main className="max-w-7xl mx-auto relative">
       <Navbar />
       <Element name="home" id="home" className='min-h-screen w-full flex flex-col relative'>
-        <Hero />
+        <Hero onOpenCV={onOpenCV} />
       </Element>
       <Element name="about" id="about" className="c-space my-20 overflow-x-clip">
         <About />

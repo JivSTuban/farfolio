@@ -1,6 +1,6 @@
 // Single source of truth for the portfolio copy.
 // Canonical source: ~/agent-work/jobi/resumes/build.mjs, Jiv_Tuban_Resume (2026-12-27).
-// The resume itself is public/resume/, written by that build script. Do not edit it by hand.
+// Every number below is copied from that resume; change the resume first, then this file.
 
 export const person = {
   name: 'Jiv Tuban',
@@ -13,6 +13,104 @@ export const person = {
     'AI engineer who builds the systems companies use to win customers, count their ad money correctly and cut manual work. Ships to production and runs it after launch.',
 };
 
+// Newest first. `stops` feeds the route-board lettering (place names, not job duties).
+export const experience = [
+  {
+    code: 'TRC',
+    role: 'AI Engineer',
+    type: 'Full-time',
+    company: 'Traciety',
+    place: 'New York, NY',
+    mode: 'Remote',
+    start: 'Apr 2026',
+    end: 'Present',
+    logo: '/assets/traciety_logo.jpeg',
+    bullets: [
+      'Top contributor of three engineers (about 60% of commits) on the Next.js and Supabase platform that tracks $2M+ a year in ad spend for a medspa agency with 45 live clinics.',
+      'Raised booking attribution from 54% to 97%, and fixed a truncated query that hid about half of one week’s ad spend.',
+      'Cut the automation bill 98%, from $600 to $12 a month (about $7,000 a year), by moving Make.com workflows to self-hosted n8n.',
+      'Automated executive stat sheets for 45 clinics, freeing about 2,300 executive hours a year, worth an estimated $110K.',
+      'Built AI call review that has scored 4,100+ sales calls and sends managers the 3 worst each day, plus a flow that turns a sales call into a personalized pitch deck.',
+      'Built a ticket pipeline where Claude agents research, implement and independently review each change behind a merge gate.',
+    ],
+  },
+  {
+    code: 'CRW',
+    role: 'Technical Lead',
+    type: 'Full-time contract',
+    company: 'Crowdsnare AI',
+    place: 'Houston, TX',
+    mode: 'Remote',
+    start: 'Apr 2025',
+    end: 'Oct 2025',
+    logo: '/assets/crowdsnare_logo.jpeg',
+    bullets: [
+      'Rebuilt a speed-to-lead AI agent in one week; at its first dealership it led to 11 vehicle sales, an estimated $400K.',
+      'Led 6 AI products across 10+ car dealerships as technical contact, and cut lead processing from hours to seconds with n8n and GoHighLevel.',
+      'Restored critical production workflows by fixing routing logic, standardizing payloads and adding retries.',
+    ],
+  },
+  {
+    code: 'AYH',
+    role: 'Software Engineer Intern',
+    type: 'Internship',
+    company: 'Ayahay',
+    place: 'Cebu, Philippines',
+    mode: 'Hybrid',
+    start: 'Nov 2025',
+    end: 'Mar 2026',
+    logo: '/assets/ayahay_logo.jpeg',
+    bullets: [
+      'Architected and deployed multi-tenant RAG chatbot infrastructure for Ayahay v2, shipping a backend knowledge-base SDK and React chat UI library for reusable tenant integrations.',
+      'Refactored chatbot services into NestJS microservices, reducing response latency by about 40% and improving retrieval recall by about 57% through similarity-threshold tuning and prompt optimization.',
+      'Centralized business logic for Next.js and NestJS maritime booking systems in an API gateway and optimized PostgreSQL route and schedule lookups to sub-second latency.',
+    ],
+  },
+  {
+    code: 'FRK',
+    role: 'Full-Stack Developer',
+    type: 'Full-time',
+    company: 'Freckles Graphics, Inc.',
+    place: 'Lafayette, IN',
+    mode: 'Remote',
+    start: 'Jul 2024',
+    end: 'Mar 2025',
+    logo: '/assets/frecklesgraphics_logo.jpeg',
+    bullets: [
+      'Cut manual processing time 85% on 500+ orders a day for a print operation doing $12M+ a year.',
+      'Built a Next.js AI image studio that makes print-ready 1K–4K artwork in under 30 seconds with a 95%+ success rate.',
+      'Built Python/Flask and Supabase order tooling for 5 print locations and a RAG-powered CRM assistant.',
+    ],
+  },
+  {
+    code: 'CFA',
+    role: 'AI Automation Developer',
+    type: 'Part-time',
+    company: 'Cinematography for Actors Institute',
+    place: 'Los Angeles, CA',
+    mode: 'Remote',
+    start: 'Jul 2025',
+    end: 'Jan 2026',
+    logo: '/assets/cinematographyforactors_logo.jpeg',
+    bullets: [
+      'Architected and deployed AI-powered email automation on Google Cloud Run, reducing response time by 70% with contextual replies grounded in 50+ SOPs, FAQs, and internal company documents.',
+      'Built grant information request automation using Cloud Run, Node.js, and Google Drive integrations, eliminating manual notification workflows and enabling document-aware responses with attachments.',
+      'Managed Google Cloud infrastructure across Cloud Run, Pub/Sub, Secret Manager, and Cloud Storage while optimizing Ghost CMS mobile Lighthouse from 45 to 85+ (LCP from 15.4s to under 3.5s).',
+    ],
+  },
+];
+
+export const award = {
+  title: 'GCash ImaGnation 2025 Hackathon Winner',
+  team: 'CAT5 Team',
+  when: 'Nov 2025',
+  stack: ['React', 'Supabase', 'Solana', '@solana/web3.js'],
+  bullets: [
+    'Won top prize among 196 teams and 980 students for GAssure, a blockchain-backed escrow solution addressing middle-man scams in P2P and B2B transactions.',
+    'Architected a trustless escrow flow with immutable audit trails, real-time balance tracking, and multi-party transaction handling.',
+  ],
+};
+
 export const education = {
   degree: 'BS Information Technology',
   school: 'Cebu Institute of Technology, University',
@@ -20,3 +118,11 @@ export const education = {
   graduated: 'May 2026',
   coursework: 'Data Structures & Algorithms, Software Engineering, Databases, Web and Mobile Development',
 };
+
+export const skills = [
+  { group: 'AI and automation', items: ['Claude API', 'OpenAI API', 'Gemini', 'LLM agents', 'LangGraph', 'RAG systems', 'pgvector', 'MCP', 'LLM evaluation', 'prompt engineering', 'Claude Code', 'Codex CLI', 'n8n', 'Zapier', 'Make', 'Vapi', 'ElevenLabs', 'Playwright'] },
+  { group: 'Backend', items: ['Python', 'Node.js', 'NestJS', 'Spring Boot', 'Django', 'FastAPI', 'Flask', 'ASP.NET Core', 'Laravel', 'REST APIs', 'microservices'] },
+  { group: 'Frontend and mobile', items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Flutter', 'Dart', 'Vue.js', 'Angular', 'Svelte', 'Tailwind CSS', 'Bootstrap', 'Blazor'] },
+  { group: 'Data and platforms', items: ['Supabase', 'PostgreSQL', 'MongoDB', 'MySQL', 'SQL', 'Airtable', 'GoHighLevel', 'HubSpot', 'Google Sheets', 'Notion', 'Slack'] },
+  { group: 'Cloud and DevOps', items: ['AWS', 'Google Cloud Run', 'Pub/Sub', 'Secret Manager', 'Cloud Storage', 'Docker', 'PM2', 'GitHub', 'CI/CD', 'DigitalOcean', 'Apache Kafka'] },
+];
