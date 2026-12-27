@@ -18,7 +18,8 @@ itemised receipt on load. It hangs from the top edge on desktop and feeds out of
 - Grounds are named tokens in `tailwind.config.js`: `sun` is Jiv (hero, contact); each product has its own, taken
   from the product. General Sans for everything, Departure Mono only for the receipt and code.
 - Product pictures are captures of the live product, never mock-ups, never upscaled. They live in `public/work/`.
-- Result bars are drawn to scale ($12 is 2% of $600).
+- Every result is its own scene with a picture drawn from its number (Jiv: big numbers, motion, a visual per result, never small lines
+  in a dark box): a $600 bar that collapses to 2%, 100 squares, 45 clinic tiles, 4,100 dots. With reduced motion they are simply finished.
 - No 3D, no scroll library. Motion is CSS; `animation-timeline: view()` where supported, otherwise things are in place.
 - No stock icon set on the page. Words do the work.
 
