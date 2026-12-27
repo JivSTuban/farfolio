@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   build: {
-    // Hashed files get their own folder, so vercel.json can cache them for good.
+    // Hashed files get their own folder, with its own cache rule in vercel.json.
     assetsDir: 'build',
     cssCodeSplit: false, // one stylesheet, which scripts/prerender.mjs puts inside each page
     copyPublicDir: !isSsrBuild,

@@ -39,3 +39,8 @@ test('every local file a page names exists', () => {
     for (const [, url] of read(`dist/${f}.html`).matchAll(/(?:(?:src|href|poster)="|srcset="|, )(\/[\w./-]+\.\w+)/gi)) assert.ok(fs.existsSync(new URL(`../dist${url}`, import.meta.url)), `${f}: ${url}`);
   }
 });
+
+test('no cache rule can pin a missing file', () => {
+  // vercel.json headers also go on a 404, which a visitor can get for a new file while a deploy is switching over.
+  assert.doesNotMatch(read('vercel.json'), /immutable|max-age=\d{6,}/);
+});
