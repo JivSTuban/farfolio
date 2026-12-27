@@ -7,6 +7,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     // Hashed files get their own folder, so vercel.json can cache them for good.
     assetsDir: 'build',
+    cssCodeSplit: false, // one stylesheet, which scripts/prerender.mjs puts inside each page
     copyPublicDir: !isSsrBuild,
     manifest: !isSsrBuild,
     // resume.html is the same app; it only gives the /resume link its own title and share card.

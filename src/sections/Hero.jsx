@@ -14,11 +14,12 @@ const Hero = ({ onOpenCV }) => (
   <section id="home" className="relative overflow-hidden bg-sun lg:h-[max(100svh,48rem)] lg:max-h-[64rem]">
     <div className="wrap relative lg:h-full">
       <div className="relative z-20 pt-24 sm:pt-32">
+        {/* The headline and its line are there at once; only what follows moves in. */}
         <h1 className="display text-[clamp(2.9rem,6.6vw,6.5rem)] sm:max-lg:text-7xl">
-          <span className="rise block">I build the AI.</span>
-          <span className="rise block" style={{ '--d': '0.08s' }}>Then I keep<br className="sm:hidden" /> it running.</span>
+          <span className="block">I build the AI.</span>
+          <span className="block">Then I keep<br className="sm:hidden" /> it running.</span>
         </h1>
-        <p className="rise mt-4 max-w-[34rem] text-lg font-medium leading-snug sm:mt-6 sm:text-xl" style={{ '--d': '0.16s' }}>
+        <p className="mt-4 max-w-[34rem] text-lg font-medium leading-snug sm:mt-6 sm:text-xl">
           Agents, automation and full products for clinics, car dealers and real estate.
         </p>
         <div className="rise mt-5 flex gap-3 sm:mt-7" style={{ '--d': '0.22s' }}>
