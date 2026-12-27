@@ -1,8 +1,7 @@
-/* eslint-disable react/prop-types */
 import { receipt } from '../data/profile.js';
 
 // The results, itemised. Every line is a resume bullet (src/data/profile.js).
-const Receipt = ({ onOpenCV }) => (
+const Receipt = () => (
   <div className="receipt">
     <div className="receipt-paper px-4 pb-7 pt-6 lg:pt-16 font-receipt text-[11px] uppercase leading-snug text-ink sm:px-6 sm:text-[13px]">
       <p className="text-center text-base sm:text-[22px]">Work delivered</p>
@@ -17,10 +16,10 @@ const Receipt = ({ onOpenCV }) => (
           </div>
         ))}
       </dl>
-      <button type="button" onClick={onOpenCV} className="mt-3 block w-full pt-1 text-center uppercase sm:mt-4">
+      <a href="/resume" className="mt-3 block w-full pt-1 text-center uppercase sm:mt-4">
         <span className="barcode block h-7 w-full sm:h-10" aria-hidden="true" />
-        <span className="flex min-h-9 items-center justify-center underline underline-offset-4">Full CV</span>
-      </button>
+        <span className="flex min-h-9 items-center justify-center underline underline-offset-4">Full resume</span>
+      </a>
     </div>
   </div>
 );

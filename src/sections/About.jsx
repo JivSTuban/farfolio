@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 const icon = (file) => `/assets/stack/${file}.svg`;
 // The tools used day to day (resume, Technical Skills).
 const stack = [
@@ -8,7 +7,7 @@ const stack = [
   ['Google Cloud', icon('googlecloud')], ['AWS', icon('aws')], ['Tailwind CSS', icon('tailwindcss')], ['Git', icon('git')],
 ];
 
-const About = ({ onOpenCV }) => (
+const About = () => (
   <section id="about" className="bg-paper">
     <div className="wrap py-20 lg:py-32">
       <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:gap-20">
@@ -19,7 +18,7 @@ const About = ({ onOpenCV }) => (
           <p className="mt-4 max-w-[40rem] text-lg leading-snug text-ink/75">
             I’ve worked with teams in New York, Houston, Los Angeles and Lafayette. I finished BS Information Technology at CIT University in 2026.
           </p>
-          <button type="button" onClick={onOpenCV} className="btn mt-8 bg-ink text-white">Read my CV</button>
+          <a href="/resume" className="btn mt-8 bg-ink text-white">Read my resume</a>
         </div>
       </div>
       <ul className="mt-16 grid grid-cols-2 gap-x-6 border-t border-ink/20 pt-6 sm:grid-cols-4 lg:mt-24">

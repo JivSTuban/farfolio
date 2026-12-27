@@ -1,4 +1,4 @@
-// Every certificate, for the CV and the badge wall. `badge` is the issuer's own art in public/badges/.
+// Every certificate, for the badge wall. `badge` is the issuer's own art in public/badges/.
 // Strongest first; the rest sit behind "All certifications".
 export const top = [
     {

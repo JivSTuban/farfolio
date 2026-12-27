@@ -15,6 +15,7 @@ export default {
         sun: '#FFC21A',
         ink: '#16130C',
         paper: '#FBFBF9',
+        resume: '#0B6B52',
         leedify: '#0C3B35',
         stockfomo: '#180F0C',
         austin: '#BCD6F0',

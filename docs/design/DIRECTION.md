@@ -45,6 +45,13 @@ generation on a green ground and keyed out. Never generate a screenshot, badge, 
 References opened for this pass (behaviour only): Gumroad (a character that breaks out of its shape on yellow, one giant
 number alone), PostHog (a character leaning on a card), Oui Will (one physical object at full size), Brittany Chiang (work history).
 
+## Resume (2026-12-28)
+
+Jiv: the CV dialog and its PDF were bad on phone and desktop (muddy backdrop, dark sidebar, walls of grey bullets, no results
+in view). `/resume` is now a page of its own, `src/Resume.jsx`: contact in one line on a phone, four big results in the first
+screen, one-line bullets with the number in bold. The PDF is that same page printed on one Letter sheet, so they cannot differ:
+after a copy or layout change run `npm run build && npm run resume:pdf`. A test fails when the PDF's words are older than the page's.
+
 ## History
 
 ## Decision (2026-11-04)
@@ -144,7 +151,7 @@ Award dates are from each site's Awwwards page.
 | Product screens at full size, entrance motion | Oui Will | Site of the Day, 24 Jun 2017 |
 | Menu pill, lit section | Lama Lama | Site of the Day, 20 Jul 2026, then Site of the Month |
 | Contact form errors | GOV.UK Design System, error message | Government standard, in wide use for years |
-| CV dialog: focus stays in, Escape closes, focus goes back | Radix Dialog | Widely used component library |
+| Resume page and PDF | Jake's Resume (MIT, github.com/jakegut/resume) | The most copied one-page engineer resume |
 | Paper monster, giant single numbers | Gumroad, PostHog | Widely used products |
 | Work history | Brittany Chiang | Widely copied developer portfolio; no award found |
 | Certificate wall, footer | none yet | Pick one before the next change to them |
