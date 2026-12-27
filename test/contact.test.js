@@ -71,3 +71,15 @@ test('works as a plain form, without JavaScript', async () => {
   assert.doesNotMatch(html, /<b>/);
   assert.equal(sent.length, 1);
 });
+
+test('one address gets 5 messages in 10 minutes, others are not held up', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'] });
+  const { post, sent } = setup();
+  const from = (ip) => post(good, { 'x-real-ip': ip });
+  for (let i = 0; i < 5; i++) assert.equal((await from('1.1.1.1')).status, 200);
+  assert.equal((await from('1.1.1.1')).status, 429);
+  assert.equal((await from('2.2.2.2')).status, 200);
+  t.mock.timers.tick(10 * 60_000 + 1);
+  assert.equal((await from('1.1.1.1')).status, 200);
+  assert.equal(sent.length, 7);
+});
