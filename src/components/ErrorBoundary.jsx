@@ -13,12 +13,12 @@ export default class ErrorBoundary extends Component {
   render() {
     if (!this.state.broken) return this.props.children;
     return (
-      <main className="wrap flex min-h-dvh flex-col justify-center py-20">
-        <h1 className="display text-[clamp(3.25rem,9.6vw,9.5rem)]">This page broke.</h1>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <a href="/" className="btn bg-ink text-white">Load it again</a>
-          <a href="/resume/Jiv_Tuban_Resume.pdf" className="btn border-2 border-ink">Resume PDF</a>
-          <a href={`mailto:${person.email}`} className="btn border-2 border-ink">Email me</a>
+      <main className="c-space mx-auto flex min-h-dvh max-w-3xl flex-col items-center justify-center text-center">
+        <h1 className="head-text">This page broke.</h1>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="/" className="btn m-0 bg-white font-medium text-black">Load it again</a>
+          <a href="/resume/Jiv_Tuban_Resume.pdf" className="btn m-0">Resume PDF</a>
+          <a href={`mailto:${person.email}`} className="btn m-0">Email me</a>
         </div>
       </main>
     );

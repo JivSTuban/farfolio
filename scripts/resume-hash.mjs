@@ -1,0 +1,5 @@
+import { createHash } from 'node:crypto';
+
+// A hash of the words in the built CV, to tell when the PDF is older than the page.
+export const resumeHash = (html) => createHash('sha256')
+  .update(html.slice(html.indexOf('data-cv')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).digest('hex');
