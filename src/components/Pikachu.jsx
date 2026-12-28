@@ -70,3 +70,5 @@ export function Pikachu(props) {
     </group>
   )
 }
+
+useGLTF.preload('/models/pikachu.glb');

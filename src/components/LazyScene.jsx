@@ -14,9 +14,9 @@ class Quiet extends Component {
 }
 
 // Loads a scene's code and models only when it comes near the screen.
-export default function LazyScene({ scene: Scene, className = '', ...props }) {
+export default function LazyScene({ scene: Scene, className = '', margin, ...props }) {
   const ref = useRef();
-  const near = useNearViewport(ref);
+  const near = useNearViewport(ref, margin);
   return (
     <div ref={ref} className={className} aria-hidden="true">
       {near && <Quiet><Suspense fallback={null}><Scene {...props} /></Suspense></Quiet>}

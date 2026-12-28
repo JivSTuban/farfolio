@@ -70,3 +70,10 @@ test('no cache rule can pin a missing file', () => {
   // vercel.json headers also go on a 404, which a visitor can get for a new file while a deploy is switching over.
   assert.doesNotMatch(read('vercel.json'), /immutable|max-age=\d{6,}/);
 });
+
+test('Pikachu is fetched before the visitor reaches the form, and stands large in the message box', () => {
+  const read = (f) => fs.readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
+  assert.match(read('components/Pikachu.jsx'), /useGLTF\.preload\('\/models\/pikachu\.glb'\)/);
+  assert.match(read('sections/Contact.jsx'), /addEventListener\('load', fetchSoon/);
+  assert.ok(Number(/scale=\{([\d.]+)\}/.exec(read('components/scenes/PikachuScene.jsx'))[1]) >= 3);
+});

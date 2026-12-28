@@ -3,7 +3,8 @@ import { lazy, useEffect, useRef, useState } from 'react';
 import LazyScene from '../components/LazyScene.jsx';
 import { person } from '../data/profile.js';
 
-const PikachuScene = lazy(() => import('../components/scenes/PikachuScene.jsx'));
+const loadPikachu = () => import('../components/scenes/PikachuScene.jsx');
+const PikachuScene = lazy(loadPikachu);
 
 const DRAFT = 'contact-draft';
 const store = (fn) => { try { return fn(window.sessionStorage); } catch { return null; } }; // storage can be blocked
@@ -41,6 +42,14 @@ const Contact = () => {
       if (draft?.[name] && !box.value) box.value = draft[name];
     }
     setHasMessage(Boolean(formRef.current.elements.message.value));
+  }, []);
+
+  // Fetched once the page itself is loaded, so Pikachu is ready before anyone reaches the form.
+  useEffect(() => {
+    const fetchSoon = () => (window.requestIdleCallback ?? setTimeout)(() => loadPikachu().catch(() => {}));
+    if (document.readyState === 'complete') fetchSoon();
+    else window.addEventListener('load', fetchSoon, { once: true });
+    return () => window.removeEventListener('load', fetchSoon);
   }, []);
 
   const showErrors = (found) => {
@@ -110,7 +119,7 @@ const Contact = () => {
             <Field label="Email address" type="email" autoComplete="email" maxLength={254} {...field('email')} />
             <Field label="Your message" as="textarea" rows={5} maxLength={5000} className="resize-none" {...field('message')}>
               {/* Pikachu steps aside once there is text to read. */}
-              <LazyScene scene={PikachuScene} className={`pointer-events-none absolute inset-0 transition-opacity ${hasMessage ? 'opacity-0' : ''}`} />
+              <LazyScene scene={PikachuScene} margin="1200px" className={`pointer-events-none absolute inset-0 transition-opacity ${hasMessage ? 'opacity-0' : ''}`} />
             </Field>
             <div className="fixed -left-[999rem]" aria-hidden="true"><label>Leave this empty<input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" /></label></div>
             <button className="field-btn" type="submit" disabled={status === 'sending'}>
