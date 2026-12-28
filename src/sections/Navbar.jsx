@@ -1,64 +1,46 @@
-import { useEffect, useRef, useState } from 'react';
+/* eslint-disable react/prop-types */
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { navLinks } from '../constants/index.js';
 
-// A dark pill, so it reads the same over every scene colour.
+const NavItems = ({ onClick }) => (
+  <ul className="nav-ul">
+    {navLinks.map((item) => (
+      <li key={item.id} className="nav-li">
+        <a href={item.href} onClick={onClick} className="nav-li_a block">{item.name}</a>
+      </li>
+    ))}
+  </ul>
+);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [current, setCurrent] = useState('');
-  const ref = useRef(null);
-
-  // The link of the scene in the middle of the screen is lit.
-  useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) setCurrent((c) => (isIntersecting ? `#${target.id}` : c === `#${target.id}` ? '' : c));
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    for (const l of navLinks) io.observe(document.querySelector(l.href));
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
-    const onDown = (e) => !ref.current.contains(e.target) && setIsOpen(false);
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('pointerdown', onDown);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onDown);
-    };
-  }, [isOpen]);
-
-  const link = 'flex min-h-12 items-center rounded-full px-4 font-medium transition-colors hover:text-white';
-
-  const to = (href) => ({ href, 'aria-current': current === href ? 'location' : undefined, className: `${link} ${current === href ? 'bg-white/15 text-white' : 'text-white/80'}` });
+  const Icon = isOpen ? X : Menu;
 
   return (
-    <header ref={ref} className="fixed left-3 top-3 z-40 rounded-[1.75rem] bg-ink p-1.5 text-white shadow-[0_8px_24px_-6px_rgb(0_0_0/0.45)] sm:left-8 sm:top-5">
-      <div className="flex items-center">
-        <a href="#home" onClick={() => setIsOpen(false)} className="flex min-h-12 items-center gap-2.5 rounded-full pl-1 pr-3 font-semibold">
-          <img src="/assets/jiv-s.webp" alt="" width="36" height="36" className="h-9 w-9 rounded-full" />
+    // Solid background: the old 90% black let page text show through behind the links.
+    <header className="fixed top-0 left-0 right-0 z-40 bg-black-100 border-b border-black-300">
+      <div className="c-space mx-auto flex h-16 max-w-7xl items-center justify-between md:h-20">
+        <a href="#home" className="flex min-h-11 items-center gap-2 text-xl font-semibold text-white">
+          <img src="/assets/jiv.webp" alt="" width="32" height="32" className="h-8 w-8 rounded-full" />
           Jiv Tuban
         </a>
-        <nav className="hidden md:flex" aria-label="Primary">
-          {navLinks.map((l) => <a key={l.href} {...to(l.href)}>{l.name}</a>)}
-        </nav>
-        <a href="#contact" onClick={() => setIsOpen(false)} className="ml-1 hidden min-h-12 items-center rounded-full bg-sun px-5 font-medium text-ink md:flex">Contact</a>
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="min-h-12 rounded-full bg-white/15 px-4 font-medium md:hidden"
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center text-white sm:hidden"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-nav">
-          {isOpen ? 'Close' : 'Menu'}
+          <Icon className="h-6 w-6" aria-hidden="true" />
         </button>
+        <nav className="hidden sm:block" aria-label="Primary"><NavItems /></nav>
       </div>
-      {isOpen && (
-        <nav id="mobile-nav" className="flex flex-col pb-1 pt-2 text-xl md:hidden" aria-label="Mobile">
-          {[...navLinks, { name: 'Contact', href: '#contact' }].map((l) => (
-            <a key={l.href} {...to(l.href)} onClick={() => setIsOpen(false)}>{l.name}</a>
-          ))}
-        </nav>
-      )}
+
+      {/* inert keeps the collapsed links out of the tab order */}
+      <div id="mobile-nav" inert={isOpen ? undefined : ''} className={`nav-sidebar ${isOpen ? 'max-h-screen border-b border-black-300' : 'max-h-0'}`}>
+        <nav className="p-5" aria-label="Mobile"><NavItems onClick={() => setIsOpen(false)} /></nav>
+      </div>
     </header>
   );
 };

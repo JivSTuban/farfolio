@@ -1,17 +1,22 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef, useState } from 'react';
-import useSeen from '../hooks/useSeen.js';
+import { lazy, useEffect, useRef, useState } from 'react';
+import LazyScene from '../components/LazyScene.jsx';
 import { person } from '../data/profile.js';
+
+const PikachuScene = lazy(() => import('../components/scenes/PikachuScene.jsx'));
 
 const DRAFT = 'contact-draft';
 const store = (fn) => { try { return fn(window.sessionStorage); } catch { return null; } }; // storage can be blocked
 
 // The error sits between the label and the box, as GOV.UK does it, so a phone keyboard never covers it.
-const Field = ({ label, name, error, as: Tag = 'input', ...rest }) => (
-  <div className="flex flex-col gap-2 text-lg">
-    <label htmlFor={`contact-${name}`}>{label}</label>
-    {error && <p id={`${name}-error`} className="text-base font-medium text-[#FF9A85]">{error}</p>}
-    <Tag id={`contact-${name}`} name={name} required aria-invalid={error ? true : undefined} aria-describedby={error ? `${name}-error` : undefined} className={`field-input ${error ? 'border-[#FF9A85]' : ''}`} {...rest} />
+const Field = ({ label, name, error, as: Tag = 'input', className = '', children, ...rest }) => (
+  <div className="flex flex-col gap-2">
+    <label htmlFor={`contact-${name}`} className="field-label">{label}</label>
+    {error && <p id={`${name}-error`} className="text-base font-medium text-red-400">{error}</p>}
+    <span className="relative block">
+      <Tag id={`contact-${name}`} name={name} required aria-invalid={error ? true : undefined} aria-describedby={error ? `${name}-error` : undefined} className={`field-input block ${error ? 'border-red-400' : ''} ${className}`} {...rest} />
+      {children}
+    </span>
   </div>
 );
 
@@ -23,9 +28,9 @@ const mailto = (text = '') => `mailto:${person.email}${text ? `?body=${encodeURI
 const Contact = () => {
   const formRef = useRef(null);
   const draftId = useRef(null); // the same draft sent twice is mailed once
-  const [monster, near] = useSeen(0.5);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const [errors, setErrors] = useState({});
+  const [hasMessage, setHasMessage] = useState(false);
 
   const read = () => Object.fromEntries(new FormData(formRef.current));
 
@@ -35,6 +40,7 @@ const Contact = () => {
       const box = formRef.current.elements[name];
       if (draft?.[name] && !box.value) box.value = draft[name];
     }
+    setHasMessage(Boolean(formRef.current.elements.message.value));
   }, []);
 
   const showErrors = (found) => {
@@ -48,8 +54,9 @@ const Contact = () => {
     showErrors(Object.fromEntries(Object.keys(HINTS).filter((n) => !formRef.current.elements[n].validity.valid).map((n) => [n, HINTS[n]])));
   };
 
-  const handleInput = ({ target: { name } }) => {
+  const handleInput = ({ target: { name, value } }) => {
     draftId.current = null;
+    if (name === 'message') setHasMessage(Boolean(value));
     if (status !== 'sending') setStatus('idle');
     if (errors[name]) setErrors(({ [name]: _, ...rest }) => rest); // eslint-disable-line no-unused-vars
     store((s) => s.setItem(DRAFT, JSON.stringify(read())));
@@ -74,6 +81,7 @@ const Contact = () => {
       }
       if (!res.ok) throw new Error(`contact ${res.status}`);
       formRef.current.reset();
+      setHasMessage(false);
       draftId.current = null;
       store((s) => s.removeItem(DRAFT));
       setStatus('sent');
@@ -83,47 +91,39 @@ const Contact = () => {
     }
   };
 
-  return (
-    <section id="contact" className="bg-sun">
-      <div className="wrap grid pt-20 lg:grid-cols-2 lg:gap-x-20 lg:pt-32">
-        <h2 className="display text-[clamp(3.25rem,9.6vw,9.5rem)] lg:col-span-2">What’s eating your team’s day?</h2>
-        <div className="flex min-w-0 flex-col lg:mt-12">
-          <p className="mt-6 max-w-[30rem] text-xl font-medium leading-snug sm:text-2xl lg:mt-0">Tell me what you want built or automated, and I’ll reply by email.</p>
-          <img
-            ref={monster}
-            src="/art/paper-monster.webp"
-            srcSet="/art/paper-monster-s.webp 640w, /art/paper-monster.webp 1120w"
-            sizes="(min-width: 1024px) 42vw, 88vw"
-            width="1120"
-            height="1120"
-            loading="lazy"
-            alt="Illustration: a shaggy monster made of receipts and folders, eating a desk calendar"
-            className={`mx-auto -mb-6 mt-8 w-full max-w-[24rem] sm:max-w-[30rem] lg:mb-0 lg:mt-auto lg:max-w-[38rem] lg:pt-8 ${near ? 'munch' : ''}`}
-          />
-        </div>
+  const field = (name) => ({ name, error: errors[name], onInvalid: handleInvalid, readOnly: status === 'sending' });
 
-        <div className="relative mb-20 self-start overflow-hidden rounded-xl bg-[#1D1B17] lg:mb-32 lg:mt-12 text-white shadow-[18px_28px_56px_-12px_rgb(60_38_0/0.55)]">
-          <div className="flex gap-2 bg-[#35322C] p-3.5" aria-hidden="true">
-            <div className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-            <div className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-            <div className="h-3 w-3 rounded-full bg-[#28C840]" />
-          </div>
-          <form ref={formRef} action="/api/contact" method="post" onSubmit={handleSubmit} onInput={handleInput} className="flex flex-col gap-5 p-5 sm:p-8">
-            <Field label="Your name" name="name" type="text" autoComplete="name" maxLength={100} error={errors.name} onInvalid={handleInvalid} readOnly={status === 'sending'} />
-            <Field label="Email address" name="email" type="email" autoComplete="email" maxLength={254} error={errors.email} onInvalid={handleInvalid} readOnly={status === 'sending'} />
-            <Field label="Your message" name="message" as="textarea" rows={5} maxLength={5000} error={errors.message} onInvalid={handleInvalid} readOnly={status === 'sending'} style={{ resize: 'none' }} />
-            <div className="absolute -left-[999rem]" aria-hidden="true"><label>Leave this empty<input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" /></label></div>
-            <button className="btn bg-sun text-lg text-ink disabled:opacity-60" type="submit" disabled={status === 'sending'}>
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex items-center gap-1.5 rounded-t-lg bg-zinc-800 p-3" aria-hidden="true">
+        <div className="h-3 w-3 rounded-full bg-red-500" />
+        <div className="h-3 w-3 rounded-full bg-yellow-500" />
+        <div className="h-3 w-3 rounded-full bg-green-500" />
+      </div>
+      <div className="rounded-b-lg border border-t-0 border-zinc-700 bg-black-200 p-3">
+        <div className="contact-container">
+          <h2 className="head-text text-center">Let&apos;s talk</h2>
+          <p className="mt-3 text-center text-lg text-white-600">Tell me what you want built or automated, and I&apos;ll reply by email.</p>
+
+          <form ref={formRef} action="/api/contact" method="post" onSubmit={handleSubmit} onInput={handleInput} className="mt-8 flex flex-col gap-6">
+            <Field label="Your name" type="text" autoComplete="name" maxLength={100} {...field('name')} />
+            <Field label="Email address" type="email" autoComplete="email" maxLength={254} {...field('email')} />
+            <Field label="Your message" as="textarea" rows={5} maxLength={5000} className="resize-none" {...field('message')}>
+              {/* Pikachu steps aside once there is text to read. */}
+              <LazyScene scene={PikachuScene} className={`pointer-events-none absolute inset-0 transition-opacity ${hasMessage ? 'opacity-0' : ''}`} />
+            </Field>
+            <div className="fixed -left-[999rem]" aria-hidden="true"><label>Leave this empty<input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" /></label></div>
+            <button className="field-btn" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending...' : 'Send message'}
             </button>
-            <p role="status" className="text-center text-base empty:hidden">
+            <p role="status" className="text-center text-base text-white empty:hidden">
               {status === 'sent' && 'Sent. Thanks, I’ll reply to your email.'}
               {status === 'failed' && <>That didn’t send. Email me at <a className="underline" href={mailto(formRef.current?.elements.message.value)}>{person.email}</a>.</>}
             </p>
           </form>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

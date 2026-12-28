@@ -19,7 +19,7 @@ const me = {
   address: { '@type': 'PostalAddress', addressLocality: 'Cebu', addressCountry: 'PH' },
   worksFor: experience.filter((e) => e.end === 'Present').map((e) => ({ '@type': 'Organization', name: e.company })),
   alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-  award,
+  award: `${award.title}, ${award.team}`,
   knowsAbout: skills[0].items,
   sameAs: [person.github, person.linkedin],
 };
@@ -37,9 +37,12 @@ const inlineCss = (html) => {
   return swap(html, href[0], `<style>${read(href[1]).trim()}</style>`);
 };
 
-for (const [file, path, chunk] of [['index.html', '/', 'src/App.jsx'], ['resume.html', '/resume', 'src/Resume.jsx']]) {
+for (const [file, path, chunk] of [['index.html', '/', 'App'], ['resume.html', '/resume']]) {
   let html = inlineCss(read(file));
-  const files = [manifest[chunk], ...manifest[chunk].imports.map((i) => manifest[i]).filter((m) => !m.isEntry)].map((m) => m.file);
+  // /resume needs only the entry script; the 3D site loads when the CV is closed.
+  const main = chunk && Object.values(manifest).find((m) => m.name === chunk && m.isDynamicEntry);
+  if (chunk && !main) throw new Error(`prerender: no ${chunk} chunk`);
+  const files = main ? [main, ...main.imports.map((i) => manifest[i]).filter((m) => !m.isEntry)].map((m) => m.file) : [];
   const preload = files.filter((f) => !html.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('');
   html = swap(html, '</head>', `${preload}${jsonLd(path)}</head>`);
   html = swap(html, '<div id="root"></div>', `<div id="root">${await render(path)}</div>`);
