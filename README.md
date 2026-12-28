@@ -17,7 +17,7 @@ Merging to `main` deploys.
 
 - `src/sections/` is the page, top to bottom. Copy and numbers come from `src/data/profile.js` and `src/constants/index.js`.
 - `scripts/prerender.mjs` writes the finished page into `index.html` and `resume.html` at build time, so the text, links and form work before (and without) JavaScript. It also adds the structured data and the sitemap.
-- `/resume` opens the CV. `404.html` is the page for a wrong address.
+- `/resume` is his CV (`src/Resume.jsx`, words in `src/data/cv.js`). Its PDF is his one-page resume, copied to `public/resume/`. `404.html` is the page for a wrong address.
 - `server/contact.js` checks a contact message and `server/mail.js` sends it. Both run behind `api/contact.js`.
 - `vercel.json` holds the security headers and cache times. A new script, font or image host has to be allowed there first.
 

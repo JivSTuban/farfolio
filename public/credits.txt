@@ -1,30 +1,9 @@
-3D models on farfolio.vercel.app
-Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), compressed for the web.
+Fonts on farfolio.vercel.app
 
-Autumn Sword
-by SimberGI (https://sketchfab.com/SimberGI)
-https://sketchfab.com/3d-models/autumn-sword-28c2c7262e334e529709fb88e019a716
+General Sans by Indian Type Foundry (Fontshare free licence)
+Departure Mono by Helena Zhang (SIL Open Font License 1.1, https://departuremono.com)
 
-LABUBU
-by Sledgely (https://sketchfab.com/Sledgely)
-https://sketchfab.com/3d-models/labubu-fbe43a040f8b4c589c14509b23d40c78
+Map in the weewoo screenshot: (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Certification badges: art by each issuer, from credly.com/users/jiv-tuban/badges
 
-Rick And Morty Laser Gun Free 3D Model
-by mfxmotions (https://sketchfab.com/mfxmotions)
-https://sketchfab.com/3d-models/rick-and-morty-laser-gun-free-3d-model-75fb5f27e46e4123ba6016185851f89b
-
-Midoriya Rigged (HatchXR)
-by nitwit.friends (https://sketchfab.com/nitwit.friends)
-https://sketchfab.com/3d-models/midoriya-rigged-hatchxr-afc0941d31b746adb18baaf243d12fb1
-
-Pikachu
-by Raghav Gupta (https://sketchfab.com/raghav-wd)
-https://sketchfab.com/3d-models/pikachu-37c740f674cd4719a1d1d2970bbe8c30
-
-React logo
-by xenadus (https://sketchfab.com/xenadus)
-https://sketchfab.com/3d-models/react-logo-76174ceeba96487f9863f974636f641e
-
-Smol Ame in an Upcycled Terrarium [HololiveEn]
-by Seafoam (https://sketchfab.com/seafoam)
-https://sketchfab.com/3d-models/smol-ame-in-an-upcycled-terrarium-hololiveen-490cecc249d242188fda5ad3160a4b24
+Parked cars and paper monster: AI-generated illustrations
