@@ -88,3 +88,13 @@ Jiv handed the site over ("this code base is yours to manage"). The look above s
 - Each project needs `<name>.mp4` and a still `<name>.jpg`; the still shows when a phone refuses autoplay.
 - 3D scenes live in `src/components/scenes/` and load when near the screen, so text and buttons come first.
 - Fonts, icons and textures are served from `public/`, not from other sites. Model credits: `public/credits.txt`.
+
+## Bento results (2026-12-28)
+
+Jiv: keep the 3D site; only the text-only bento cards change, above all "Results so far" ("looked hella bland to me").
+Each result is one card: one object that shows it, one huge number, its line. Megaphone pouring coins (ad spend), telephone (calls),
+scissors through a bill (cost cut), his real school seal (education). Midoriya, the tech icons and the globe are unchanged.
+- References opened: Epic Web's bento on bentogrids.com (one glossy object per dark card), Neon's read-replica bento (same, near-black),
+  Awwwards' bento collection: KHULA and Selestial (oversized type as the picture).
+- Numbers are set in Reggae One (OFL), a manga lettering face, to match the anime figures. The file holds only digits and $ , + % M.
+- Objects are generated (prompts in `docs/design/art/`), all from one reference so they match. Never generate a screenshot, logo or client proof.

@@ -1,0 +1,10 @@
+Goal: one 3D object for a dark card on a developer's portfolio page, shown about 440 px wide in a wide card about advertising money. It will be cut out of the background and placed on near-black 0E0E10.
+References: Image 1 (ref-objects.png): copy the finish of the rocket and the trophy: chunky toy-like proportions, satin painted surfaces, crisp bevels, small mechanical details, fine grain. Ignore the cards, the grid lines, the words, the rocket and the trophy themselves.
+Setting: a perfectly even, flat, pure chroma green background, hex 00FF00, edge to edge, with nothing else on it, no floor.
+Subject: a large vintage hand-held megaphone, its wide bell facing right and slightly toward the viewer, satin tangerine-red horn with a cream inner bell, a dark metal rim, a black pistol grip and trigger. A thick stream of plain blank gold coins bursts out of the bell and flies to the right and down, about twenty five coins of the same size, each seen at a different angle, some overlapping near the bell and spreading apart farther out. The coins are thick, with milled edges, a raised rim and a smooth blank face.
+Camera: 3D product render, 70 mm lens look, slightly below eye level so the object feels big, everything in sharp focus.
+Light: one large warm softbox from the top left, a thin cool rim light from the back right that draws the right edge, deep but readable shadow side, no shadow on the green.
+Composition: the megaphone fills the left half, the coins arc across the right half and get larger toward the lower right as they come closer; every coin and the whole megaphone stay inside the frame with green on every side.
+Palette: tangerine red F0492B, cream FFF1D6, coin gold F7B52C, black 16130C, background 00FF00.
+Avoid: no text, no letters, no numbers, no currency signs, no logos, no people, no hands, no faces, no sparkles, no glow, no smoke, no floor, no shadow on the background, no green tint or green reflection on the object, no motion blur.
+Output: 3:2 landscape image, crisp clean edges, no text.

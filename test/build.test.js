@@ -23,6 +23,14 @@ test('the site is the 3D one: every scene and its model is there', () => {
   assert.doesNotMatch(code, /import \{[^}]*useGLTF[^}]*\} from '@react-three\/drei'/); // import it from ./gltf.js, which sets the decoder path
 });
 
+test('every result has a picture and a big number', () => {
+  const html = read('dist/index.html');
+  for (const [art, n] of [['megaphone', '$2M+'], ['telephone', '4,100+'], ['scissors', '98%']]) {
+    assert.ok(html.includes(`/assets/results/${art}.webp`), art);
+    assert.ok([...html.matchAll(/font-manga[^>]*>([^<]*)</g)].some((m) => m[1] === n), n);
+  }
+});
+
 test('/resume is his own CV, open, with its own sections, all in the HTML', () => {
   const html = read('dist/resume.html');
   assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);

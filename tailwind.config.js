@@ -10,6 +10,7 @@ export default {
       },
       fontFamily: {
         generalsans: ['General Sans', 'sans-serif'],
+        manga: ['Reggae One', 'General Sans', 'sans-serif'], // numbers only
       },
       colors: {
         black: {

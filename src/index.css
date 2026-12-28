@@ -9,6 +9,13 @@
   font-display: swap;
 }
 
+/* Only the characters the big numbers use: $ , + % 0-9 M. */
+@font-face {
+  font-family: 'Reggae One';
+  src: url('/fonts/ReggaeOne-numbers.woff2') format('woff2');
+  font-display: swap;
+}
+
 * {
   scroll-behavior: smooth;
 }

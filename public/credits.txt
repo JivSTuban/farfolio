@@ -28,3 +28,8 @@ https://sketchfab.com/3d-models/react-logo-76174ceeba96487f9863f974636f641e
 Smol Ame in an Upcycled Terrarium [HololiveEn]
 by Seafoam (https://sketchfab.com/seafoam)
 https://sketchfab.com/3d-models/smol-ame-in-an-upcycled-terrarium-hololiveen-490cecc249d242188fda5ad3160a4b24
+
+Lettering
+Reggae One by Fontworks (https://github.com/fontworks-fonts/Reggae), SIL Open Font License 1.1
+
+Pictures in the results cards (assets/results) were made with an image generator.

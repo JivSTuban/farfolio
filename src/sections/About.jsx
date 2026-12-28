@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { lazy, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -30,6 +31,15 @@ const stackIcons = [
   { name: 'Git', src: icon('git') },
 ];
 
+// The object that shows a result, larger than its card needs, so the card reads as a picture first. It drifts as the page scrolls.
+const Art = ({ name, width, height, className }) => (
+  <img data-drift src={`/assets/results/${name}.webp`} alt="" width={width} height={height} loading="lazy" className={`pointer-events-none select-none ${className}`} />
+);
+
+const Figure = ({ value, className = '' }) => <span className={`block whitespace-nowrap font-manga leading-none text-white ${className}`}>{value}</span>;
+
+const [spend, calls, bill] = results;
+
 const About = () => {
   const gridRef = useRef();
 
@@ -39,6 +49,10 @@ const About = () => {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       [...gridRef.current.children].forEach((card) => {
         gsap.from(card, { opacity: 0, y: 24, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 95%', once: true } });
+      });
+      gridRef.current.querySelectorAll('[data-drift]').forEach((el) => {
+        const turn = Number(el.dataset.drift) || 5;
+        gsap.fromTo(el, { rotate: -turn, y: 14 }, { rotate: turn, y: -14, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       });
     });
     return () => mm.revert();
@@ -79,26 +93,39 @@ const About = () => {
         </div>
       </div>
 
-      <div className="grid-container">
+      <div className="grid-container relative min-h-[28rem] justify-between overflow-hidden md:col-span-2 lg:min-h-[22rem]">
         <h2 className="grid-headtext mb-0">Results so far</h2>
-        <dl className="space-y-4">
-          {results.map((r) => (
-            <div key={r.value} className="flex items-baseline gap-4">
-              <dt className="w-24 flex-shrink-0 text-2xl font-semibold text-white">{r.value}</dt>
-              <dd className="grid-subtext">{r.label}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="grid-subtext">
+          <Figure value={spend.value} className="mb-3 text-[5.5rem] sm:text-[7rem]" />
+          {spend.label}
+        </p>
+        <Art name="megaphone" width="1200" height="784" className="absolute -right-12 top-16 w-[23rem] max-w-none lg:-right-16 lg:top-4 lg:w-[30.5rem]" />
       </div>
 
-      <div className="grid-container">
-        <h2 className="grid-headtext mb-0">Education</h2>
-        <div className="flex items-center gap-5">
-          <img src="/assets/CIT.webp" alt="" width="96" height="94" loading="lazy" className="w-24 flex-shrink-0" />
-          <p className="grid-subtext">
-            {education.degree}, graduated {education.graduated} from <strong>{education.school}</strong>.
-          </p>
-        </div>
+      <div className="grid-container justify-between overflow-hidden">
+        <Art name="telephone" width="746" height="800" className="mx-auto h-64 w-auto" />
+        <p className="grid-subtext">
+          <Figure value={calls.value} className="mb-2 text-7xl" />
+          <span className="block xl:min-h-12">{calls.label}</span>
+        </p>
+      </div>
+
+      <div className="grid-container justify-between overflow-hidden">
+        <Art name="scissors" width="767" height="800" className="mx-auto h-64 w-auto" />
+        <p className="grid-subtext">
+          <Figure value={bill.value} className="mb-2 text-7xl" />
+          <span className="block xl:min-h-12">{bill.label}</span>
+        </p>
+      </div>
+
+      <div className="grid-container justify-between overflow-hidden md:col-span-2 xl:col-span-1">
+        <h2 className="sr-only">Education</h2>
+        {/* The seal is a gear, so it turns like one. */}
+        <img data-drift="14" src="/assets/CIT.webp" alt="" width="260" height="253" loading="lazy" className="mx-auto my-6 h-52 w-auto" />
+        <p className="grid-subtext">
+          <Figure value={education.graduated.split(' ')[1]} className="mb-2 text-7xl" />
+          {education.degree}, <strong>{education.school}</strong>
+        </p>
       </div>
     </div>
   );

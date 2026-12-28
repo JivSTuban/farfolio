@@ -28,7 +28,7 @@ const SidebarLink = ({ href, icon: Icon, children, ...rest }) => (
 export default function CV() {
   return (
     // 1 column below md, then sidebar + main. The 240px floor keeps the LinkedIn URL on one line at ~1000px.
-    <div className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr] md:grid-rows-1 bg-gray-100 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
+    <div className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr] md:grid-rows-1 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
       {/* Sidebar */}
       <div className="bg-zinc-900 px-5 py-6 text-white md:p-6">
         <div className="mb-6 text-center md:mb-8">
@@ -79,7 +79,7 @@ export default function CV() {
       </div>
 
       {/* Main Content */}
-      <div className="space-y-10 px-5 py-8 md:p-8">
+      <div className="space-y-10 bg-gray-100 px-5 py-8 md:p-8">
         <section>
           <h2 className="cv-heading"><User className={icon} aria-hidden="true" /> About Me</h2>
           <p className="text-pretty text-[15px] leading-relaxed text-gray-600 sm:text-base">{person.about}</p>
