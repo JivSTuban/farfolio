@@ -9,149 +9,169 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Departure Mono';
-  src: url('/fonts/DepartureMono.woff2') format('woff2');
-  font-display: swap;
-}
-
-html {
+* {
   scroll-behavior: smooth;
-  background: #FFC21A;
 }
 
-html:has(.resume) {
-  background: #fff;
-}
-
-/* The resume PDF. The page sets its own margins. */
-@page {
-  size: letter;
-  margin: 0;
-}
-
-@media print {
-  html:has(.resume) {
-    font-size: 10pt;
-  }
+/* Keyboard users need to see where focus is; the template removed every outline. */
+:focus-visible {
+  outline: 2px solid #D5D8EA;
+  outline-offset: 2px;
 }
 
 body {
+  background: #010103;
   font-family: 'General Sans', sans-serif;
-  color: #16130C;
 }
 
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-
+/* components, so a Tailwind class on the element can override them */
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-10;
+  .c-space {
+    @apply sm:px-10 px-5;
   }
 
-  .display {
-    @apply font-semibold leading-[0.95] tracking-[-0.045em];
+  .head-text {
+    @apply text-3xl md:text-4xl font-semibold text-gray_gradient;
   }
 
+  .nav-ul {
+    @apply flex flex-col items-center gap-4 sm:flex-row md:gap-6 relative z-20;
+  }
+
+  .nav-li {
+    @apply text-neutral-400 hover:text-white font-generalsans max-sm:hover:bg-black-500 max-sm:w-full max-sm:rounded-md;
+  }
+
+  .nav-li_a {
+    @apply py-2 max-sm:px-5 text-lg md:text-base hover:text-white transition-colors;
+  }
+
+  .nav-sidebar {
+    @apply absolute left-0 right-0 bg-black-200 transition-all duration-300 ease-in-out overflow-hidden z-20 mx-auto sm:hidden block;
+  }
+
+  .text-gray_gradient {
+    @apply bg-gradient-to-r from-[#BEC1CF] from-60% via-[#D5D8EA] via-60% to-[#D5D8EA] to-100% bg-clip-text text-transparent;
+  }
+
+  /* button component */
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-medium transition-transform duration-150 ease-out active:scale-[0.97];
+    @apply flex gap-4 items-center justify-center cursor-pointer px-5 min-h-12 rounded-md bg-black-300 transition-transform duration-150 ease-out active:scale-95 text-white mx-auto;
   }
 
-  /* A product screen: a sheet with weight, lit from the top left like the receipt. */
-  .screen {
-    @apply block overflow-hidden rounded-xl;
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 2px 4px rgb(0 0 0 / 0.18), 18px 28px 56px -12px rgb(0 0 0 / 0.42);
+  .btn-ping {
+    @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75;
   }
 
-  .phone {
-    @apply block overflow-hidden rounded-[1.75rem] border-[6px] border-black bg-black;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.25), 16px 26px 50px -10px rgb(0 0 0 / 0.5);
+  .btn-ping_dot {
+    @apply relative inline-flex rounded-full h-3 w-3 bg-green-500;
+  }
+
+  /* about section */
+  .grid-container {
+    @apply w-full h-full border border-black-300 bg-black-200 rounded-lg sm:p-7 p-4 flex flex-col gap-5;
+  }
+
+  .grid-headtext {
+    @apply text-xl font-semibold mb-2 text-white font-generalsans;
+  }
+
+  .grid-subtext {
+    @apply text-[#afb0b6] text-base font-generalsans;
+  }
+
+  .copy-container {
+    @apply cursor-pointer flex justify-center items-center gap-2 active:scale-[0.98] transition-transform duration-150;
+  }
+
+  /* projects section  */
+  .arrow-btn {
+    @apply w-11 h-11 flex items-center justify-center rounded-full border border-black-300 bg-black-200 hover:bg-black-300 active:scale-95 transition-[background-color,transform] duration-150 ease-out;
+  }
+
+  .tech-logo {
+    @apply w-10 h-10 rounded-md p-2 bg-neutral-100 bg-opacity-10 backdrop-filter backdrop-blur-lg flex justify-center items-center;
+  }
+
+  /* contact section */
+  .contact-container {
+    @apply max-w-xl w-full mx-auto sm:px-6 px-2 py-6 sm:py-10;
+  }
+
+  .field-label {
+    @apply text-lg text-white-600;
   }
 
   .field-input {
-    @apply block w-full rounded-lg border border-zinc-600 bg-zinc-900 px-4 py-3 text-lg text-white transition-colors focus:border-sun focus:outline-none;
+    @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 border border-transparent focus:outline-none focus:border-white-500 transition-colors;
+  }
+
+  .field-btn {
+    @apply bg-white px-5 py-2 min-h-12 rounded-lg flex justify-center items-center text-lg font-medium text-black gap-3 active:scale-[0.98] transition-transform duration-150 disabled:opacity-60;
+  }
+
+  /*  footer */
+  .social-icon {
+    @apply w-12 h-12 rounded-full flex justify-center items-center bg-black-300 border border-black-200;
+  }
+
+  .globe-container {
+    @apply w-[300px] h-[300px] mx-auto flex justify-center items-center;
   }
 }
 
-/* Thermal paper: faint banding, a curl at the torn end, one hard shadow on the ground behind. */
-.receipt {
-  filter: drop-shadow(10px 16px 10px rgb(60 38 0 / 0.38)) drop-shadow(1px 2px 1px rgb(60 38 0 / 0.3));
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-.receipt-paper {
-  --tooth: 10px;
-  background:
-    linear-gradient(180deg, rgb(0 0 0 / 0.22), transparent 28px),
-    linear-gradient(0deg, rgb(0 0 0 / 0.1), rgb(255 255 255 / 0) 60px),
-    linear-gradient(90deg, rgb(0 0 0 / 0.05), transparent 12%, transparent 86%, rgb(0 0 0 / 0.07)),
-    #FBFBF9;
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from 315deg at 50% 100%, #000 90deg, transparent 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from 315deg at 50% 100%, #000 90deg, transparent 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* What has not printed yet stays hidden behind the slot; the shadow may spill on the other sides. */
-.slot {
-  clip-path: inset(0 -60px -60px -60px);
+.waving-hand {
+  animation-name: wave-animation;
+  animation-duration: 2.5s;
+  animation-iteration-count: infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
 }
 
-.barcode {
-  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 9px, transparent 9px 11px, currentColor 11px 12px, transparent 12px 16px, currentColor 16px 19px, transparent 19px 23px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The receipt feeds out line by line, as a printer does. */
-  .receipt {
-    animation: print 1.5s steps(22, end) both 0.15s;
+@keyframes wave-animation {
+  0% {
+    transform: rotate(0deg);
   }
-
-  .rise {
-    animation: rise 0.9s cubic-bezier(0.33, 0, 0.017, 1) both;
-    animation-delay: var(--d, 0s);
+  15% {
+    transform: rotate(14deg);
   }
-
-  /* Held poses, like stop motion: three bites, then it rests. */
-  .munch {
-    transform-origin: 50% 100%;
-    animation: munch 0.66s steps(1, end) 3 0.2s;
+  30% {
+    transform: rotate(-8deg);
   }
-
-  /* Scroll-linked where the browser can; elsewhere everything is simply in place. */
-  @supports (animation-timeline: view()) {
-    .lift {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
+  40% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }
 
-@keyframes print {
-  from { transform: translateY(-100%); }
-}
-
-@keyframes rise {
-  from { transform: translateY(80px); opacity: 0; }
-}
-
-@keyframes munch {
-  0%, 100% { transform: none; }
-  25% { transform: rotate(-1.6deg) scaleY(0.985); }
-  50% { transform: rotate(0.6deg) scaleY(1.012); }
-  75% { transform: rotate(1.6deg) scaleY(0.985); }
-}
-
-@keyframes lift {
-  from { transform: translateY(90px) scale(0.96); }
-}
-
+/* Reduced motion: stop the looping decorations and the smooth-scroll glide.
+   Kept at the END of the file: `.waving-hand` sets its animation above, and equal specificity means the later rule wins. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  * {
     scroll-behavior: auto;
+  }
+  .waving-hand,
+  .btn-ping {
+    animation: none;
   }
 }

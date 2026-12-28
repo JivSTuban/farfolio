@@ -1,22 +1,50 @@
 /* eslint-disable react/prop-types */
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import CVModal from './components/CVModal.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 
 const loadApp = () => import('./App.jsx')
-const loadResume = () => import('./Resume.jsx')
 const App = lazy(loadApp)
-const Resume = lazy(loadResume)
 const isResume = (path) => /^\/resume\/?$/.test(path)
 
-// The code one page needs before React may take over its HTML.
+// The code one address needs before React may take over its HTML.
 // eslint-disable-next-line react-refresh/only-export-components
-export const loadFor = (path) => (isResume(path) ? loadResume() : loadApp())
+export const loadFor = (path) => (isResume(path) ? Promise.resolve() : loadApp())
 
-// Two pages, joined by plain links: the site and the resume.
+// /resume is the link to the open CV. Opened directly, the 3D site stays unloaded
+// until the CV is closed, so the link is fast on a phone.
 export default function Root({ path }) {
+  const [showCV, setShowCV] = useState(() => isResume(path))
+  const [siteLoaded, setSiteLoaded] = useState(!showCV)
+
+  useEffect(() => {
+    const sync = () => {
+      const open = isResume(window.location.pathname)
+      setShowCV(open)
+      if (!open) setSiteLoaded(true)
+    }
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
+
+  const openCV = useCallback((e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return // a new tab or window was asked for
+    e.preventDefault()
+    window.history.pushState({ fromSite: true }, '', '/resume')
+    setShowCV(true)
+  }, [])
+
+  const closeCV = useCallback(() => {
+    if (window.history.state?.fromSite) return window.history.back()
+    window.history.replaceState(null, '', '/')
+    setShowCV(false)
+    setSiteLoaded(true)
+  }, [])
+
   return (
     <ErrorBoundary>
-      <Suspense fallback={null}>{isResume(path) ? <Resume /> : <App />}</Suspense>
+      {siteLoaded && <Suspense fallback={null}><App onOpenCV={openCV} /></Suspense>}
+      {showCV && <CVModal onClose={closeCV} />}
     </ErrorBoundary>
   )
 }

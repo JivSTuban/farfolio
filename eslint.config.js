@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist', 'dist-ssr'] },
+  { ignores: ['dist', 'dist-ssr', 'public/draco'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -35,5 +35,8 @@ export default [
       ],
     },
   },
+  { files: ['src/components/**'], rules: { 'react/no-unknown-property': 'off' } }, // three.js elements
+  // Written by gltfjsx from the models.
+  { files: ['Computer', 'DemoComputer', 'Labubu', 'Lazer', 'Midoriya', 'Pikachu', 'ReactLogo'].map((n) => `src/components/${n}.jsx`), rules: { 'no-unused-vars': 'off', 'react/prop-types': 'off', 'react-hooks/exhaustive-deps': 'off' } },
   { files: ['api/**', 'server/**', 'scripts/**', 'test/**', 'src/entry-server.jsx'], languageOptions: { globals: globals.node } },
 ]
