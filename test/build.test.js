@@ -9,29 +9,22 @@ const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').repla
 test('the home page is complete before any JavaScript', () => {
   const html = read('dist/index.html');
   assert.equal(html.match(/<h1/g).length, 1);
-  for (const id of ['home', 'about', 'work', 'contact']) assert.ok(html.includes(`id="${id}"`), id);
-  assert.match(html, /<a href="\/resume"[^>]*>View My CV/);
+  for (const id of ['home', 'win', 'work', 'results', 'sales', 'experience', 'certificates', 'about', 'contact']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(text(html), /11 11 vehicle sales/); // the real number, not the 0 the count starts from
   assert.match(html, /<form[^>]*action="\/api\/contact"[^>]*method="post"/);
 });
 
-test('the site is the 3D one: every scene and its model is there', () => {
-  for (const s of ['Hero', 'Midoriya', 'Globe', 'Project', 'Pikachu']) assert.ok(fs.existsSync(new URL(`../src/components/scenes/${s}Scene.jsx`, import.meta.url)), s);
-  const code = fs.readdirSync(new URL('../src/components/', import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => read(`src/components/${f}`)).join('');
-  const models = [...code.matchAll(/useGLTF\('(\/models\/[^']+)'\)/g)].map((m) => m[1]);
-  assert.equal(new Set(models).size, 8);
-  for (const url of [...models, '/draco/draco_decoder.wasm', '/draco/draco_wasm_wrapper.js']) assert.ok(fs.existsSync(new URL(`../dist${url}`, import.meta.url)), url);
-  assert.doesNotMatch(code, /import \{[^}]*useGLTF[^}]*\} from '@react-three\/drei'/); // import it from ./gltf.js, which sets the decoder path
-});
-
-test('/resume is his own CV, open, with its own sections, all in the HTML', () => {
+test("the resume is Jiv's own CV: his sections in his order", () => {
   const html = read('dist/resume.html');
-  assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);
-  const words = text(html);
-  for (const w of ['JIV TUBAN', 'Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Relevant coursework', 'Certifications', 'Download PDF']) assert.ok(words.includes(w), w);
+  const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => text(m[1]).trim());
+  assert.deepEqual(headings, ['Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Education', 'Certifications']);
+  assert.equal(html.match(/<h1/g).length, 1);
+  assert.match(html, /<a href="\/"[^>]*aria-label="Close CV"/); // the way back works without JavaScript
 });
 
-test('no project claims what its own page does not show', () => {
-  assert.doesNotMatch(read('src/constants/index.js'), /MLS|live listings|Published as/i);
+test('the resume PDF is one page', () => {
+  const pdf = fs.readFileSync(new URL('../public/resume/Jiv_Tuban_Resume.pdf', import.meta.url), 'latin1');
+  assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
 });
 
 test('scripts wait behind the first picture', () => {

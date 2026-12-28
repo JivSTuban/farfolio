@@ -21,7 +21,7 @@ export const validate = (body) => {
 };
 
 const page = (title, text) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title}</title>
-<body style="margin:0;padding:20vh 24px;background:#010103;color:#fff;text-align:center;font:500 18px/1.5 sans-serif"><h1 style="margin:0 0 16px;font-size:36px;line-height:1.2">${title}</h1><p>${text}</p><p><a href="/" style="color:inherit">Back to the site</a></p>`;
+<body style="margin:0;padding:15vh 24px;background:#FFC21A;color:#16130C;font:500 22px/1.4 sans-serif"><h1 style="margin:0 0 16px;font-size:clamp(48px,10vw,120px);line-height:1;letter-spacing:-.04em">${title}</h1><p>${text}</p><p><a href="/" style="color:inherit">Back to the site</a></p>`;
 
 export const createHandler = ({ send, contact, log = console.error }) => {
   const recent = new Map(); // id of a draft -> its send, so a retry or double click does not mail twice
