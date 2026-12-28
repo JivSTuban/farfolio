@@ -57,3 +57,10 @@ test('no cache rule can pin a missing file', () => {
   // vercel.json headers also go on a 404, which a visitor can get for a new file while a deploy is switching over.
   assert.doesNotMatch(read('vercel.json'), /immutable|max-age=\d{6,}/);
 });
+
+test('the phone resume uses the company name Cinematography for Actors', async () => {
+  const { phone } = await import('../src/data/cv.js');
+  const names = JSON.stringify(phone);
+  assert.ok(names.includes('"Cinematography for Actors"'));
+  assert.ok(!names.includes('Cinema for Actors'));
+});
