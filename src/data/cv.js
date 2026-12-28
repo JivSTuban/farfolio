@@ -266,7 +266,7 @@ export const phone = {
       stack: ['NestJS', 'RAG'],
     },
     {
-      company: 'Cinema for Actors',
+      company: 'Cinematography for Actors',
       url: 'https://www.cinematographyforactors.com/',
       logo: '/assets/cinematographyforactors_logo.jpeg',
       dates: '2025 – 26',
