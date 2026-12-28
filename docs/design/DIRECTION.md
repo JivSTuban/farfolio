@@ -52,6 +52,10 @@ from before 2026-12-27 (commit `8061365`): dark sidebar with photo, Contact, Hob
 Education, Certifications. Only spacing, alignment, type and phone readability may change, and facts his resume has. No new layout,
 no big numbers. The rest of the site is not part of that request and stays as it is.
 
+On a phone (under 768px) it is the design Jiv approved on 2026-12-28, `src/components/cv/PhoneCV.jsx`, styled after cv.jarocki.me
+(Bartosz Jarocki, MIT): photo top right, icon buttons, short copy from `phone` in `src/data/cv.js`, certifications closed at the end.
+The sizes are the design's own. Font: IBM Plex Mono (OFL). The PDF is a separate one-page file: this layout prints on 3 pages.
+
 ## History
 
 ## Decision (2026-11-04)
