@@ -23,11 +23,11 @@ test('the site is the 3D one: every scene and its model is there', () => {
   assert.doesNotMatch(code, /import \{[^}]*useGLTF[^}]*\} from '@react-three\/drei'/); // import it from ./gltf.js, which sets the decoder path
 });
 
-test('/resume is the open CV, with all of its content in the HTML', () => {
+test('/resume is his own CV, open, with its own sections, all in the HTML', () => {
   const html = read('dist/resume.html');
   assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);
   const words = text(html);
-  for (const w of ['Download PDF', 'About Me', 'Experience', 'Traciety', 'Freckles Graphics', 'Products I Own', 'Awards', 'Education', 'Certifications', 'Skills']) assert.ok(words.includes(w), w);
+  for (const w of ['JIV TUBAN', 'Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Relevant coursework', 'Certifications', 'Download PDF']) assert.ok(words.includes(w), w);
 });
 
 test('no project claims what its own page does not show', () => {
