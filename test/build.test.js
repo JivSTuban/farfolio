@@ -96,3 +96,10 @@ test('on a phone the CV is the approved design, with certifications closed and n
   assert.match(phone, /<details(?![^>]*\bopen)[^>]*>/);
   assert.match(phone, /class="hidden md:contents"><button[^>]*aria-label="Close CV"/);
 });
+
+test('the phone resume uses the company name Cinematography for Actors', async () => {
+  const { phone } = await import('../src/data/profile.js');
+  const names = JSON.stringify(phone);
+  assert.ok(names.includes('"Cinematography for Actors"'));
+  assert.ok(!names.includes('Cinema for Actors'));
+});
