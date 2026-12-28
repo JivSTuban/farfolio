@@ -17,8 +17,10 @@ test('the home page is complete before any JavaScript', () => {
 test("the resume is Jiv's own CV: his sections in his order", () => {
   const html = read('dist/resume.html');
   const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => text(m[1]).trim());
-  assert.deepEqual(headings, ['Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Education', 'Certifications']);
-  assert.equal(html.match(/<h1/g).length, 1);
+  assert.deepEqual(headings.slice(0, 6), ['about', 'work experience', 'awards', 'education', 'skills', 'certifications']); // phone, as in the approved design
+  assert.match(html, /<details(?![^>]*\bopen)[^>]*>/); // certifications start closed
+  assert.deepEqual(headings.slice(6), ['Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Education', 'Certifications']);
+  assert.equal(html.match(/<h1/g).length, 2); // one per layout, only one is ever shown
   assert.match(html, /<a href="\/"[^>]*aria-label="Close CV"/); // the way back works without JavaScript
 });
 
