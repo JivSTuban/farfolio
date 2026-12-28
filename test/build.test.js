@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { resumeHash } from '../scripts/resume-hash.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -36,6 +37,16 @@ test('/resume is his own CV, open, with its own sections, all in the HTML', () =
   assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);
   const words = text(html);
   for (const w of ['JIV TUBAN', 'Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Relevant coursework', 'Certifications', 'Download PDF']) assert.ok(words.includes(w), w);
+});
+
+test('the PDF is one page and was printed from the current CV', () => {
+  const pdf = fs.readFileSync(new URL('../public/resume/Jiv_Tuban_Resume.pdf', import.meta.url), 'latin1');
+  assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
+  assert.equal(read('scripts/resume-pdf.hash').trim(), resumeHash(read('dist/resume.html')), 'run: npm run build && npm run resume:pdf');
+});
+
+test('on a phone the CV puts experience before hobbies and skills', () => {
+  assert.match(read('src/components/CV.jsx'), /order-last[^"]*">\s*<div>\s*<h2 className=\{sideHeading\}><Bike/);
 });
 
 test('no project claims what its own page does not show', () => {
