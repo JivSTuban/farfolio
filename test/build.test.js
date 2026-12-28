@@ -89,7 +89,10 @@ test('Pikachu is fetched before the visitor reaches the form, and stands large i
   assert.ok(Number(/scale=\{([\d.]+)\}/.exec(read('components/scenes/PikachuScene.jsx'))[1]) >= 3);
 });
 
-test('on a phone nothing floats over the CV: the close button scrolls away, and a shared link has none', () => {
-  assert.match(read('src/components/CVModal.jsx'), /overflow-y-auto[^>]*md:static">[\s\S]*aria-label="Close CV"[\s\S]*<CV \/>/);
-  assert.match(read('dist/resume.html'), /aria-label="Close CV" class="[^"]*\bmd:flex hidden"/);
+test('on a phone the CV is the approved design, with certifications closed and no close button over it', () => {
+  const html = read('dist/resume.html');
+  const phone = html.slice(html.indexOf('md:hidden'), html.indexOf('data-cv'));
+  assert.deepEqual([...phone.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1]), ['about', 'work experience', 'awards', 'education', 'skills', 'certifications']);
+  assert.match(phone, /<details(?![^>]*\bopen)[^>]*>/);
+  assert.match(phone, /class="hidden md:contents"><button[^>]*aria-label="Close CV"/);
 });

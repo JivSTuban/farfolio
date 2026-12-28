@@ -16,7 +16,6 @@ export const loadFor = (path) => (isResume(path) ? Promise.resolve() : loadApp()
 export default function Root({ path }) {
   const [showCV, setShowCV] = useState(() => isResume(path))
   const [siteLoaded, setSiteLoaded] = useState(!showCV)
-  const isLink = !siteLoaded // /resume was opened directly, there is no page under the CV
 
   useEffect(() => {
     const sync = () => {
@@ -45,7 +44,7 @@ export default function Root({ path }) {
   return (
     <ErrorBoundary>
       {siteLoaded && <Suspense fallback={null}><App onOpenCV={openCV} /></Suspense>}
-      {showCV && <CVModal onClose={closeCV} isLink={isLink} />}
+      {showCV && <CVModal onClose={closeCV} />}
     </ErrorBoundary>
   )
 }
