@@ -88,3 +88,8 @@ test('Pikachu is fetched before the visitor reaches the form, and stands large i
   assert.match(read('sections/Contact.jsx'), /addEventListener\('load', fetchSoon/);
   assert.ok(Number(/scale=\{([\d.]+)\}/.exec(read('components/scenes/PikachuScene.jsx'))[1]) >= 3);
 });
+
+test('on a phone nothing floats over the CV: the close button scrolls away, and a shared link has none', () => {
+  assert.match(read('src/components/CVModal.jsx'), /overflow-y-auto[^>]*md:static">[\s\S]*aria-label="Close CV"[\s\S]*<CV \/>/);
+  assert.match(read('dist/resume.html'), /aria-label="Close CV" class="[^"]*\bmd:flex hidden"/);
+});

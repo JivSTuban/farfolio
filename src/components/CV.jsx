@@ -30,7 +30,7 @@ export default function CV() {
   return (
     // Sidebar + main from md up. The 240px floor keeps the LinkedIn URL on one line at ~1000px.
     // On a phone the sidebar splits: who and contact first, then the main column, then hobbies and skills.
-    <div className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr_auto] md:grid-rows-1 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
+    <div data-cv className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr_auto] md:grid-rows-1 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
       {/* Sidebar */}
       <div className="contents text-white md:block md:bg-zinc-900 md:p-6">
         <div className="bg-zinc-900 px-5 pb-4 pt-6 md:p-0">
@@ -50,7 +50,7 @@ export default function CV() {
 
           <div>
             <h2 className={`${sideHeading} sr-only md:not-sr-only md:mb-3 md:flex`}><Briefcase className={sideIcon} aria-hidden="true" /> Contact</h2>
-            <div className="grid grid-cols-[auto_auto] justify-between text-sm text-zinc-300 md:block md:text-zinc-400">
+            <div className="grid justify-between min-[370px]:grid-cols-[auto_auto] text-sm text-zinc-300 md:block md:text-zinc-400">
               <SidebarLink href="tel:+639292862564" icon={Phone}>+63 929 286 2564</SidebarLink>
               <SidebarLink href={`mailto:${person.email}`} icon={Mail}>{person.email}</SidebarLink>
               <p className={row}><MapPin className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {person.location}</p>

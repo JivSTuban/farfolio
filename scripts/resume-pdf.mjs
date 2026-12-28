@@ -17,7 +17,7 @@ try {
   await page.goto('http://localhost:4179/resume.html', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const height = await page.evaluate((width) => {
-    const cv = document.querySelector('[role="dialog"] .overflow-y-auto > div');
+    const cv = document.querySelector('[data-cv]');
     cv.querySelector('[data-print="off"]').remove(); // the reader already has the file
     document.body.replaceChildren(cv);
     for (const el of [document.documentElement, document.body]) el.style.cssText = `margin:0;padding:0;width:${width}px;height:auto;min-height:0;overflow:visible;background:none`;
