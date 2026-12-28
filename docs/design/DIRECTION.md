@@ -7,6 +7,9 @@ resume page with it, and asked for the 3D objects back. The look is `84a280f` ag
 Midoriya, globe, Pikachu. **Do not redesign it.** Improve inside it, and only what is asked.
 
 - `/resume` is the open state of the site's own CV (`src/components/CV.jsx` in `CVModal.jsx`), not a page of its own.
+  Jiv, 2026-12-28: "I wanted to polish that version of the resume, not change it entirely." That version is `8061365` (24 Dec):
+  photo and dark sidebar with Contact, Hobbies, Skills; then About Me, Experience, Awards, Education, Certifications, in his words.
+  Polish spacing, type and facts only. No new sections, order, layout or big numbers.
   The PDF behind "Download PDF" is his resume from `~/agent-work/jobi/resumes`.
 - Kept from the redesign, none of it visible: HTML built ahead (`scripts/prerender.mjs`), `/api/contact`, security headers,
   structured data and sitemap, tests and CI.

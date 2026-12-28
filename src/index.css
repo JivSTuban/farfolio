@@ -110,6 +110,15 @@ body {
     @apply bg-white px-5 py-2 min-h-12 rounded-lg flex justify-center items-center text-lg font-medium text-black gap-3 active:scale-[0.98] transition-transform duration-150 disabled:opacity-60;
   }
 
+  /* CV: one size for every section heading, one for every entry title */
+  .cv-heading {
+    @apply mb-4 flex items-center gap-2.5 text-2xl font-bold text-zinc-800 lg:mb-5 lg:text-3xl;
+  }
+
+  .cv-title {
+    @apply text-lg font-semibold leading-snug text-zinc-900 sm:text-xl;
+  }
+
   /*  footer */
   .social-icon {
     @apply w-12 h-12 rounded-full flex justify-center items-center bg-black-300 border border-black-200;
