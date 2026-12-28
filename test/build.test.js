@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { resumeHash } from '../scripts/resume-hash.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -22,9 +23,14 @@ test("the resume is Jiv's own CV: his sections in his order", () => {
   assert.match(html, /<a href="\/"[^>]*aria-label="Close CV"/); // the way back works without JavaScript
 });
 
-test('the resume PDF is one page', () => {
+test('the PDF is one page and was printed from the current CV', () => {
   const pdf = fs.readFileSync(new URL('../public/resume/Jiv_Tuban_Resume.pdf', import.meta.url), 'latin1');
   assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
+  assert.equal(read('scripts/resume-pdf.hash').trim(), resumeHash(read('dist/resume.html')), 'run: npm run build && npm run resume:pdf');
+});
+
+test('on a phone the CV puts experience before hobbies and skills', () => {
+  assert.match(read('src/components/cv/CV.jsx'), /order-last[^"]*">\s*<div>\s*<h2 className=\{sideHeading\}><Bike/);
 });
 
 test('scripts wait behind the first picture', () => {
@@ -54,4 +60,9 @@ test('every local file a page names exists', () => {
 test('no cache rule can pin a missing file', () => {
   // vercel.json headers also go on a 404, which a visitor can get for a new file while a deploy is switching over.
   assert.doesNotMatch(read('vercel.json'), /immutable|max-age=\d{6,}/);
+});
+
+test('on a phone nothing floats over the CV: the close button scrolls away, and a shared link has none', () => {
+  assert.match(read('src/Resume.jsx'), /relative z-10 h-0 md:sticky/);
+  assert.match(read('dist/resume.html'), /aria-label="Close CV" class="[^"]*\bmd:flex hidden"/);
 });

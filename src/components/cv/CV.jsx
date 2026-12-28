@@ -18,7 +18,8 @@ const StackTags = ({ items }) => (
   </div>
 )
 
-const row = 'flex min-h-10 items-center gap-3 md:min-h-8'
+const row = 'flex min-h-11 items-center gap-2 md:min-h-8 md:gap-3'
+const Short = ({ of, children }) => <><span className="md:hidden">{children}</span><span className="hidden md:inline">{of}</span></>
 const SidebarLink = ({ href, icon: Icon, children, ...rest }) => (
   <a href={href} target={/^(mailto:|tel:|\/)/.test(href) ? undefined : '_blank'} rel="noopener noreferrer" className={`${row} break-all transition-colors hover:text-white`} {...rest}>
     <Icon className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
@@ -28,36 +29,41 @@ const SidebarLink = ({ href, icon: Icon, children, ...rest }) => (
 
 export default function CV() {
   return (
-    // 1 column below md, then sidebar + main. The 240px floor keeps the LinkedIn URL on one line at ~1000px.
-    <div className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr] md:grid-rows-1 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
+    // Sidebar + main from md up. The 240px floor keeps the LinkedIn URL on one line at ~1000px.
+    // On a phone the sidebar splits: who and contact first, then the main column, then hobbies and skills.
+    <div data-cv className="grid min-h-full grid-cols-1 grid-rows-[auto_1fr_auto] md:grid-rows-1 text-gray-800 md:grid-cols-[minmax(240px,25%)_minmax(0,1fr)]">
       {/* Sidebar */}
-      <div className="bg-zinc-900 px-5 py-6 text-white md:p-6">
-        <div className="mb-6 text-center md:mb-8">
-          <img
-            src="/assets/jiv.webp"
-            alt="Jiv Tuban"
-            width="144"
-            height="144"
-            className="mx-auto mb-4 h-28 w-28 rounded-full border-4 border-zinc-700 object-cover md:h-32 md:w-32 lg:h-36 lg:w-36"
-          />
-          <h1 className="mb-2 text-2xl font-bold tracking-wider md:text-3xl">JIV TUBAN</h1>
-          <p className="text-balance text-sm leading-relaxed text-zinc-400">{roles.map((r, i) => <span key={r}><span className="whitespace-nowrap">{r}{i < roles.length - 1 && ' |'}</span> </span>)}</p>
-        </div>
-
-        <div className="space-y-7">
-          <div>
-            <h2 className={sideHeading}><Briefcase className={sideIcon} aria-hidden="true" /> Contact</h2>
-            <div className="text-sm text-zinc-400">
-              <SidebarLink href="tel:+639292862564" icon={Phone}>+63 929 286 2564</SidebarLink>
-              <SidebarLink href={`mailto:${person.email}`} icon={Mail}>{person.email}</SidebarLink>
-              <p className={row}><MapPin className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {person.location}</p>
-              <SidebarLink href={person.linkedin} icon={Linkedin}>linkedin.com/in/jiv-tuban</SidebarLink>
-              <SidebarLink href={person.github} icon={Github}>github.com/JivSTuban</SidebarLink>
-              <SidebarLink href="https://farfolio.vercel.app" icon={Globe}>farfolio.vercel.app</SidebarLink>
-              <SidebarLink href="/resume/Jiv_Tuban_Resume.pdf" icon={Download} download>Download PDF</SidebarLink>
+      <div className="contents text-white md:block md:bg-zinc-900 md:p-6">
+        <div className="bg-zinc-900 px-5 pb-4 pt-6 md:p-0">
+          <div className="mb-3 flex items-center gap-4 md:mb-8 md:block md:text-center">
+            <img
+              src="/assets/jiv.webp"
+              alt="Jiv Tuban"
+              width="144"
+              height="144"
+              className="h-20 w-20 flex-shrink-0 rounded-full border-4 border-zinc-700 object-cover md:mx-auto md:mb-4 md:h-32 md:w-32 lg:h-36 lg:w-36"
+            />
+            <div className="min-w-0">
+              <h1 className="mb-1 pr-8 text-2xl font-bold tracking-wider md:mb-2 md:pr-0 md:text-3xl">JIV TUBAN</h1>
+              <p className="text-balance text-sm leading-relaxed text-zinc-400">{roles.map((r, i) => <span key={r}><span className="whitespace-nowrap">{r}{i < roles.length - 1 && ' |'}</span> </span>)}</p>
             </div>
           </div>
 
+          <div>
+            <h2 className={`${sideHeading} sr-only md:not-sr-only md:mb-3 md:flex`}><Briefcase className={sideIcon} aria-hidden="true" /> Contact</h2>
+            <div className="grid justify-between min-[370px]:grid-cols-[auto_auto] text-sm text-zinc-300 md:block md:text-zinc-400">
+              <SidebarLink href="tel:+639292862564" icon={Phone}>+63 929 286 2564</SidebarLink>
+              <SidebarLink href={`mailto:${person.email}`} icon={Mail}>{person.email}</SidebarLink>
+              <p className={row}><MapPin className="h-4 w-4 flex-shrink-0" aria-hidden="true" /> {person.location}</p>
+              <SidebarLink href={person.linkedin} icon={Linkedin}><Short of="linkedin.com/in/jiv-tuban">LinkedIn</Short></SidebarLink>
+              <SidebarLink href={person.github} icon={Github}><Short of="github.com/JivSTuban">GitHub</Short></SidebarLink>
+              <SidebarLink href="https://farfolio.vercel.app" icon={Globe}>farfolio.vercel.app</SidebarLink>
+              <SidebarLink href="/resume/Jiv_Tuban_Resume.pdf" icon={Download} download data-print="off">Download PDF</SidebarLink>
+            </div>
+          </div>
+        </div>
+
+        <div className="order-last space-y-7 bg-zinc-900 px-5 py-8 md:mt-7 md:p-0">
           <div>
             <h2 className={sideHeading}><Bike className={sideIcon} aria-hidden="true" /> Hobbies</h2>
             <ul className="grid list-inside list-disc grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-zinc-400 md:grid-cols-1">
