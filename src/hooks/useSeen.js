@@ -9,11 +9,13 @@ export default function useSeen(threshold = 0.45) {
   const [seen, setSeen] = useState(true);
   useEffect(() => {
     if (calm()) return;
+    const el = ref.current;
     const io = new IntersectionObserver(([e]) => {
+      el.toggleAttribute('data-waiting', !e.isIntersecting);
       setSeen(e.isIntersecting);
       if (e.isIntersecting) io.disconnect();
     }, { threshold });
-    io.observe(ref.current);
+    io.observe(el);
     return () => io.disconnect();
   }, [threshold]);
   return [ref, seen];

@@ -64,3 +64,12 @@ test('the phone resume uses the company name Cinematography for Actors', async (
   assert.ok(names.includes('"Cinematography for Actors"'));
   assert.ok(!names.includes('Cinema for Actors'));
 });
+
+test('the moving part of the receipt carries no filter or mask, which a phone would redraw on every frame', () => {
+  const css = read('dist/index.html').match(/<style>([\s\S]*?)<\/style>/)[1];
+  const rules = (name) => [...css.matchAll(new RegExp(`\\.${name}\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join(';');
+  assert.match(rules('feed'), /animation:print/);
+  assert.doesNotMatch(rules('feed'), /filter|mask/);
+  assert.match(rules('receipt'), /filter:drop-shadow/);
+  assert.doesNotMatch(rules('receipt'), /animation/);
+});

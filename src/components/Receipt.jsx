@@ -2,7 +2,7 @@ import { receipt } from '../data/profile.js';
 
 // The results, itemised. Every line is a resume bullet (src/data/profile.js).
 const Receipt = () => (
-  <div className="receipt">
+  <div className="feed"><div className="receipt">
     <div className="receipt-paper px-4 pb-7 pt-6 lg:pt-16 font-receipt text-[11px] uppercase leading-snug text-ink sm:px-6 sm:text-[13px]">
       <p className="text-center text-base sm:text-[22px]">Work delivered</p>
       <dl className="mt-3 border-t border-dashed border-ink/50 sm:mt-4">
@@ -21,7 +21,7 @@ const Receipt = () => (
         <span className="flex min-h-9 items-center justify-center underline underline-offset-4">Full resume</span>
       </a>
     </div>
-  </div>
+  </div></div>
 );
 
 export default Receipt;
