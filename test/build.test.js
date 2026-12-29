@@ -108,3 +108,14 @@ test('the first 3D scene loads before the ones further down, from light models',
   assert.ok(['smol', 'labubu', 'autumn_sword', 'lazer', 'react'].map(kb).reduce((a, b) => a + b) < 1050);
   assert.match(read('dist/index.html'), /rel="canonical" href="https:\/\/jivtuban\.com\/"/);
 });
+
+test('every project has its recording, its still and its pictures, and links go to https', async () => {
+  const { myProjects } = await import('../src/constants/index.js');
+  assert.ok(myProjects.length >= 10);
+  const has = (f) => assert.ok(fs.existsSync(new URL(`../public${f}`, import.meta.url)), f);
+  for (const p of myProjects) {
+    for (const f of [p.texture, p.texture.replace('.mp4', '.jpg'), p.spotlight, ...p.tags.map((t) => t.path), ...(p.logo ? [p.logo] : [])]) has(f);
+    assert.ok(p.logo || p.monogram, p.title);
+    if (p.href) assert.match(p.href, /^https:\/\//, p.title);
+  }
+});
