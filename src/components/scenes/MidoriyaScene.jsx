@@ -1,11 +1,12 @@
+/* eslint-disable react/prop-types */
 import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Center } from '@react-three/drei';
 import { Midoriya } from '../Midoriya.jsx';
 
-export default function MidoriyaScene() {
+export default function MidoriyaScene({ active }) {
   return (
-    <Canvas style={{ pointerEvents: 'none' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} style={{ pointerEvents: 'none' }}>
       <ambientLight intensity={2} />
       <Center>
         <Suspense fallback={null}>

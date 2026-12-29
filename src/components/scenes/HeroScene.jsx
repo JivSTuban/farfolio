@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { PerspectiveCamera } from '@react-three/drei'
@@ -14,7 +15,7 @@ const layouts = {
   wide: { desk: [0, -0.6, 23.4], sword: [-15, -10, -10], lazer: [11, -6, 0], react: [13, 6, 0], labubu: [-13, 5, 0], small: false },
 }
 
-export default function HeroScene() {
+export default function HeroScene({ active }) {
   const [tall, setTall] = useState(() => window.innerWidth < 768)
   useEffect(() => {
     const onResize = () => setTall(window.innerWidth < 768)
@@ -24,7 +25,7 @@ export default function HeroScene() {
   const at = tall ? layouts.tall : layouts.wide
 
   return (
-    <Canvas className="w-full h-full" dpr={[1, 2]} style={{ touchAction: 'pan-y' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} className="w-full h-full" dpr={[1, 2]} style={{ touchAction: 'pan-y' }}>
       <Suspense fallback={<CanvasLoader />}>
         <PerspectiveCamera makeDefault position={[0, 0, 30]} />
         <Computer position={at.desk} />

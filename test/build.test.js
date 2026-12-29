@@ -23,6 +23,11 @@ test('the site is the 3D one: every scene and its model is there', () => {
   assert.doesNotMatch(code, /import \{[^}]*useGLTF[^}]*\} from '@react-three\/drei'/); // import it from ./gltf.js, which sets the decoder path
 });
 
+test('a 3D scene draws only while it is on the screen', () => {
+  for (const s of ['Hero', 'Midoriya', 'Project', 'Pikachu']) assert.match(read(`src/components/scenes/${s}Scene.jsx`), /frameloop=\{active \? 'always' : 'never'\}/, s);
+  assert.match(read('src/components/scenes/GlobeScene.jsx'), /pauseAnimation\(\)/);
+});
+
 test('/resume is his own CV, open, with its own sections, all in the HTML', () => {
   const html = read('dist/resume.html');
   assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);
