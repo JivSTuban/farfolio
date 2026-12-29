@@ -1,11 +1,16 @@
-import { useRef } from 'react';
+/* eslint-disable react/prop-types */
+import { useEffect, useRef } from 'react';
 import Globe from 'react-globe.gl';
 
 const cebu = { lat: 10.3157, lng: 123.8854 };
 
 // Faces Cebu, with a pin on it.
-export default function GlobeScene() {
+export default function GlobeScene({ active }) {
   const ref = useRef();
+  useEffect(() => {
+    if (active) ref.current?.resumeAnimation();
+    else ref.current?.pauseAnimation();
+  }, [active]);
   return (
     <Globe
       ref={ref}

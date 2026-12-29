@@ -5,9 +5,9 @@ import { Center, OrbitControls } from '@react-three/drei';
 import CanvasLoader from '../CanvasLoader.jsx';
 import DemoComputer from '../DemoComputer.jsx';
 
-export default function ProjectScene({ texture }) {
+export default function ProjectScene({ texture, active }) {
   return (
-    <Canvas style={{ touchAction: 'pan-y' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} style={{ touchAction: 'pan-y' }}>
       <ambientLight intensity={Math.PI} />
       <directionalLight position={[10, 10, 5]} />
       <Center>

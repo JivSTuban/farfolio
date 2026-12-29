@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { Component, Suspense, useRef } from 'react';
+import { Component, Suspense, useEffect, useRef, useState } from 'react';
 import useNearViewport from '../hooks/useNearViewport.js';
 
 // A 3D scene is decoration: if WebGL or its download fails, the page around it must stay up.
@@ -13,13 +13,25 @@ class Quiet extends Component {
   }
 }
 
-// Loads a scene's code and models only when it comes near the screen.
+// True only while the element is on the screen, or about to be.
+const useOnScreen = (ref) => {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setOn(entry.isIntersecting), { rootMargin: '150px' });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [ref]);
+  return on;
+};
+
+// Loads a scene's code and models only when it comes near the screen, and lets it draw only while it can be seen.
 export default function LazyScene({ scene: Scene, className = '', margin, ...props }) {
   const ref = useRef();
   const near = useNearViewport(ref, margin);
+  const active = useOnScreen(ref);
   return (
     <div ref={ref} className={className} aria-hidden="true">
-      {near && <Quiet><Suspense fallback={null}><Scene {...props} /></Suspense></Quiet>}
+      {near && <Quiet><Suspense fallback={null}><Scene {...props} active={active} /></Suspense></Quiet>}
     </div>
   );
 }
