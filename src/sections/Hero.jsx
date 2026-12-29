@@ -14,7 +14,7 @@ const Hero = ({ onOpenCV }) => (
         I build AI agents and automation that companies run in production.
       </p>
     </div>
-    <LazyScene scene={HeroScene} className="-mx-5 min-h-[300px] flex-1 basis-0 sm:-mx-10" />
+    <LazyScene first scene={HeroScene} className="-mx-5 min-h-[300px] flex-1 basis-0 sm:-mx-10" />
     <div className="mx-auto flex w-full gap-3 sm:w-auto">
       <a href="#contact" className="btn m-0 flex-1 bg-white font-medium text-black sm:min-w-48">Start a project</a>
       <a href="/resume" onClick={onOpenCV} className="btn m-0 flex-1 sm:min-w-48">View My CV</a>

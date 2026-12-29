@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://farfolio.vercel.app/sitemap.xml
+Sitemap: https://jivtuban.com/sitemap.xml
