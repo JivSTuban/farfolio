@@ -34,7 +34,7 @@ test('pages, the resume address and a missing page', async () => {
   assert.equal((await get('/resume')).status, 200);
   assert.equal((await get('/nope')).status, 404);
   assert.equal((await get('/', { 'if-none-match': home.headers.etag })).status, 304);
-  assert.equal((await get('/art/car-blue-s.webp')).headers['cache-control'], 'public, max-age=86400, stale-while-revalidate=604800');
+  assert.equal((await get('/assets/CIT.webp')).headers['cache-control'], 'public, max-age=86400, stale-while-revalidate=604800');
   assert.equal((await get('/resume/Jiv_Tuban_Resume.pdf')).headers['content-security-policy'], undefined);
 });
 
@@ -48,11 +48,11 @@ test('www and http go to the one https address', async () => {
 });
 
 test('a video can be read in parts', async () => {
-  const r = await get('/work/gassure.mp4', { range: 'bytes=0-1' });
+  const r = await get('/textures/project/gassure.mp4', { range: 'bytes=0-1' });
   assert.equal(r.status, 206);
   assert.equal(r.body.length, 2);
   assert.match(r.headers['content-range'], /^bytes 0-1\/\d+$/);
-  assert.equal((await get('/work/gassure.mp4', { range: 'bytes=99999999-' })).status, 416);
+  assert.equal((await get('/textures/project/gassure.mp4', { range: 'bytes=99999999-' })).status, 416);
 });
 
 test('the contact form is delivered, checked and limited', async () => {

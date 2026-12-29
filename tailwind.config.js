@@ -1,37 +1,37 @@
-import plugin from 'tailwindcss/plugin';
-
 /** @type {import('tailwindcss').Config} */
 export default {
   // Tailwind's hover: variants only apply where the device can really hover, so a tap on a phone does not leave a hover style stuck.
   future: { hoverOnlyWhenSupported: true },
-  content: ['./*.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      screens: { cv: '1000px' },
-      fontFamily: {
-        sans: ['General Sans', 'sans-serif'],
-        receipt: ['Departure Mono', 'ui-monospace', 'monospace'],
+      screens: {
+        'cv': '1000px',
       },
-      // One flat ground per scene. Product grounds are sampled from the product itself.
+      fontFamily: {
+        generalsans: ['General Sans', 'sans-serif'],
+      },
       colors: {
-        sun: '#FFC21A',
-        ink: '#16130C',
-        paper: '#FBFBF9',
-        resume: '#0B6B52',
-        leedify: '#0C3B35',
-        stockfomo: '#180F0C',
-        austin: '#BCD6F0',
-        sdk: '#102A43',
-        gassure: '#0B46D8',
-        autoapply: '#C9D2BB',
-        keilah: '#F4C6D2',
-        weewoo: '#AAD3DF',
-        lot: '#FF5A36',
-        years: '#CDBDFF',
-        black: { DEFAULT: '#000', 500: '#3A3A49' },
+        black: {
+          DEFAULT: '#000',
+          100: '#010103',
+          200: '#0E0E10',
+          300: '#1C1C21',
+          500: '#3A3A49',
+          600: '#1A1A1A',
+        },
+        white: {
+          DEFAULT: '#FFFFFF',
+          800: '#E4E4E6',
+          700: '#D6D9E9',
+          600: '#AFB0B6',
+          500: '#62646C',
+        },
+      },
+      backgroundImage: {
+        terminal: "url('/assets/terminal.png')",
       },
     },
   },
-  // touch: makes a link at least 48px tall under a finger, without loosening the layout for a mouse.
-  plugins: [plugin(({ addVariant }) => addVariant('touch', '@media screen and (pointer: coarse)'))],
+  plugins: [],
 };
