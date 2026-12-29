@@ -9,24 +9,38 @@ const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').repla
 test('the home page is complete before any JavaScript', () => {
   const html = read('dist/index.html');
   assert.equal(html.match(/<h1/g).length, 1);
-  for (const id of ['home', 'win', 'work', 'results', 'sales', 'experience', 'certificates', 'about', 'contact']) assert.ok(html.includes(`id="${id}"`), id);
-  assert.match(text(html), /11 11 vehicle sales/); // the real number, not the 0 the count starts from
+  for (const id of ['home', 'about', 'work', 'contact']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(html, /<a href="\/resume"[^>]*>View My CV/);
   assert.match(html, /<form[^>]*action="\/api\/contact"[^>]*method="post"/);
 });
 
-test("the resume is Jiv's own CV: his sections in his order", () => {
-  const html = read('dist/resume.html');
-  const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => text(m[1]).trim());
-  assert.deepEqual(headings.slice(0, 6), ['about', 'work experience', 'awards', 'education', 'skills', 'certifications']); // phone, as in the approved design
-  assert.match(html, /<details(?![^>]*\bopen)[^>]*>/); // certifications start closed
-  assert.deepEqual(headings.slice(6), ['Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Education', 'Certifications']);
-  assert.equal(html.match(/<h1/g).length, 2); // one per layout, only one is ever shown
-  assert.match(html, /<a href="\/"[^>]*aria-label="Close CV"/); // the way back works without JavaScript
+test('the site is the 3D one: every scene and its model is there', () => {
+  for (const s of ['Hero', 'Midoriya', 'Globe', 'Project', 'Pikachu']) assert.ok(fs.existsSync(new URL(`../src/components/scenes/${s}Scene.jsx`, import.meta.url)), s);
+  const code = fs.readdirSync(new URL('../src/components/', import.meta.url)).filter((f) => f.endsWith('.jsx')).map((f) => read(`src/components/${f}`)).join('');
+  const models = [...code.matchAll(/useGLTF\('(\/models\/[^']+)'\)/g)].map((m) => m[1]);
+  assert.equal(new Set(models).size, 8);
+  for (const url of [...models, '/draco/draco_decoder.wasm', '/draco/draco_wasm_wrapper.js']) assert.ok(fs.existsSync(new URL(`../dist${url}`, import.meta.url)), url);
+  assert.doesNotMatch(code, /import \{[^}]*useGLTF[^}]*\} from '@react-three\/drei'/); // import it from ./gltf.js, which sets the decoder path
 });
 
-test('the resume PDF is one page', () => {
+test('/resume is his own CV, open, with its own sections, all in the HTML', () => {
+  const html = read('dist/resume.html');
+  assert.match(html, /role="dialog"[^>]*aria-label="Curriculum vitae"/);
+  const words = text(html);
+  for (const w of ['JIV TUBAN', 'Contact', 'Hobbies', 'Skills', 'About Me', 'Experience', 'Awards &amp; Competitions', 'Relevant coursework', 'Certifications', 'Download PDF']) assert.ok(words.includes(w), w);
+});
+
+test('the PDF is one page', () => {
   const pdf = fs.readFileSync(new URL('../public/resume/Jiv_Tuban_Resume.pdf', import.meta.url), 'latin1');
   assert.equal(pdf.match(/\/Type\s*\/Page\b/g).length, 1);
+});
+
+test('on a phone the CV puts experience before hobbies and skills', () => {
+  assert.match(read('src/components/CV.jsx'), /order-last[^"]*">\s*<div>\s*<h2 className=\{sideHeading\}><Bike/);
+});
+
+test('no project claims what its own page does not show', () => {
+  assert.doesNotMatch(read('src/constants/index.js'), /MLS|live listings|Published as/i);
 });
 
 test('scripts wait behind the first picture', () => {
@@ -58,18 +72,24 @@ test('no cache rule can pin a missing file', () => {
   assert.doesNotMatch(read('vercel.json'), /immutable|max-age=\d{6,}/);
 });
 
+test('Pikachu is fetched before the visitor reaches the form, and stands large in the message box', () => {
+  const read = (f) => fs.readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8');
+  assert.match(read('components/Pikachu.jsx'), /useGLTF\.preload\('\/models\/pikachu\.glb'\)/);
+  assert.match(read('sections/Contact.jsx'), /addEventListener\('load', fetchSoon/);
+  assert.ok(Number(/scale=\{([\d.]+)\}/.exec(read('components/scenes/PikachuScene.jsx'))[1]) >= 3);
+});
+
+test('on a phone the CV is the approved design, with certifications closed and no close button over it', () => {
+  const html = read('dist/resume.html');
+  const phone = html.slice(html.indexOf('md:hidden'), html.indexOf('data-cv'));
+  assert.deepEqual([...phone.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1]), ['about', 'work experience', 'awards', 'education', 'skills', 'certifications']);
+  assert.match(phone, /<details(?![^>]*\bopen)[^>]*>/);
+  assert.match(phone, /class="hidden md:contents"><button[^>]*aria-label="Close CV"/);
+});
+
 test('the phone resume uses the company name Cinematography for Actors', async () => {
-  const { phone } = await import('../src/data/cv.js');
+  const { phone } = await import('../src/data/profile.js');
   const names = JSON.stringify(phone);
   assert.ok(names.includes('"Cinematography for Actors"'));
   assert.ok(!names.includes('Cinema for Actors'));
-});
-
-test('the moving part of the receipt carries no filter or mask, which a phone would redraw on every frame', () => {
-  const css = read('dist/index.html').match(/<style>([\s\S]*?)<\/style>/)[1];
-  const rules = (name) => [...css.matchAll(new RegExp(`\\.${name}\\{([^}]*)\\}`, 'g'))].map((m) => m[1]).join(';');
-  assert.match(rules('feed'), /animation:print/);
-  assert.doesNotMatch(rules('feed'), /filter|mask/);
-  assert.match(rules('receipt'), /filter:drop-shadow/);
-  assert.doesNotMatch(rules('receipt'), /animation/);
 });
