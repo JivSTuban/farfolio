@@ -14,6 +14,7 @@ up() { TAG="$1" docker compose -f deploy/compose.yml up -d --wait --wait-timeout
 if docker build -q -f deploy/Dockerfile -t "portfolio-site:$new" . && up "$new"; then
   echo "$new" > "$CONFIG/live"; echo "live: $new"
   docker images portfolio-site --format '{{.Tag}}' | grep -vxF -e "$new" -e "${old:-none}" | sed 's/^/portfolio-site:/' | xargs -r docker rmi >/dev/null || true
+  docker image prune -f --filter label=portfolio=build >/dev/null || true
 else
   echo "$new" > "$CONFIG/failed"; echo "FAILED: $new"
   [ -n "$old" ] && up "$old"

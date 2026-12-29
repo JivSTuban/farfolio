@@ -1,4 +1,5 @@
 FROM node:24-bookworm-slim AS build
+LABEL portfolio=build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -13,4 +14,4 @@ COPY --from=build /app/server server
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/package.json /app/vercel.json ./
 USER node
-CMD ["node", "--permission", "--allow-fs-read=/app", "--allow-net", "server/host.js"]
+CMD ["node", "--permission", "--allow-fs-read=/app", "server/host.js"]
