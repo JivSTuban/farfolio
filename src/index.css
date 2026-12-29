@@ -128,9 +128,14 @@ body {
   background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 9px, transparent 9px 11px, currentColor 11px 12px, transparent 12px 16px, currentColor 16px 19px, transparent 19px 23px);
 }
 
+/* Waiting off screen (useSeen): wound back at once, not as an animation nobody sees. */
+[data-waiting] * {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* The receipt feeds out line by line, as a printer does. */
-  .receipt {
+  .feed { /* moves apart from .receipt, so the paper and its shadow are drawn once and not on every frame */
     animation: print 1.5s steps(22, end) both 0.15s;
   }
 

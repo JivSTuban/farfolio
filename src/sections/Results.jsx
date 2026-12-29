@@ -100,7 +100,7 @@ const Sales = () => {
       <div className="flex flex-wrap justify-center bg-[#24221D] px-2 pb-10 sm:flex-nowrap sm:px-6 lg:pb-16" aria-hidden="true">
         {Array.from({ length: 11 }, (_, i) => (
           <div key={i} className="-ml-[3px] w-[16.4%] border-x-[3px] border-t-[3px] border-white/80 px-[2.2%] py-6 sm:w-auto sm:flex-1 sm:px-[1.1%] lg:py-10">
-            <div className={`transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${seen ? '' : 'translate-y-[160%]'}`} style={{ transitionDelay: `${i * 110}ms` }}><img src={`/art/car-${cars[(i * 3) % 4]}.webp`} alt="" width="270" height="592" loading="lazy" className="w-full drop-shadow-[5px_7px_5px_rgb(0_0_0/0.55)]" /></div>
+            <div className={`transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${seen ? '' : 'translate-y-[160%] will-change-transform'}`} style={{ transitionDelay: `${i * 110}ms` }}><img src={`/art/car-${cars[(i * 3) % 4]}.webp`} srcSet={`/art/car-${cars[(i * 3) % 4]}-s.webp 135w, /art/car-${cars[(i * 3) % 4]}.webp 270w`} sizes="(min-width: 640px) 7vw, 11vw" alt="" width="270" height="592" loading="lazy" className="w-full drop-shadow-[5px_7px_5px_rgb(0_0_0/0.55)]" /></div>
           </div>
         ))}
       </div>
@@ -120,24 +120,27 @@ const Calls = () => {
     const el = canvas.current;
     const ctx = el.getContext('2d');
     let grid;
-    const draw = () => {
+    let drawn = 0;
+    // Only the new dots are added while it counts; the first and last picture are drawn whole.
+    const draw = (whole) => {
       if (!grid) return;
       const { cols, step, w, h, dpr } = grid;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
       const shown = Math.floor(TOTAL * progress.current);
+      if (whole) { ctx.clearRect(0, 0, w, h); drawn = 0; }
       const dot = (i, r) => {
         ctx.moveTo((i % cols + 0.5) * step + r, (Math.floor(i / cols) + 0.5) * step);
         ctx.arc((i % cols + 0.5) * step, (Math.floor(i / cols) + 0.5) * step, r, 0, 7);
       };
       ctx.fillStyle = '#FFC21A';
       ctx.beginPath();
-      for (let i = 0; i < shown; i++) if (!FLAGGED.includes(i)) dot(i, step * 0.3);
+      for (let i = drawn; i < shown; i++) if (!FLAGGED.includes(i)) dot(i, step * 0.3);
       ctx.fill();
       ctx.fillStyle = '#FF4326';
       ctx.beginPath();
       for (const i of FLAGGED) if (i < shown) dot(i, step * 1.1);
       ctx.fill();
+      drawn = shown;
     };
     const fit = () => {
       const w = el.clientWidth;
@@ -149,13 +152,13 @@ const Calls = () => {
       el.width = w * dpr;
       el.height = h * dpr;
       grid = { cols, step, w, h, dpr };
-      draw();
+      draw(true);
     };
     if (!seen) progress.current = 0;
     fit();
     const ro = new ResizeObserver(() => el.clientWidth !== grid.w && fit());
     ro.observe(el);
-    const stop = seen ? run(2200, (t) => { progress.current = t; draw(); }) : undefined;
+    const stop = seen ? run(2200, (t) => { progress.current = t; draw(t === 1); }) : undefined;
     return () => { ro.disconnect(); stop?.(); };
   }, [seen]);
 
