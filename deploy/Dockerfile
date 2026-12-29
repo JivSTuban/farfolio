@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run build && npm run lint && npm test && npm prune --omit=dev
+RUN npm run build && npm run lint && npm test && npm prune --omit=dev && chmod -R a+rX .
 
 FROM node:24-bookworm-slim
 WORKDIR /app
