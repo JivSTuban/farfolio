@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { lazy, useEffect, useRef, useState } from 'react';
 import LazyScene from '../components/LazyScene.jsx';
+import { firstSceneReady } from '../components/firstScene.js';
 import { person } from '../data/profile.js';
 
 const loadPikachu = () => import('../components/scenes/PikachuScene.jsx');
@@ -46,7 +47,7 @@ const Contact = () => {
 
   // Fetched once the page itself is loaded, so Pikachu is ready before anyone reaches the form.
   useEffect(() => {
-    const fetchSoon = () => (window.requestIdleCallback ?? setTimeout)(() => loadPikachu().catch(() => {}));
+    const fetchSoon = () => firstSceneReady.then(() => loadPikachu().catch(() => {}));
     if (document.readyState === 'complete') fetchSoon();
     else window.addEventListener('load', fetchSoon, { once: true });
     return () => window.removeEventListener('load', fetchSoon);

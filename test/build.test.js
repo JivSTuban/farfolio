@@ -98,3 +98,13 @@ test('the phone resume uses the company name Cinematography for Actors', async (
   assert.ok(names.includes('"Cinematography for Actors"'));
   assert.ok(!names.includes('Cinema for Actors'));
 });
+
+test('the first 3D scene loads before the ones further down, from light models', () => {
+  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  assert.match(read('src/sections/Hero.jsx'), /<LazyScene first /);
+  assert.match(read('src/components/LazyScene.jsx'), /near && turn/);
+  assert.match(read('src/components/scenes/HeroScene.jsx'), /<Arrived \/>\s*<\/Suspense>/);
+  const kb = (m) => fs.statSync(new URL(`../public/models/${m}.glb`, import.meta.url)).size / 1000;
+  assert.ok(['smol', 'labubu', 'autumn_sword', 'lazer', 'react'].map(kb).reduce((a, b) => a + b) < 1050);
+  assert.match(read('dist/index.html'), /rel="canonical" href="https:\/\/jivtuban\.com\/"/);
+});

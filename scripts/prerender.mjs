@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { render, person, experience, education, award, skills } from '../dist-ssr/entry-server.js';
 
-const SITE = 'https://farfolio.vercel.app';
+const SITE = 'https://jivtuban.com';
 const read = (f) => fs.readFileSync(`dist/${f}`, 'utf8');
 const manifest = JSON.parse(read('.vite/manifest.json'));
 
